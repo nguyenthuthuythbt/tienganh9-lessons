@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaking Quest · Unit 4 · Remembering the Past</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04201a;--bg2:#0a3a30;--card:rgba(10,48,40,.82);--gold:#FFD873;--amber:#F6C35E;--mint:#7EE6C4;--coral:#FF7F66;--sky:#5BB0FF;--ink:#EAF8F2;--mu:#A9CFC2;--line:rgba(255,216,115,.45);--ok:#46E08B;--bad:#FF6B6B}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Baloo 2","Nunito","Segoe UI",system-ui,sans-serif;font-size:clamp(19px,1vw + 15px,23px);line-height:1.45;color:var(--ink);min-height:100vh;
+  background:radial-gradient(700px 420px at 12% 0,rgba(46,190,90,.28),transparent 60%),radial-gradient(700px 480px at 100% 8%,rgba(255,216,115,.18),transparent 60%),linear-gradient(160deg,var(--bg2),var(--bg) 55%,#021410)}
+header.top{display:flex;align-items:center;gap:14px;padding:12px 18px;background:rgba(2,20,16,.78);border-bottom:2px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}
+.logo{width:50px;height:50px;border-radius:16px;background:linear-gradient(#FFE27A,#F5A800);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 0 #A56E00}
+header h1{margin:0;font-size:1.15em;color:var(--gold);line-height:1.1}header small{color:var(--mu);font-size:.65em;font-weight:600}header .sp{flex:1}
+.ib{border:2px solid var(--line);background:rgba(255,255,255,.06);color:var(--gold);border-radius:12px;padding:6px 12px;font:inherit;cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:16px 14px 70px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:20px 22px;margin-bottom:16px;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.step{display:inline-block;background:linear-gradient(#FFE27A,#F5A800);color:#3B2A00;border-radius:10px;padding:1px 12px;font-weight:800;font-size:.7em;margin-right:8px;letter-spacing:.04em}
+h2{margin:0 0 6px;color:var(--gold);font-size:1.45em}h3{color:var(--mint);margin:14px 0 6px;font-size:1.1em}
+.mu{color:var(--mu);font-size:.8em}b{color:var(--gold)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center}
+.scene{border-radius:24px;border:3px solid var(--gold);background:linear-gradient(#8FD3FF,#CFF1FF 55%,#9AE08C 55%,#6CC86A);padding:16px;text-align:center;font-size:2.6em;line-height:1.35;box-shadow:inset 0 0 40px rgba(255,255,255,.35)}
+.scene small{display:block;font-size:.3em;color:#0b4a2c;font-weight:800}
+.lvls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.lv{border:3px solid var(--line);background:rgba(255,255,255,.05);border-radius:20px;padding:10px 12px;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.lv b{font-size:1.3em;display:block}.lv.on{background:linear-gradient(135deg,rgba(255,216,115,.3),rgba(126,230,196,.25));border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,216,115,.25)}
+.btn{border:0;background:linear-gradient(#FFE27A,#F5A800);color:#3B2A00;font:inherit;font-weight:800;border-radius:999px;padding:11px 26px;cursor:pointer;box-shadow:0 5px 0 #A56E00}.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.coral{background:linear-gradient(#FFB19F,var(--coral));box-shadow:0 5px 0 #A33F2B;color:#3a0c00}.btn.sky{background:linear-gradient(#A9D5FF,var(--sky));box-shadow:0 5px 0 #2a6aa8;color:#04223d}.btn.ghost{background:transparent;border:3px solid var(--line);color:var(--gold);box-shadow:none}
+.btn[disabled]{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.chip{border:3px solid var(--mint);background:rgba(126,230,196,.1);color:var(--ink);border-radius:999px;padding:5px 16px;font:inherit;cursor:pointer}
+.chip.on{background:linear-gradient(#7EE6C4,#2EBE8A);color:#02261c;font-weight:800}.chip.bad{border-color:var(--coral);background:rgba(255,127,102,.1)}.chip.bad.on{background:linear-gradient(#FFB19F,var(--coral));color:#3a0c00}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.plan{border-left:6px solid var(--gold);background:rgba(255,255,255,.05);border-radius:14px;padding:8px 14px;margin:8px 0}.plan b{display:block;font-size:.8em;color:var(--mint)}
+textarea{width:100%;min-height:150px;font:inherit;font-size:1em;color:#fff;background:rgba(0,0,0,.35);border:3px solid var(--line);border-radius:18px;padding:12px 14px}textarea:focus{outline:0;border-color:var(--mint)}
+.mic{width:132px;height:132px;border-radius:50%;border:0;font-size:3.2em;cursor:pointer;color:#fff;background:radial-gradient(circle at 35% 30%,#FF9C86,#E0452B);box-shadow:0 8px 0 #8E2A19,0 0 0 8px rgba(255,127,102,.25);transition:transform .1s}
+.mic.rec{animation:pulse 1.1s infinite;background:radial-gradient(circle at 35% 30%,#7EE6C4,#14996B);box-shadow:0 8px 0 #0a5d41,0 0 0 8px rgba(70,224,139,.3)}@keyframes pulse{50%{transform:scale(1.08)}}
+.timer{font-size:1.8em;font-weight:800;color:var(--gold)}
+.bar{height:16px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#FFD873,#46E08B);border-radius:9px;transition:width .8s}
+.crit{display:grid;grid-template-columns:150px 1fr 60px;gap:12px;align-items:center;margin:8px 0}.crit span:last-child{font-weight:800;color:var(--gold);text-align:right}
+.stars{font-size:2.6em;letter-spacing:6px}.big{font-size:2.4em;font-weight:800;color:var(--gold)}
+.tip{background:rgba(255,216,115,.1);border-left:6px solid var(--amber);border-radius:12px;padding:6px 14px;margin:6px 0;font-size:.9em}.tip.good{border-color:var(--ok);background:rgba(70,224,139,.1)}
+.status{font-size:.75em;color:var(--mu);margin:0 0 10px 4px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);opacity:0;background:#fff;color:#0a5d41;border:4px solid var(--ok);border-radius:999px;padding:8px 24px;font-weight:800;transition:all .3s;z-index:9}#toast.show{opacity:1;transform:translate(-50%,0)}
+.stage{display:grid;grid-template-columns:minmax(0,8fr) minmax(280px,4fr);gap:16px;align-items:start}.stage>div:first-child{position:sticky;top:78px}
+.mm{position:relative;height:max(720px,calc(100vh - 130px));margin-top:10px;border-radius:22px;background:radial-gradient(circle at 50% 46%,rgba(255,216,115,.12),transparent 60%)}
+.mm svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mm line{stroke:rgba(255,216,115,.4);stroke-width:3;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}.mm line.on{stroke:#FFD23F;stroke-dasharray:none;filter:drop-shadow(0 0 6px #FFD23F)}
+.center{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:.72em;line-height:1.1;color:#3B2A00;background:radial-gradient(circle at 35% 30%,#FFE98A,#F5A800);box-shadow:0 0 0 6px rgba(255,216,115,.25),0 8px 20px rgba(0,0,0,.4)}.center span{font-size:2em}
+.br{position:absolute;transform:translate(-50%,-50%);width:40%;border:3px solid var(--line);border-radius:20px;background:rgba(2,24,19,.85);padding:8px 10px;transition:all .3s}
+.br.on{border-color:#FFD23F;background:linear-gradient(135deg,rgba(255,210,63,.22),rgba(2,24,19,.9));box-shadow:0 0 24px 4px rgba(255,210,63,.45)}
+.brh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.1em;color:var(--mint)}.br.on .brh{color:#FFE98A}
+.bulb{font-size:1.5em;filter:grayscale(1) brightness(.55);transition:all .3s}.on>.brh .bulb,.sub.on .bulb{filter:none;text-shadow:0 0 14px #FFD23F;animation:pop .5s}@keyframes pop{50%{transform:scale(1.5)}}
+.hint{font-size:.82em;color:var(--mu);margin:2px 0 4px}.br.on .hint{color:#fff2b8}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sub{display:inline-flex;align-items:center;gap:4px;border:2px solid rgba(255,255,255,.22);border-radius:999px;padding:2px 12px;font-size:.8em;color:var(--mu);background:rgba(255,255,255,.05);transition:all .3s}.sub .bulb{font-size:1.2em}
+.sub.on{border-color:#FFD23F;color:#3B2A00;background:radial-gradient(#FFF2A8,#FFD23F);box-shadow:0 0 14px 2px rgba(255,210,63,.7);font-weight:800}
+.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.links .sub{font-size:.9em}
+.count{font-weight:800;color:var(--gold)}
+@media(max-width:700px){.hero,.cols,.stage{grid-template-columns:1fr}.stage>div:nth-child(2){order:-1}.mm{height:auto;display:grid;gap:10px;background:none}.mm svg,.center{display:none}.br{position:static;transform:none;width:auto}.crit{grid-template-columns:110px 1fr 50px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">🎤</div><div><h1>Speaking Quest</h1><small>Grade 9 · Unit 4 · Remembering the Past · SGK Skills 1</small></div><div class="sp"></div><button class="ib" id="snd" type="button">🔊</button></header>
+<main>
+  <p class="status" id="status">ℹ️ Practice mode: your score is shown here.</p>
+  <div id="view"></div>
+</main>
+<div id="toast"></div>
+<script>
+(function () {
+"use strict";
+const $ = s => document.querySelector(s), view = $("#view"), statusEl = $("#status");
+const h = (t, a, ...k) => { const e = document.createElement(t); for (const [n, v] of Object.entries(a || {})) { if (v == null || v === false) continue; if (n.startsWith("on")) e.addEventListener(n.slice(2), v); else if (n === "class") e.className = v; else if (n === "html") e.innerHTML = v; else e.setAttribute(n, v === true ? "" : v); } for (const x of k.flat(9)) if (x != null && x !== false) e.append(x.nodeType ? x : document.createTextNode(String(x))); return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+/* ---------- âm thanh ---------- */
+let sfxOn = true, ctx = null; try { sfxOn = localStorage.getItem("ms-sfx") !== "0"; } catch (e) {}
+const tone = (f, t0, d, ty, v) => { if (!sfxOn) return; try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); const o = ctx.createOscillator(), g = ctx.createGain(); o.type = ty || "sine"; o.frequency.value = f; g.gain.setValueAtTime(.0001, ctx.currentTime + t0); g.gain.exponentialRampToValueAtTime(v || .2, ctx.currentTime + t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + t0 + d); o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + t0); o.stop(ctx.currentTime + t0 + d + .05); } catch (e) {} };
+const win = () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .11, .25, "triangle"));
+const pop = () => tone(520, 0, .07, "sine", .15);
+$("#snd").onclick = () => { sfxOn = !sfxOn; try { localStorage.setItem("ms-sfx", sfxOn ? "1" : "0"); } catch (e) {} $("#snd").textContent = sfxOn ? "🔊" : "🔇"; pop(); }; $("#snd").textContent = sfxOn ? "🔊" : "🔇";
+const toast = m => { const t = $("#toast"); t.textContent = m; t.className = "show"; setTimeout(() => t.className = "", 1800); };
+const speak = (t, rate) => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; u.rate = rate || .9; speechSynthesis.speak(u); } catch (e) {} };
+/* ---------- gửi điểm: về bài học (nếu nhúng) hoặc về web (cầu nối) ---------- */
+const T0 = Date.now();
+function sendScore(task, score, max, answers) {
+  if (typeof window.__bridgeSend === "function") window.__bridgeSend({ taskId: task, level: "", score, max, seconds: Math.round((Date.now() - T0) / 1000), answers: String(answers || "").slice(0, 800), wrong: "" }, statusEl);
+  try { if (window.parent && window.parent !== window) window.parent.postMessage({ ms: "score", task, score, max, answers: String(answers || "").slice(0, 800) }, location.origin); } catch (e) {}
+  statusEl.textContent = "✅ Score " + score + "/" + max + " saved for this lesson."; }
+
+/* ---------- nội dung (SGK Unit 4: Skills 1: Speaking · A Typical Traditional Vietnamese Dish) ---------- */
+const LV = { A2: { name: "Elementary", words: 60, secs: 40, help: true, note: "Có gợi ý câu. Mục tiêu ≥ 60 từ, ~40 giây." }, B1: { name: "Intermediate", words: 75, secs: 45, help: false, note: "Tự nói theo ý chính. Mục tiêu ≥ 75 từ, ~45 giây." }, B2: { name: "Upper-Inter.", words: 90, secs: 50, help: false, note: "Nói trôi chảy, nhiều ý. Mục tiêu ≥ 90 từ, ~50 giây." } };
+const GRADE = parseInt(new URLSearchParams(location.search).get("g") || "9", 10);
+const MODEL = "Hello, my name is Mai. I live in Ha Noi. I would like to talk about a typical traditional Vietnamese dish: banh chung. It originated in the time of the 6th Hung King. The basic ingredients are glutinous rice, green beans and pork. They are wrapped in dong leaves and boiled for many hours. Banh chung is eaten at Tet and on the Hung Kings' anniversary. It is a traditional dish, and I like it very much because it is delicious. Overall, banh chung is an important part of our culture. Thank you for listening.";
+let level = GRADE >= 8 ? "B1" : "A2", result = null;
+
+/* ---------- chấm điểm ngay trên máy (không cần máy chủ) ---------- */
+const UNITW = ["traditional", "dish", "tradition", "banh", "chung", "ingredients", "ingredient", "basic", "glutinous", "rice", "pork", "beans", "originated", "history", "occasion", "tet", "anniversary", "eaten", "wrapped", "leaves", "delicious", "culture", "cuisine", "typical", "festival", "ancestors", "generations"];
+const LINKERS = ["and", "but", "because", "so", "also", "first", "then", "finally", "however", "overall"];
+const IDEAS = [
+ {id:"name", tip:"Giới thiệu tên món: <b>I would like to talk about banh chung.</b>", trig:/\b(i would like to talk about|i'd like to talk about|i will talk about|my favourite traditional dish is|my favourite dish is|the dish is|it is called|it's called|this dish is|the name of the dish is)\b/, need:/\b(banh|chung|pho|bun|cha|xoi|spring|rolls?|noodle|noodles|soup|rice|pancake|cake|dish|food|nem|com|che|tet|glutinous|sticky|beef|pork|fish|chips|xeo|cuon|mi|cakes?)\b/, n:8},
+ {id:"history", tip:"Nói lịch sử: <b>It originated in the time of the 6th Hung King.</b>", trig:/\b(it originated|it comes from|it began|it has a long history|its history|the history|it started|it dates back|it has existed|it is believed)\b/, need:/\b(hung|king|kings|time|century|centuries|years|ago|ancient|history|past|long|thousand|thousands|dynasty|old)\b/, n:9},
+ {id:"ingr", tip:"Nói nguyên liệu: <b>The basic ingredients are glutinous rice, green beans and pork.</b>", trig:/\b(the basic ingredients are|basic ingredients|the main ingredients are|main ingredients|it is made from|it is made of|made from|made of|it contains|ingredients include|we need|are wrapped)\b/, need:/\b(rice|glutinous|beans|pork|beef|fish|flour|noodles|eggs|leaves|vegetables|meat|sugar|salt|water|shrimp|onions)\b/, n:10},
+ {id:"occasion", tip:"Nói dịp ăn và ý kiến: <b>It is eaten at Tet. I like it very much.</b>", trig:/\b(it is eaten|it is served|it is cooked|we eat it|people eat it|we usually eat|it is made at|i like it|i love it|i enjoy it|i don't like|i do not like|i like this dish)\b/, need:/\b(tet|festival|anniversary|holiday|holidays|new year|weekend|occasion|special|delicious|tasty|because|very much|family|every|day|days)\b/, n:9}];
+function scoreTalk(text, secs, lv) {
+  const t = " " + text.toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ", words = t.trim() ? t.trim().split(" ") : [], wc = words.length, L = LV[lv], tips = [], good = [];
+  const has = r => r.test(t), C = {};
+  C.where = okName(t) || okWhere(t);
+  for (const k of IDEAS) C[k.id] = IDEA_OK[k.id](t);
+  C.end = okEnd(t);
+  const content = [C.where, ...IDEAS.map(k => C[k.id])].filter(Boolean).length;
+  if (!C.where) tips.push("Giới thiệu bản thân: <b>Hello, my name is … I live in …</b>");
+  for (const k of IDEAS) if (!C[k.id]) tips.push(k.tip);
+  if (!C.end) tips.push("Kết bài: <b>Overall, this dish is an important part of our culture.</b>"); if (content === 5) good.push("Em trả lời đủ tất cả các ý trong đề!");
+  const usedL = LINKERS.filter(w => has(new RegExp("\\b" + w + "\\b"))), opening = has(/\b(hello|hi|my name is|today|i'd like to|i would like to|let me)\b/), closing = C.end;
+  const org = (opening ? 1 : 0) + Math.min(3, usedL.length) + (closing ? 1 : 0);
+  if (!opening) tips.push("Mở đầu tự nhiên: <b>Hello, my name is …</b>"); if (usedL.length < 3) tips.push("Dùng thêm từ nối: <b>and, but, because, also, however, overall</b>"); else good.push("Em dùng từ nối rất tốt: " + usedL.slice(0, 4).join(", ") + ".");
+  const uw = [...new Set(UNITW.filter(w => has(new RegExp("\\b" + w + "\\b"))))], gram = /\b(is|are) (made|eaten|served|wrapped|cooked|boiled|called|known)\b|\boriginated\b|\bfor many (hours|years)\b|\bbecause\b/.test(t), becs = has(/\bbecause\b/);
+  const lang = (uw.length >= 9 ? 3 : uw.length >= 6 ? 2 : uw.length >= 3 ? 1 : 0) + (gram ? 1 : 0) + (becs ? 1 : 0);
+  if (uw.length < 6) tips.push("Dùng thêm từ vựng của Unit 4 (ví dụ: <b>traditional dish, basic ingredients, glutinous rice, originated, occasion</b>)."); if (!gram) tips.push("Dùng cấu trúc của Unit: <b>It is eaten at … / It is made from … / The basic ingredients are …</b>"); if (!becs) tips.push("Thử dùng <b>because</b> để giải thích.");
+  const r = wc / L.words, rate = secs ? wc / secs : 1;
+  const flu = (r >= 1 ? 3 : r >= .7 ? 2 : r >= .4 ? 1 : 0) + (secs == null ? (r >= 1 ? 1 : 0) : (secs >= L.secs ? 1 : 0)) + (rate >= .9 || secs == null ? 1 : 0);
+  if (r < 1) tips.push("Nói dài hơn một chút: mục tiêu <b>" + L.words + " từ</b> (em nói " + wc + " từ)."); else good.push("Độ dài rất tốt: " + wc + " từ.");
+  const total = Math.min(5, content) + Math.min(5, org) + Math.min(5, lang) + Math.min(5, flu);
+  return { content: Math.min(5, content), org: Math.min(5, org), lang: Math.min(5, lang), flu: Math.min(5, flu), total, wc, tips, good, uw };
+}
+window.__ms = { scoreTalk };
+
+/* ---------- mindmap: ý nào nói được thì bóng đèn sáng vàng ---------- */
+/* Một ý chỉ sáng khi học sinh nói TRỌN ý (cụm mở ý + nội dung đi kèm trong cùng câu), không phải cứ nghe thấy một từ khoá. */
+const norm = text => " " + text.toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ";
+const hitN = (s, re) => new Set(s.match(new RegExp(re.source, "g")) || []).size;
+const tails = (t, trig, n) => { const out = [], re = new RegExp(trig.source, "g"); let m; while ((m = re.exec(t))) out.push({ i: m.index, s: " " + t.slice(m.index + m[0].length).trim().split(" ").slice(0, n).join(" ") + " " }); return out; };
+const full = (t, trig, need, n, k) => tails(t, trig, n).some(x => hitN(x.s, need) >= k);
+const T_END = /\b(overall|in conclusion|finally|that's why)\b/;
+const okName = t => /\b(my name is|my name's|i am|i'm|this is) (?!from\b|in\b|a\b|an\b|the\b|very\b|so\b|going\b|living\b|happy\b|fine\b|ok\b|okay\b|good\b|great\b|here\b|glad\b|nice\b|talking\b)[a-z]+/.test(t);
+const okWhere = t => /\bi live (in|at|near) (?!an?\b|the\b)[a-z]+/.test(t) || /\bi come from [a-z]+/.test(t);
+const ok_name = t => full(t, /\b(i would like to talk about|i'd like to talk about|i will talk about|my favourite traditional dish is|my favourite dish is|the dish is|it is called|it's called|this dish is|the name of the dish is)\b/, /\b(banh|chung|pho|bun|cha|xoi|spring|rolls?|noodle|noodles|soup|rice|pancake|cake|dish|food|nem|com|che|tet|glutinous|sticky|beef|pork|fish|chips|xeo|cuon|mi|cakes?)\b/, 8, 1);
+const ok_history = t => full(t, /\b(it originated|it comes from|it began|it has a long history|its history|the history|it started|it dates back|it has existed|it is believed)\b/, /\b(hung|king|kings|time|century|centuries|years|ago|ancient|history|past|long|thousand|thousands|dynasty|old)\b/, 9, 1);
+const ok_ingr = t => full(t, /\b(the basic ingredients are|basic ingredients|the main ingredients are|main ingredients|it is made from|it is made of|made from|made of|it contains|ingredients include|we need|are wrapped)\b/, /\b(rice|glutinous|beans|pork|beef|fish|flour|noodles|eggs|leaves|vegetables|meat|sugar|salt|water|shrimp|onions)\b/, 10, 1);
+const ok_occasion = t => full(t, /\b(it is eaten|it is served|it is cooked|we eat it|people eat it|we usually eat|it is made at|i like it|i love it|i enjoy it|i don't like|i do not like|i like this dish)\b/, /\b(tet|festival|anniversary|holiday|holidays|new year|weekend|occasion|special|delicious|tasty|because|very much|family|every|day|days)\b/, 9, 1);
+const IDEA_OK = { name: ok_name, history: ok_history, ingr: ok_ingr, occasion: ok_occasion };
+const okEnd = t => tails(t, T_END, 8).some(x => x.s.trim().split(" ").length >= 3) || /\bthank you for listening\b/.test(t);
+const MM = [
+  { id: "who", pos: [21, 10], title: "👋 My name", hint: "Hello, my name is …", ok: okName, subs: [{ id: "where", t: "where I live", ok: okWhere }] },
+  { id: "name", pos: [79, 10], title: "🍲 Name of the dish", hint: "I would like to talk about … / My favourite traditional dish is …", ok: ok_name, subs: [{ id: "name0", t: "a traditional dish", re: /\b(traditional|typical|vietnamese)\b/ }] },
+  { id: "history", pos: [20, 41], title: "📜 History", hint: "It originated in … / It has a long history", ok: ok_history, subs: [{ id: "history0", t: "Hung King · long ago", re: /\b(hung|king|kings|ancient|thousand|thousands|centuries|years ago)\b/ }] },
+  { id: "ingr", pos: [80, 41], title: "🥢 Basic ingredients", hint: "The basic ingredients are … / It is made from …", ok: ok_ingr, subs: [{ id: "ingr0", t: "rice · beans · pork", re: /\b(rice|glutinous|beans|pork|beef|fish|flour|noodles)\b/ },{ id: "ingr1", t: "wrapped · boiled · fried", re: /\b(wrapped|boiled|fried|cooked|steamed|leaves)\b/ }] },
+  { id: "occasion", pos: [21, 76], title: "🎉 Occasion and opinion", hint: "It is eaten at … / I like it because …", ok: ok_occasion, subs: [{ id: "occasion0", t: "at Tet · on the anniversary", re: /\b(tet|festival|anniversary|holiday|occasion|special|new year)\b/ },{ id: "occasion1", t: "I like it because …", re: /\b(like|love|enjoy|delicious|tasty|because)\b/ }] },
+  { id: "end", pos: [79, 78], title: "🎯 Conclusion", hint: "Overall, … Thank you for listening.", ok: okEnd, subs: [] }];
+const LINKW = ["and", "but", "because", "so", "also", "however", "overall", "finally"];
+function detect(text) { const t = norm(text), on = new Set();
+  for (const n of MM) { const lit = n.ok(t); if (lit) on.add(n.id);
+    for (const s of n.subs) { if (s.ok ? s.ok(t) : (lit && s.re.test(t))) on.add(s.id); } }
+  if (t.trim().split(" ").length >= 6) for (const w of LINKW) if (new RegExp("\\b" + w + "\\b").test(t)) on.add("w_" + w);
+  return on; }
+const TOTAL = MM.length + MM.reduce((a, n) => a + n.subs.length, 0) + LINKW.length;
+window.__ms.detect = detect;
+
+/* ---------- giao diện ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function render(stage) { view.innerHTML = ""; ({ intro, talk, done })[stage](); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function intro() {
+  view.append(h("div", { class: "card hero" }, h("div", { class: "scene" }, "🍚 🥢 🎋", h("br"), "👩‍🍳 👨‍🍳 🍲", h("small", null, "Talk about a traditional Vietnamese dish!")),
+    h("div", null, h("div", { class: "mu" }, "TOPIC · TALK ABOUT A TYPICAL TRADITIONAL VIETNAMESE DISH (SGK UNIT 4 – SKILLS 1, SPEAKING)"), h("h2", null, "🍲 A Traditional Vietnamese Dish"), h("p", null, "Tell us about a typical traditional Vietnamese dish: its name, its history, its basic ingredients, when it is eaten and whether you like it."),
+      h("ul", { style: "padding-left:22px;margin:6px 0" }, ["Speak and watch the mindmap: every idea you say turns the 💡 bulb gold!", "Cover all ideas: your name → the dish → history → basic ingredients → occasion and opinion → conclusion", "Use linking words: and, but, because, also, however, overall"].map(x => h("li", null, x))),
+      h("h3", null, "Choose your level · Chọn trình độ"), h("div", { class: "lvls" }, Object.entries(LV).map(([k, v]) => h("button", { class: "lv" + (k === level ? " on" : ""), type: "button", onclick: () => { level = k; pop(); render("intro"); } }, h("b", null, k + " · " + v.name), h("span", { class: "mu" }, v.note)))),
+      h("p", { class: "mu" }, SR ? "✅ Speech recognition is available – you can be scored automatically." : "⚠️ Your browser can't listen to your voice (use Chrome). You can type what you say instead."),
+      h("button", { class: "btn", type: "button", onclick: () => { pop(); finalText = ""; secs = null; lit = new Set(); render("talk"); } }, "🚀 Start the mission"))));
+}
+const MAXS = 60;   // giới hạn 1 phút, hết giờ tự dừng và khoá micro
+let rec = null, listening = false, t0 = 0, secs = null, finalText = "", timer = null, lit = new Set();
+function talk() {
+  const ta = h("textarea", { placeholder: SR ? "Tap the microphone and speak. Your words appear here – you can fix them." : "Type what you would say here…" }); ta.value = finalText;
+  const mic = h("button", { class: "mic", type: "button", "aria-label": "microphone" }, "🎤"), tm = h("div", { class: "timer" }, "0:00 / 1:00"), msg = h("p", { class: "mu" }, SR ? "Tap the microphone to start. Tap again to stop." : "Speech recognition is not available. Type your talk.");
+  const cnt = h("span", { class: "count" }, "💡 0 / " + TOTAL), els = {};
+  /* ----- mindmap ----- */
+  const mm = h("div", { class: "mm" }), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("preserveAspectRatio", "none"); mm.append(svg);
+  mm.append(h("div", { class: "center" }, h("span", null, "🍲"), "A Traditional Vietnamese Dish"));
+  for (const n of MM) { const ln = document.createElementNS("http://www.w3.org/2000/svg", "line"); ln.setAttribute("x1", 50); ln.setAttribute("y1", 48); ln.setAttribute("x2", n.pos[0]); ln.setAttribute("y2", n.pos[1]); svg.append(ln); els["l_" + n.id] = ln;
+    const box = h("div", { class: "br", style: "left:" + n.pos[0] + "%;top:" + n.pos[1] + "%" }, h("div", { class: "brh" }, h("span", { class: "bulb" }, "💡"), n.title), LV[level].help ? h("div", { class: "hint" }, n.hint) : null,
+      n.subs.length ? h("div", { class: "subs" }, n.subs.map(sb => { const e = h("span", { class: "sub" }, h("span", { class: "bulb" }, "💡"), sb.t); els[sb.id] = e; return e; })) : null); els[n.id] = box; mm.append(box); }
+  const links = h("div", { class: "links" }, h("span", { class: "mu" }, "🔗 Linking words:"), LINKW.map(w => { const e = h("span", { class: "sub" }, h("span", { class: "bulb" }, "💡"), w); els["w_" + w] = e; return e; }));
+  const refresh = () => { const on = detect(ta.value); let fresh = 0;
+    for (const id of on) if (!lit.has(id)) { lit.add(id); fresh++; }
+    for (const id of lit) if (els[id]) els[id].classList.add("on"); for (const n of MM) if (els["l_" + n.id] && lit.has(n.id)) els["l_" + n.id].classList.add("on");
+    cnt.textContent = "💡 " + lit.size + " / " + TOTAL; if (fresh) { tone(880, 0, .12, "triangle", .18); tone(1320, .08, .2, "sine", .14); } };
+  ta.addEventListener("input", () => { finalText = ta.value; refresh(); });
+  const stop = () => { if (!listening) return; listening = false; try { rec.stop(); } catch (e) {} mic.classList.remove("rec"); mic.textContent = "🎤"; clearInterval(timer); secs = Math.round((Date.now() - t0) / 1000); msg.textContent = "Stopped. Check your words, then tap “Score my talk”."; };
+  const start = () => { finalText = ""; ta.value = ""; lit = new Set(); document.querySelectorAll(".on").forEach(x => x.classList.remove("on")); refresh(); try { rec = new SR(); rec.lang = "en-US"; rec.continuous = true; rec.interimResults = true;
+      rec.onresult = e => { let it = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) finalText += r[0].transcript + " "; else it += r[0].transcript; } ta.value = (finalText + it).trim(); refresh(); };
+      rec.onerror = e => { msg.textContent = e.error === "not-allowed" || e.error === "service-not-allowed" ? "⚠️ The microphone is blocked. Allow it in your browser, or type your talk below." : "⚠️ " + e.error + " – you can type your talk below."; if (e.error === "not-allowed") stop(); };
+      rec.onend = () => { if (listening) try { rec.start(); } catch (e) {} };
+      rec.start(); listening = true; t0 = Date.now(); mic.classList.add("rec"); mic.textContent = "⏹"; msg.textContent = "🔴 Listening… speak and watch the bulbs!"; timer = setInterval(() => { const s = Math.round((Date.now() - t0) / 1000), c = Math.min(s, MAXS); tm.textContent = Math.floor(c / 60) + ":" + String(c % 60).padStart(2, "0") + " / 1:00"; if (s >= MAXS) { stop(); secs = MAXS; mic.disabled = true; msg.textContent = "⏱ Time is up! You have used 1 minute, so the microphone is locked. Check your words, then tap “Score my talk”. · Hết 1 phút, micro đã khoá."; } }, 500); } catch (e) { msg.textContent = "⚠️ Cannot start the microphone. Type your talk below."; } };
+  mic.onclick = () => { pop(); if (!SR) return; listening ? stop() : start(); }; if (!SR) mic.disabled = true;
+  view.append(h("div", { class: "stage" },
+    h("div", { class: "card" }, h("h2", { style: "margin-bottom:4px" }, h("span", { class: "step" }, "MINDMAP"), "Light up every idea"), h("div", { class: "mu" }, "Say an idea → its bulb turns gold. ", cnt), mm, links),
+h("div", null, h("div", { class: "card", style: "text-align:center" }, h("h2", null, h("span", { class: "step" }, "SPEAK"), "Give your talk"), mic, tm, msg),
+      h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, "📝 What you said"), ta, h("div", { class: "mu" }, "Target: ≥ " + LV[level].words + " words · " + LV[level].secs + "+ seconds"),
+        h("div", { style: "display:flex;gap:12px;flex-wrap:wrap;margin-top:12px" }, h("button", { class: "btn ghost", type: "button", onclick: () => { stop(); render("intro"); } }, "← Level"),
+          h("button", { class: "btn coral", type: "button", onclick: () => { stop(); const text = ta.value.trim(); if (text.split(/\s+/).length < 5) { toast("Say a little more first!"); return; } finalText = text; result = scoreTalk(text, SR ? secs : null, level); result.lit = lit.size; sendScore("SP", Math.round(result.total) / 2, 10, text); win(); render("done"); } }, "⭐ Score my talk"))))));
+  refresh();
+}
+function done() {
+  const r = result, stars = r.total >= 17 ? 3 : r.total >= 12 ? 2 : r.total >= 7 ? 1 : 0, rows = [["Content · Nội dung", r.content], ["Organisation · Bố cục", r.org], ["Language · Ngôn ngữ", r.lang], ["Fluency · Trôi chảy", r.flu]];
+  view.append(h("div", { class: "card", style: "text-align:center" }, h("h2", null, h("span", { class: "step" }, "RESULT"), "Your talk"), h("div", { class: "stars" }, "⭐".repeat(stars) + "☆".repeat(3 - stars)), h("div", { class: "big" }, (Math.round(r.total) / 2) + " / 10"),
+    h("p", null, stars === 3 ? "🌟 Excellent! You're a speaking star!" : stars === 2 ? "👍 Good job! Just a few more ideas." : stars === 1 ? "💪 Nice try! Read the tips and speak again." : "🌱 Keep practising! Listen to the model talk and try again."), h("p", { class: "mu" }, "💡 Ideas lit up: " + r.lit + " / " + TOTAL),
+    h("div", { style: "text-align:left;max-width:560px;margin:10px auto" }, rows.map(([n, v]) => h("div", { class: "crit" }, h("span", null, n), h("div", { class: "bar" }, h("i", { style: "width:" + v * 20 + "%" })), h("span", null, v + "/5"))))),
+    h("div", { class: "card" }, h("h3", { style: "margin-top:0" }, "💡 Tips · Gợi ý"), r.good.map(x => h("div", { class: "tip good", html: "✅ " + esc(x) })), r.tips.length ? r.tips.map(x => h("div", { class: "tip", html: "👉 " + x })) : h("div", { class: "tip good" }, "🎉 No more tips – perfect!"),
+      h("p", { class: "mu" }, "Words you said: " + r.wc + " · Unit 4 words used: " + (r.uw.length ? r.uw.join(", ") : "none")),
+      h("div", { style: "display:flex;gap:12px;flex-wrap:wrap;margin-top:10px" }, h("button", { class: "btn sky", type: "button", onclick: () => speak(MODEL) }, "📖 Model talk"), h("button", { class: "btn", type: "button", onclick: () => { finalText = ""; secs = null; lit = new Set(); render("talk"); } }, "↺ Try again"))));
+}
+render("intro");
+})();
+</script>
+</body>
+</html>
