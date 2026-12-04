@@ -281,15 +281,57 @@ function draggable(el, can, drop) { el.classList.add("dr");
 
 const RULES = { er: w => w + "er", r: w => w + "r", ier: w => /y$/.test(w) ? w.slice(0, -1) + "ier" : w + "ier", dbl: w => w + w.slice(-1) + "er", more: w => "more " + w };
 /* ---------- câu hỏi dùng chung (luyện tập: chấm ngay; check-up: chấm khi nộp) ---------- */
+/* gap-fair v1: câu điền từ chấm công bằng */
+const gapShort = s => String(s).replace(/[’‘`]/g, "'").replace(/\bwon't\b/gi, "will not").replace(/\b(can't|cannot)\b/gi, "can not").replace(/\bshan't\b/gi, "shall not").replace(/n't\b/gi, " not").replace(/'re\b/gi, " are").replace(/'ve\b/gi, " have").replace(/'ll\b/gi, " will").replace(/\bI'm\b/gi, "I am");
+const gapSame = (it, a, v) => typeof sameText === "function" ? sameText(it, gapShort(a), gapShort(v)) : norm(gapShort(a)) === norm(gapShort(v));
+const gapPlain = q => String(q || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]*>/g, "");
+const gapSpelled = q => { const m = gapPlain(q).match(/^\s*((?:[A-Za-z_] ){2,}[A-Za-z_])(?![A-Za-z])/); return m && m[1].includes("_") ? m[1].replace(/ /g, "") : null; };
+function gapForms(it) {   // mọi cách viết được tính đúng: phần còn thiếu, cả từ, hoặc cả câu đã điền
+  const ans = [].concat(it.answer).map(String), out = ans.slice(), q = gapPlain(it.q);
+  const sp = gapSpelled(it.q);
+  if (sp) ans.forEach(a => { if (a.length === sp.length) out.push([...sp].map((c, i) => c === "_" ? a[i] : "").join("")); });
+  const marks = q.match(/_{2,}(?![^()]*\))/g) || [];
+  if (marks.length !== 1) return out;
+  const line = (q.replace(/\([^()]*[_→][^()]*\)/g, "").split("\n").join("→").split("→").filter(x => /_{2,}/.test(x)).pop() || "").replace(/^\s*Complete\s*:/i, "");
+  if (!line) return out;
+  const m = line.match(/([A-Za-z]*)_{2,}([A-Za-z]*)/), pre = m[1], post = m[2];
+  ans.forEach(a => {
+    let word = pre + a + post;
+    const low = a.toLowerCase();
+    if ((pre || post) && low.startsWith(pre.toLowerCase()) && low.endsWith(post.toLowerCase()) && a.length > pre.length + post.length) { out.push(a.slice(pre.length, a.length - post.length)); word = a; }
+    else if (pre || post) out.push(word);
+    const full = line.replace(m[0], () => word);
+    [full, full.replace(/\([^)]*\)/g, " "), full.replace(/\([^)]*\)\s*$/, "")].forEach(f => { f = f.replace(/\s+/g, " ").trim(); if (f.split(" ").length >= 3) out.push(f); });
+  });
+  return out;
+}
+function gapHoles(qt, many) {   // thay mỗi ____ trong đề bằng một ô nhập
+  const walk = document.createTreeWalker(qt, NodeFilter.SHOW_TEXT), nodes = [], holes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  const total = nodes.reduce((n, t) => n + (t.nodeValue.match(/_{2,}(?![^()]*\))/g) || []).length, 0);
+  if (!total || (!many && total !== 1)) return holes;
+  nodes.forEach(t => { const parts = t.nodeValue.split(/_{2,}(?![^()]*\))/); if (parts.length < 2) return; const frag = document.createDocumentFragment();
+    parts.forEach((p, i) => { if (i) { const x = document.createElement("input"); x.className = "gap hole"; x.autocomplete = "off"; x.setAttribute("autocapitalize", "off"); x.spellcheck = false; x.setAttribute("aria-label", "blank " + (holes.length + 1));
+        x.style.cssText = "display:inline-block;width:8em;max-width:100%;min-height:0;height:2em;padding:2px 8px;margin:0 4px;vertical-align:middle"; holes.push(x); frag.append(x); } frag.append(p); });
+    t.replaceWith(frag); });
+  qt.style.lineHeight = "2.4";
+  return holes;
+}
 function makeItem(it, no, live, onDone) {
   const box = h("div", { class: "q" }), ex = h("div", { class: "explain", style: "display:none" });
   box.append(h("div", { class: "qt", html: (no ? no + ". " : "") + (it.q || "Make a sentence:").replace(/\{\{icon:(\w+)\}\}/g, (m, k) => '<span style="display:inline-block;width:92px;vertical-align:middle">' + ICON[k] + "</span> ") }));
   if (it.audio) box.append(h("audio", { controls: true, preload: "none", src: A(it.audio), style: "width:100%;margin-top:8px" }));
   if (it.say) box.append(h("button", { class: "btn sec sm", type: "button", onclick: () => speak(it.say) }, "🔊 Listen"));
+  const holes = it.type === "gap" && it.blanks ? gapHoles(box.querySelector(".qt"), true) : [];   // nhiều chỗ trống: chấm từng ô
+  const holesOk = () => holes.every((x, i) => it.blanks[i].some(a => gapSame(it, a, x.value)));
+  if (it.type === "gap" && !/_{2,}/.test(gapPlain(it.q)) && gapPlain(it.q).trim()) {
+    const n = Math.max(...[].concat(it.answer).map(a => String(a).trim().split(/\s+/).length));
+    const note = gapSpelled(it.q) ? "✏️ Gõ cả từ." : n >= 3 ? "✏️ Viết cả câu." : "✏️ Chỉ điền từ, không viết cả câu.";
+    box.append(h("div", { class: "vi", style: "margin-top:6px" }, note)); }
   let value = null, locked = false, buttons = [], getValue, show;
   const finish = (ok) => { box.classList.add(ok ? "ok" : "no"); ex.style.display = ""; ex.innerHTML = (ok ? "✅ " : "❌ ") + (it.explain ? "<b>" + (ok ? "Great!" : "Answer: " + correctText()) + "</b> " + it.explain : (ok ? "<b>Great!</b>" : "<b>Answer: " + correctText() + "</b>")); if (live) cheer(ok); };
   const correctText = () => it.type === "gap" || it.type === "words" ? [].concat(it.answer)[0] : it.type === "tf" ? ["True", "False"][it.answer] : it.options[it.answer];
-  const isOk = v => it.type === "gap" || it.type === "words" ? [].concat(it.answer).some(a => norm(a) === norm(v)) : v === it.answer;
+  const isOk = v => holes.length ? holesOk() : it.type === "gap" ? gapForms(it).some(a => gapSame(it, a, v)) : it.type === "gap" || it.type === "words" ? [].concat(it.answer).some(a => norm(a) === norm(v)) : v === it.answer;
   if (it.type === "mcq" || it.type === "tf") {
     const opts = it.type === "tf" ? ["True", "False"] : it.options;
     const wrap = h("div", { class: "opts" });
@@ -298,10 +340,15 @@ function makeItem(it, no, live, onDone) {
     box.append(wrap);
     getValue = () => value;
     show = () => { locked = true; buttons.forEach((b, i) => { b.disabled = true; if (i === it.answer) b.classList.add("right"); else if (i === value) b.classList.add("wrong"); }); finish(isOk(value)); };
+  } else if (holes.length) {
+    getValue = () => holes.some(x => x.value.trim()) ? holes.map(x => x.value.trim()).join(" / ") : "";
+    show = () => { locked = true; holes.forEach((x, i) => { x.disabled = true; x.style.borderColor = it.blanks[i].some(a => gapSame(it, a, x.value)) ? "#1a9c4b" : "#d93636"; }); finish(holesOk()); };
+    if (live) { const b = h("button", { class: "btn sm", type: "button", onclick: () => { if (locked || !holes.every(x => x.value.trim())) return; show(); if (onDone) onDone(holesOk()); } }, "Check"); box.append(b);
+      holes.forEach(x => x.addEventListener("keydown", e => { if (e.key === "Enter") b.click(); })); }
   } else if (it.type === "gap") {
     const inp = h("input", { class: "gap", autocomplete: "off", autocapitalize: "off", spellcheck: "false", "aria-label": "answer" });
     const row = h("div", { style: "margin-top:10px;display:flex;gap:12px;flex-wrap:wrap;align-items:center" }, inp);
-    box.append(row); getValue = () => inp.value;
+    box.append(row); const hole = gapHoles(box.querySelector(".qt"), false)[0]; if (hole) { hole.replaceWith(inp); inp.style.cssText = hole.style.cssText; } getValue = () => inp.value;
     show = () => { locked = true; inp.disabled = true; finish(isOk(inp.value)); };
     if (live) { const b = h("button", { class: "btn sm", type: "button", onclick: () => { if (locked || !inp.value.trim()) return; show(); if (onDone) onDone(isOk(inp.value)); } }, "Check"); row.append(b);
       inp.addEventListener("keydown", e => { if (e.key === "Enter") b.click(); }); }
@@ -316,7 +363,7 @@ function makeItem(it, no, live, onDone) {
   }
   box.append(ex);
   box.querySelectorAll("img[src]").forEach(im => im.setAttribute("src", A(im.getAttribute("src"))));
-  return { el: box, ok: () => isOk(getValue()), answered: () => { const v = getValue(); return v != null && String(v).trim() !== ""; }, show, value: () => getValue(), correct: correctText };
+  return { el: box, ok: () => isOk(getValue()), answered: () => { if (holes.length) return holes.every(x => x.value.trim()); const v = getValue(); return v != null && String(v).trim() !== ""; }, show, value: () => getValue(), correct: correctText };
 }
 
 /* ---------- các khối nội dung ---------- */
