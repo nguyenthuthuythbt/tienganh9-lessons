@@ -1,0 +1,2919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NT - 1st Semester Test – Grade 9</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & STARRY COASTAL VILLAGE PALETTE (FROM 121.jpg)
+       ===================================================================== */
+    :root {
+      --bg-studio-deep: #040b1a;
+      --bg-studio-panel: #08152b;
+      --bg-studio-card: #0c213d;
+      --bg-studio-elevated: #123154;
+      --border-subtle: rgba(251, 191, 36, 0.22);
+      --border-glow: rgba(251, 191, 36, 0.65);
+
+      --text-primary: #fefce8;
+      --text-secondary: #e2e8f0;
+      --text-muted: #93c5fd;
+
+      --accent-cyan: #2dd4bf;      /* Sea turquoise */
+      --accent-gold: #fbbf24;      /* Full moon golden amber */
+      --accent-terracotta: #ea580c;/* Warm tiled roof / stone */
+      --accent-emerald: #10b981;   /* Coastal foliage */
+      --accent-rose: #f43f5e;
+      --accent-violet: #c084fc;    /* Mosaic cobblestone purple */
+
+      /* Reading & Question Typography - Extra large Studio scale */
+      --font-sans: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      --fs-passage: clamp(23px, 1.95vw, 28px);
+      --fs-question: clamp(25px, 2.25vw, 32px);
+      --fs-option: clamp(22px, 1.85vw, 27px);
+      --fs-guide: clamp(19px, 1.45vw, 22px);
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-studio: 0 20px 50px rgba(2, 6, 18, 0.78);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-studio-deep);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* =====================================================================
+       2. CUSTOM HIGH-CONTRAST SCROLLBARS (12PX FOR EASY DRAGGING)
+       ===================================================================== */
+    .studio-scroll {
+      overflow-y: scroll;
+      scrollbar-width: thick;
+      scrollbar-color: #fbbf24 #071326;
+    }
+    .studio-scroll::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    .studio-scroll::-webkit-scrollbar-track {
+      background: #071326;
+      border-radius: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.25);
+    }
+    .studio-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #fbbf24, #ea580c);
+      border-radius: 8px;
+      border: 2px solid #071326;
+    }
+    .studio-scroll::-webkit-scrollbar-thumb:hover {
+      background: #fde047;
+    }
+
+    /* =====================================================================
+       3. STUDIO HEADER & APP SHELL
+       ===================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      width: 100%;
+      background: radial-gradient(circle at 20% 15%, #0d254c 0%, #040b1a 75%);
+    }
+
+    .studio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 22px;
+      background: rgba(6, 17, 36, 0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid rgba(251, 191, 36, 0.35);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fbbf24, #ea580c);
+      color: #090d16;
+      font-weight: 900;
+      font-size: clamp(18px, 1.8vw, 22px);
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.55);
+    }
+
+    .brand-title {
+      font-size: clamp(20px, 2.1vw, 27px);
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #fef9c3, #fbbf24, #2dd4bf);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--bg-studio-card);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .hud-pill strong {
+      color: var(--accent-gold);
+      font-size: 22px;
+    }
+
+    .btn-studio {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      min-width: 52px;
+      padding: 11px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      background: var(--bg-studio-elevated);
+      color: var(--text-primary);
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+
+    .btn-studio:hover {
+      background: #184270;
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .btn-studio:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary-glow {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      border-color: #2dd4bf;
+      color: #ffffff;
+      box-shadow: 0 6px 22px rgba(13, 148, 136, 0.45);
+    }
+
+    .btn-primary-glow:hover {
+      background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+    }
+
+    .btn-gold-glow {
+      background: linear-gradient(135deg, #fbbf24, #ea580c);
+      border-color: #fef08a;
+      color: #090d16;
+      font-weight: 900;
+      box-shadow: 0 6px 25px rgba(251, 191, 36, 0.5);
+    }
+
+    .btn-gold-glow:hover {
+      background: linear-gradient(135deg, #fde047, #f97316);
+    }
+
+    .btn-emerald-glow {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: #6ee7b7;
+      color: #04130d;
+      font-weight: 900;
+      box-shadow: 0 6px 24px rgba(16, 185, 129, 0.45);
+    }
+
+    /* =====================================================================
+       4. SCREENS: START SCREEN, SPLIT GAME WORKSPACE, SUMMARY SCREEN
+       ===================================================================== */
+    .screen {
+      display: none;
+      width: 100%;
+      flex: 1;
+    }
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* START SCREEN */
+    .start-hero {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .start-card {
+      width: 100%;
+      max-width: 1120px;
+      background: rgba(8, 21, 43, 0.94);
+      backdrop-filter: blur(18px);
+      border: 2px solid rgba(251, 191, 36, 0.45);
+      border-radius: 28px;
+      padding: clamp(24px, 4vw, 46px);
+      box-shadow: var(--shadow-studio);
+      text-align: center;
+    }
+
+    .start-tag {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.5);
+      color: #5eead4;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .start-title {
+      font-size: clamp(32px, 4.5vw, 56px);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #fef9c3, #fbbf24, #2dd4bf);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .start-subtitle {
+      font-size: clamp(19px, 1.8vw, 24px);
+      color: var(--text-secondary);
+      max-width: 840px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+
+    .district-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+
+    .district-card {
+      background: var(--bg-studio-card);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .district-card h4 {
+      color: var(--accent-gold);
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .district-card p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    /* =====================================================================
+       5. STAGE BAR & 40-QUESTION NAVIGATION STRIP
+       ===================================================================== */
+    .nav-dock {
+      background: rgba(6, 17, 36, 0.96);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+      padding: 10px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stage-tab {
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: var(--bg-studio-card);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      color: var(--text-secondary);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .stage-tab.active {
+      background: rgba(251, 191, 36, 0.22);
+      border-color: var(--accent-gold);
+      color: #fef9c3;
+      box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+    }
+
+    .stage-tab .stage-count {
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(4, 11, 26, 0.55);
+      font-size: 13px;
+      color: var(--accent-gold);
+    }
+
+    .q-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .q-pill {
+      position: relative;
+      min-width: 48px;
+      height: 48px;
+      padding: 0 8px;
+      border-radius: 12px;
+      background: #0b1b34;
+      border: 2px solid #1e3a63;
+      color: #cbd5e1;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+    }
+
+    .q-pill:hover {
+      border-color: var(--accent-gold);
+      color: #fff;
+    }
+
+    .q-pill.unanswered {
+      background: #0b1b34;
+      border-color: #1e3a63;
+    }
+
+    .q-pill.answered {
+      background: rgba(251, 191, 36, 0.26);
+      border-color: #fbbf24;
+      color: #fef08a;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+    }
+
+    .q-pill.answered-correct {
+      background: rgba(16, 185, 129, 0.3) !important;
+      border-color: #10b981 !important;
+      color: #a7f3d0 !important;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+    }
+
+    .q-pill.answered-wrong {
+      background: rgba(244, 63, 94, 0.32) !important;
+      border-color: #f43f5e !important;
+      color: #fecdd3 !important;
+      box-shadow: 0 0 12px rgba(244, 63, 94, 0.4);
+    }
+
+    .q-pill.current {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      border-color: #5eead4;
+      color: #ffffff;
+      transform: scale(1.08);
+      box-shadow: 0 0 16px rgba(45, 212, 191, 0.75);
+      z-index: 2;
+    }
+
+    .q-pill.flagged::after {
+      content: '★';
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      font-size: 13px;
+      color: #fb7185;
+      text-shadow: 0 0 4px #000;
+    }
+
+    .q-pill.missing-alert {
+      border-color: #f43f5e !important;
+      background: rgba(244, 63, 94, 0.3) !important;
+      color: #fecdd3 !important;
+      animation: pulseWarn 1s infinite alternate;
+    }
+
+    .q-pill.review-correct {
+      background: rgba(16, 185, 129, 0.3) !important;
+      border-color: #10b981 !important;
+      color: #a7f3d0 !important;
+    }
+
+    .q-pill.review-wrong {
+      background: rgba(244, 63, 94, 0.32) !important;
+      border-color: #f43f5e !important;
+      color: #fecdd3 !important;
+    }
+
+    @keyframes pulseWarn {
+      from { box-shadow: 0 0 4px rgba(244, 63, 94, 0.4); }
+      to { box-shadow: 0 0 16px rgba(244, 63, 94, 0.95); }
+    }
+
+    /* =====================================================================
+       6. SPLIT STUDIO WORKSPACE: LEFT = GAME SCENE, RIGHT = QUESTION + 2-ROW GRID
+       ===================================================================== */
+    .split-workspace {
+      flex: 1;
+      width: 100%;
+      max-width: 1800px;
+      margin: 0 auto;
+      padding: 16px 20px 24px;
+      display: grid;
+      grid-template-columns: minmax(340px, 0.88fr) minmax(440px, 1.22fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1024px) {
+      .split-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* LEFT PANEL: STARRY COASTAL VILLAGE ARTWORK & LIVE ILLUMINATION */
+    .game-scene-panel {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(251, 191, 36, 0.45);
+      background: #040b1a;
+      box-shadow: var(--shadow-studio);
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    #city-bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .scene-overlay-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 18px;
+      background: linear-gradient(180deg, rgba(4, 11, 26, 0.88) 0%, rgba(4, 11, 26, 0) 100%);
+    }
+
+    .scene-district-badge {
+      padding: 7px 14px;
+      border-radius: 12px;
+      background: rgba(8, 21, 43, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fde047;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .scene-overlay-bottom {
+      position: relative;
+      z-index: 2;
+      padding: 14px 18px;
+      background: linear-gradient(0deg, rgba(4, 11, 26, 0.92) 0%, rgba(4, 11, 26, 0) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .scene-caption {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fef9c3;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    /* RIGHT PANEL: QUESTION STAGE BOARD */
+    .stage-board {
+      background: rgba(8, 21, 43, 0.95);
+      backdrop-filter: blur(16px);
+      border: 2px solid rgba(45, 212, 191, 0.35);
+      border-radius: 24px;
+      padding: clamp(18px, 2.2vw, 28px);
+      box-shadow: var(--shadow-studio);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .section-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(18, 49, 84, 0.95), rgba(12, 33, 61, 0.85));
+      border-left: 6px solid var(--accent-gold);
+    }
+
+    .section-instruction {
+      font-size: clamp(19px, 1.55vw, 23px);
+      font-weight: 800;
+      color: #fef9c3;
+      line-height: 1.45;
+    }
+
+    /* Reading / Cloze Passage Box inside Right Column */
+    .passage-panel {
+      background: #061124;
+      border: 2px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .passage-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: #0c213d;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+    }
+
+    .passage-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-gold);
+      letter-spacing: 0.4px;
+    }
+
+    .mobile-passage-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .passage-body.collapsed-mobile {
+      max-height: 235px;
+    }
+
+    .passage-body {
+      padding: 18px 22px;
+      max-height: 360px;
+      font-size: var(--fs-passage);
+      line-height: 1.82;
+      color: #f8fafc;
+      transition: max-height 0.25s ease;
+    }
+
+    .passage-title {
+      font-size: clamp(22px, 2vw, 28px);
+      font-weight: 900;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    /* Synchronized Blank Badge */
+    .blank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 14px;
+      margin: 0 4px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.98em;
+      background: rgba(251, 191, 36, 0.25);
+      border: 2px solid #fbbf24;
+      color: #fde047;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+      vertical-align: baseline;
+    }
+
+    .blank-badge.filled {
+      background: rgba(16, 185, 129, 0.26);
+      border-color: #34d399;
+      color: #a7f3d0;
+    }
+
+    .target-keyword-hl {
+      font-weight: 900;
+      color: #fde047;
+      background: rgba(234, 88, 12, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border-bottom: 3px solid #fbbf24;
+    }
+
+    .evidence-hl {
+      font-weight: 900;
+      color: #04130d;
+      background: #34d399;
+      padding: 2px 8px;
+      border-radius: 6px;
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.75);
+    }
+
+    /* Question Box */
+    .question-panel {
+      background: var(--bg-studio-card);
+      border: 2px solid rgba(45, 212, 191, 0.28);
+      border-radius: 18px;
+      padding: clamp(18px, 2vw, 26px);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .q-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .q-number-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 12px;
+      background: rgba(45, 212, 191, 0.18);
+      border: 2px solid #2dd4bf;
+      color: #5eead4;
+      font-size: clamp(20px, 1.8vw, 25px);
+      font-weight: 900;
+    }
+
+    .q-number-badge.sync-blank {
+      background: rgba(251, 191, 36, 0.22);
+      border-color: #fbbf24;
+      color: #fde047;
+    }
+
+    .btn-flag {
+      min-height: 44px;
+      padding: 7px 14px;
+      border-radius: 12px;
+      background: rgba(18, 49, 84, 0.9);
+      border: 2px solid #2dd4bf;
+      color: #e2e8f0;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-flag.active {
+      background: rgba(244, 63, 94, 0.25);
+      border-color: #f43f5e;
+      color: #fda4af;
+    }
+
+    .question-stem {
+      font-size: var(--fs-question);
+      font-weight: 700;
+      line-height: 1.55;
+      color: #fefce8;
+    }
+
+    .phonetic-u {
+      text-decoration: underline;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+      text-decoration-color: #fbbf24;
+      color: #fde047;
+      font-weight: 900;
+      padding: 0 2px;
+    }
+
+    .writing-clue {
+      color: #fde047;
+      font-weight: 900;
+      background: rgba(234, 88, 12, 0.25);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .visual-stimulus-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      background: #061124;
+      border: 2px dashed rgba(251, 191, 36, 0.45);
+      border-radius: 16px;
+    }
+
+    /* =====================================================================
+       2-ROW GRID FOR ANSWER OPTIONS (2x2 ON TABLET/DESKTOP, 1-COL ON SMALL PHONES)
+       ===================================================================== */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, auto);
+      gap: 14px;
+    }
+
+    .options-grid.single-col-list {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+    }
+
+    @media (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      min-height: 78px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: #08162c;
+      border: 2px solid #1e4273;
+      color: #fefce8;
+      font-size: var(--fs-option);
+      font-weight: 800;
+      text-align: left;
+      line-height: 1.38;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .option-card:hover {
+      background: #102a4f;
+      border-color: #fbbf24;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(251, 191, 36, 0.2);
+    }
+
+    .option-card.selected {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.26), rgba(234, 88, 12, 0.24));
+      border-color: #fbbf24;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.35);
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #123154;
+      border: 2px solid #2dd4bf;
+      color: #5eead4;
+      font-weight: 900;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .option-card.selected .option-letter {
+      background: #fbbf24;
+      border-color: #fef9c3;
+      color: #090d16;
+    }
+
+    /* Review Mode Option States */
+    .option-card.review-is-correct {
+      background: rgba(16, 185, 129, 0.28) !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+    }
+    .option-card.review-is-correct .option-letter {
+      background: #10b981 !important;
+      border-color: #a7f3d0 !important;
+      color: #04130d !important;
+    }
+
+    .option-card.review-is-wrong {
+      background: rgba(244, 63, 94, 0.28) !important;
+      border-color: #f43f5e !important;
+    }
+    .option-card.review-is-wrong .option-letter {
+      background: #f43f5e !important;
+      border-color: #fecdd3 !important;
+      color: #ffffff !important;
+    }
+
+    /* Explanation Box (Visible ONLY after Submit) */
+    .review-explanation-box {
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 2px solid rgba(16, 185, 129, 0.5);
+      font-size: 18px;
+      line-height: 1.6;
+      color: #ecfdf5;
+    }
+
+    .review-explanation-box.wrong-box {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.5);
+      color: #ffe4e6;
+    }
+
+    .evidence-chip {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(52, 211, 153, 0.22);
+      border: 1px solid #34d399;
+      color: #6ee7b7;
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    /* Bottom Action Bar */
+    .stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(251, 191, 36, 0.22);
+    }
+
+    .nav-prev-next {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       7. MODAL DIALOG (NO alert() OR confirm())
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 7, 18, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      background: #08152b;
+      border: 2px solid #fbbf24;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+
+    .modal-card h3 {
+      font-size: 26px;
+      font-weight: 900;
+      color: #fef9c3;
+      margin-bottom: 12px;
+    }
+
+    .modal-card p {
+      font-size: 19px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* =====================================================================
+       8. SUMMARY / RESULTS SCREEN
+       ===================================================================== */
+    .summary-wrapper {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .summary-banner {
+      background: rgba(8, 21, 43, 0.95);
+      border: 2px solid #fbbf24;
+      border-radius: 24px;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(251, 191, 36, 0.28);
+    }
+
+    .summary-banner h2 {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 900;
+      color: #fde047;
+      margin-bottom: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .stat-box {
+      background: var(--bg-studio-card);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .stat-box .stat-label {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-box .stat-val {
+      font-size: 32px;
+      font-weight: 900;
+      color: #2dd4bf;
+    }
+
+    .review-list-card {
+      background: rgba(8, 21, 43, 0.95);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .review-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .review-item {
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: var(--bg-studio-card);
+      border-left: 6px solid #10b981;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .review-item.is-wrong {
+      border-left-color: #f43f5e;
+    }
+    #visual-stimulus-box > * { max-width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- STUDIO HEADER -->
+    <header class="studio-header">
+      <div class="brand-cluster">
+        <span class="brand-badge feed-name"></span>
+        <h1 class="brand-title">LIGHT UP THE KNOWLEDGE CITY</h1>
+      </div>
+
+      <div class="header-controls">
+        <div class="hud-pill" title="City Illumination Progress">
+          <span>🌕 Village Lit:</span>
+          <strong id="hud-lit-count">0 / 40</strong>
+        </div>
+        <button id="btn-sfx-toggle" class="btn-studio" type="button" aria-label="Toggle Sound Effects">
+          🔊 SFX: ON
+        </button>
+        <button id="btn-home" class="btn-studio" type="button">
+          🏠 HOME
+        </button>
+        <button id="btn-restart" class="btn-studio" type="button">
+          🔄 RESTART
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         SCREEN 1: START SCREEN
+         =================================================================== -->
+    <main id="screen-start" class="screen active">
+      <div class="start-hero">
+        <div class="start-card">
+          <div class="start-tag">GRADE <span class="feed-grade"></span> ENGLISH STUDIO • FULL <span class="feed-n"></span>-QUESTION PRACTICE</div>
+          <h2 class="start-title">LIGHT UP THE KNOWLEDGE CITY</h2>
+          <p class="start-subtitle">
+            Beneath the starry coastal night, the hillside village houses and mosaic cobblestone path await your energy.
+            Answer all <span class="feed-n"></span> questions freely across <span class="feed-k"></span> districts to light up every window, cottage, and golden moonbeam!
+          </p>
+
+          <div class="district-preview-grid" id="districtPreview"></div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:16px;">
+            <button id="btn-start-game" class="btn-studio btn-gold-glow" style="font-size:22px; padding:16px 36px;" type="button">
+              ⚡ START MISSION
+            </button>
+            <button id="btn-resume-game" class="btn-studio btn-primary-glow" style="font-size:20px; padding:16px 28px; display:none;" type="button">
+              ▶ RESUME SAVED PROGRESS
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================
+         SCREEN 2: SPLIT GAME / EXAM STUDIO WORKSPACE
+         LEFT = INTERACTIVE STARRY VILLAGE GAME ART
+         RIGHT = PASSAGE + QUESTION WITH 2-ROW OPTION GRID
+         =================================================================== -->
+    <section id="screen-play" class="screen">
+      <!-- Stage & 40-Question Navigation Dock -->
+      <div class="nav-dock">
+        <div id="stage-tabs-bar" class="stage-tabs"></div>
+        <div id="question-strip-bar" class="q-strip"></div>
+      </div>
+
+      <!-- Split 2-Column Main Workspace -->
+      <div class="split-workspace">
+        <!-- LEFT SIDE: INTERACTIVE GAME VISUAL (STARRY COASTAL VILLAGE) -->
+        <aside class="game-scene-panel" aria-label="Knowledge City Visual Stage">
+          <div class="scene-overlay-top">
+            <span id="scene-stage-tag" class="scene-district-badge">Stage 1: Phonetics &amp; Stress</span>
+            <span id="mode-indicator-badge" class="hud-pill" style="padding:6px 12px; font-size:15px;">
+              <span>Mode:</span>
+              <strong id="mode-label" style="color:#2dd4bf; font-size:16px;">PRACTICE</strong>
+            </span>
+          </div>
+
+          <canvas id="city-bg-canvas"></canvas>
+
+          <div class="scene-overlay-bottom">
+            <span id="scene-status-caption" class="scene-caption">
+              ✨ Each answered question lights a window &amp; mosaic stone!
+            </span>
+          </div>
+        </aside>
+
+        <!-- RIGHT SIDE: QUESTION & 2-ROW ANSWER GRID -->
+        <div class="stage-board">
+          <!-- Section Instruction Banner -->
+          <div class="section-banner">
+            <div id="section-instruction-text" class="section-instruction"></div>
+          </div>
+
+          <!-- Passage Panel (shown only on Reading / Cloze questions) -->
+          <div id="passage-panel" class="passage-panel" style="display:none;">
+            <div class="passage-toolbar">
+              <span id="passage-header-label" class="passage-label">READING PASSAGE</span>
+              <div class="mobile-passage-actions">
+                <button id="btn-toggle-passage" class="btn-studio" style="min-height:44px; padding:4px 12px; font-size:14px;" type="button">
+                  Expand Passage
+                </button>
+                <button id="btn-jump-question" class="btn-studio btn-primary-glow" style="min-height:44px; padding:4px 12px; font-size:14px;" type="button">
+                  To Question ↓
+                </button>
+              </div>
+            </div>
+            <div id="passage-body" class="passage-body studio-scroll"></div>
+          </div>
+
+          <!-- Question & 2-Row Options Card -->
+          <div id="question-panel" class="question-panel">
+            <div>
+              <div class="q-header-row">
+                <div id="q-number-badge" class="q-number-badge">Question 1</div>
+                <button id="btn-flag-question" class="btn-flag" type="button">
+                  ☆ Flag for Review
+                </button>
+              </div>
+
+              <!-- Optional Visual Sign/Notice -->
+              <div id="visual-stimulus-box" class="visual-stimulus-box" style="display:none; margin-top:14px;"></div>
+
+              <!-- Question Stem -->
+              <div id="question-stem" class="question-stem" style="margin-top:14px;"></div>
+            </div>
+
+            <!-- 2-Row Grid of 4 Answer Cards -->
+            <div id="options-grid" class="options-grid"></div>
+
+            <!-- Post-Submit Evidence & Explanation Box -->
+            <div id="review-explanation-box" class="review-explanation-box" style="display:none;"></div>
+          </div>
+
+          <!-- Footer Controls -->
+          <div class="stage-footer">
+            <div class="nav-prev-next" style="width:100%; justify-content:space-between;">
+              <button id="btn-prev-q" class="btn-studio" style="min-width:150px;" type="button">
+                ← Previous
+              </button>
+              <button id="btn-back-summary" class="btn-studio btn-primary-glow" style="display:none;" type="button">
+                📊 Back to Scoreboard
+              </button>
+              <button id="btn-next-q" class="btn-studio btn-gold-glow" style="min-width:170px; font-size:21px;" type="button">
+                Next →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCREEN 3: FINAL SCOREBOARD & EVIDENCE REVIEW
+         =================================================================== -->
+    <section id="screen-summary" class="screen">
+      <div class="summary-wrapper">
+        <div class="summary-banner">
+          <h2 id="summary-headline">CITY POWER GRID REPORT</h2>
+          <p id="summary-subtext" style="font-size:20px; color:#cbd5e1;">
+            Click any question below to jump back to the stage and see the highlighted evidence inside the passage!
+          </p>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Correct Answers</div>
+              <div id="stat-correct" class="stat-val" style="color:#10b981;">0 / 40</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Incorrect / Blank</div>
+              <div id="stat-wrong" class="stat-val" style="color:#f43f5e;">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">10-Point Scale Score</div>
+              <div id="stat-scale10" class="stat-val" style="color:#fbbf24;">0.00</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">City Illumination</div>
+              <div id="stat-percent" class="stat-val" style="color:#38bdf8;">0%</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:14px;">
+            <button id="btn-review-all-stage" class="btn-studio btn-primary-glow" type="button">
+              🔍 Inspect Answers &amp; Evidence on Stage
+            </button>
+            <button id="btn-summary-restart" class="btn-studio btn-gold-glow" type="button">
+              🔄 Play Again (Reset)
+            </button>
+          </div>
+        </div>
+
+        <div class="review-list-card">
+          <div class="review-filter-bar">
+            <h3 style="font-size:24px; font-weight:900; color:#f8fafc;">Detailed Answer Key &amp; Topics to Review</h3>
+            <div style="display:flex; gap:10px;">
+              <button id="filter-all" class="btn-studio btn-primary-glow" type="button">All (<span class="feed-n"></span>)</button>
+              <button id="filter-wrong" class="btn-studio" type="button">Needs Review Only (✕)</button>
+            </div>
+          </div>
+          <div id="summary-review-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CUSTOM MODAL DIALOG (Replaces alert / confirm) -->
+  <div id="studio-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modal-title">Notice</h3>
+      <p id="modal-message"></p>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script id="game-data" type="application/json">{"meta": {"school": "NT", "schoolCode": "NT", "grade": 9, "gradeLabel": "Grade 9", "totalMinutes": 45, "title": "NT - 1st Semester Test – Grade 9", "levels": [{"id": 1, "name": "Level 1: Sounds, Stress & Grammar", "desc": "Questions 1-12"}, {"id": 2, "name": "Level 2: Cloze & Text Order", "desc": "Questions 13-24"}, {"id": 3, "name": "Level 3: Sentences & Signs", "desc": "Questions 25-30"}, {"id": 4, "name": "Level 4: BOSS – Reading", "desc": "Questions 31-40", "boss": true}], "term": "CKI", "pageTitle": "NT - 1st Semester Test – Grade 9", "subtitle": "NT - 1st Semester Test • Grade 9", "badge": "NT - 1ST SEMESTER TEST • GRADE 9", "reportName": "NT - 1st Semester Test", "revision": false, "shuffleOptions": true}, "questions": [{"level": 1, "tag": "PRONUNCIATION", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "question": "Question 1", "options": ["fo<u>l<\/u>k", "<u>l<\/u>ack", "comp<u>l<\/u>ex", "bust<u>l<\/u>ing"], "correct": 0, "explanation": "The 'l' in 'folk' is silent; the others have /l/."}, {"level": 1, "tag": "PRONUNCIATION", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "question": "Question 2", "options": ["c<u>a<\/u>mpus", "<u>a<\/u>nniversary", "c<u>a<\/u>stle", "distr<u>a<\/u>ction"], "correct": 2, "explanation": "'castle' has /ɑː/; the others have /æ/."}, {"level": 1, "tag": "WORD STRESS", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "question": "Question 3", "options": ["pursue", "household", "nuclear", "structure"], "correct": 0, "explanation": "'pursue' is stressed on the 2nd syllable; the others on the 1st."}, {"level": 1, "tag": "WORD STRESS", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "question": "Question 4", "options": ["memorable", "electrician", "generation", "contribution"], "correct": 0, "explanation": "'memorable' is stressed on the 1st syllable; the others on the 3rd."}, {"level": 1, "tag": "VOCABULARY & GRAMMAR", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 5. The historical documents found in the library are well ____________ for future generations.", "options": ["occupied", "preserved", "discovered", "contributed"], "correct": 1, "explanation": "preserve documents = bảo quản, lưu giữ."}, {"level": 1, "tag": "VOCABULARY & GRAMMAR", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 6. I ________________ in various exciting outdoor activities so far.", "options": ["participated", "have participated", "participate", "am participating"], "correct": 1, "explanation": "so far → present perfect: have participated."}, {"level": 1, "tag": "VOCABULARY & GRAMMAR", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 7. Do you fancy _____________ an eco-tour of Langbiang Mountain?", "options": ["taking", "take", "to take", "to taking"], "correct": 0, "explanation": "fancy + V-ing: taking."}, {"level": 1, "tag": "VOCABULARY & GRAMMAR", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 8. We wish we ________ Chung cake at Tet annually.", "options": ["have make", "make", "have made", "made"], "correct": 3, "explanation": "wish + past simple for the present: made."}, {"level": 1, "tag": "VOCABULARY & GRAMMAR", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 9. The relationship among members in our family is quite ________. We can express our opinions and our parents listen to us.", "options": ["stressful", "convenient", "democratic", "modern"], "correct": 2, "explanation": "We can give opinions and parents listen: democratic."}, {"level": 1, "tag": "VOCABULARY & GRAMMAR", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 10. The young boy tried to ____ a jeep but he felt too scared to handle the rough terrain.", "options": ["cycle", "run", "ride", "sail"], "correct": 2, "explanation": "ride a jeep, ride a bike/horse."}, {"level": 1, "tag": "VOCABULARY & GRAMMAR", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 11. Kathy and Alex are talking about Alex's time in Ha Noi.<br>Alex: Kathy, thank you very much for showing me around Ha Noi.<br>Kathy: _____________", "options": ["You're welcome.", "That's not true.", "I can't agree more.", "I'm fine."], "correct": 0, "explanation": "Reply to thanks: You're welcome."}, {"level": 1, "tag": "VOCABULARY & GRAMMAR", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 12. These local __________ can make very beautiful traditional conical hats.", "options": ["artisans", "electricians", "firefighters", "policemen"], "correct": 0, "explanation": "artisans (thợ thủ công) make conical hats."}, {"level": 2, "tag": "CLOZE", "instruction": "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16", "question": "Question 13", "options": ["on", "by", "in", "with"], "correct": 0, "explanation": "on foot = đi bộ.", "passage": "TRANSPORTATION LONG AGO\n1. Before cars were invented, people traveled (13)________ foot or by horse.\n2. Journeys took much longer, and people would often spend weeks reaching their destinations.\n3. Roads were rough, and (14)________ had to (15)________ many hardships.\n4. Despite (16)________ difficulties, people often enjoyed the journey itself and the landscapes they passed through.", "highlight": "(13)"}, {"level": 2, "tag": "CLOZE", "instruction": "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16", "question": "Question 14", "options": ["tourists", "tours", "tourism", "tourist"], "correct": 0, "explanation": "People travelling were tourists (plural noun).", "passage": "TRANSPORTATION LONG AGO\n1. Before cars were invented, people traveled (13)________ foot or by horse.\n2. Journeys took much longer, and people would often spend weeks reaching their destinations.\n3. Roads were rough, and (14)________ had to (15)________ many hardships.\n4. Despite (16)________ difficulties, people often enjoyed the journey itself and the landscapes they passed through.", "highlight": "(14)"}, {"level": 2, "tag": "CLOZE", "instruction": "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16", "question": "Question 15", "options": ["gets over", "coped with", "face up to", "dealt with"], "correct": 2, "explanation": "have to + V: face up to (đối mặt).", "passage": "TRANSPORTATION LONG AGO\n1. Before cars were invented, people traveled (13)________ foot or by horse.\n2. Journeys took much longer, and people would often spend weeks reaching their destinations.\n3. Roads were rough, and (14)________ had to (15)________ many hardships.\n4. Despite (16)________ difficulties, people often enjoyed the journey itself and the landscapes they passed through.", "highlight": "(15)"}, {"level": 2, "tag": "CLOZE", "instruction": "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16", "question": "Question 16", "options": ["a variety of", "a lot", "a great deal of", "a large amount of"], "correct": 0, "explanation": "a variety of + plural noun: a variety of difficulties.", "passage": "TRANSPORTATION LONG AGO\n1. Before cars were invented, people traveled (13)________ foot or by horse.\n2. Journeys took much longer, and people would often spend weeks reaching their destinations.\n3. Roads were rough, and (14)________ had to (15)________ many hardships.\n4. Despite (16)________ difficulties, people often enjoyed the journey itself and the landscapes they passed through.", "highlight": "(16)"}, {"level": 2, "tag": "TEXT ORDER", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.", "question": "Question 17. Put the sentences (a-c) in the correct order, then fill in the blank to make a logical text. To maintain a balanced diet, it’s important to eat a variety of foods. ..............", "options": ["b - c- a", "a - c - b", "c - b - a", "b - a - c"], "correct": 0, "explanation": "b (fruit and vegetables) → c (also avoid processed foods) → a (Above all, drink water).", "passage": "a. Above all, remember to drink plenty of water throughout the day.\nb. You should include fruits and vegetables in your meals, as they provide essential vitamins.\nc. It’s also advisable for you to avoid processed foods and try to cook at home as much as possible."}, {"level": 2, "tag": "TEXT ORDER", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.", "question": "Question 18. Choose the sentence that can end the text (in Question 17) most appropriately.", "options": ["Additionally, eating smaller portions can help you manage your weight.", "Eating a balanced diet will improve your overall health and well-being.", "Finally, don’t forget to treat yourself often.", "Processed foods are the best choice for a balanced diet."], "correct": 1, "explanation": "B sums up the benefit of a balanced diet.", "passage": "a. Above all, remember to drink plenty of water throughout the day.\nb. You should include fruits and vegetables in your meals, as they provide essential vitamins.\nc. It’s also advisable for you to avoid processed foods and try to cook at home as much as possible."}, {"level": 2, "tag": "CLOZE", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "question": "Question 19", "options": ["with", "from", "in", "on"], "correct": 1, "explanation": "differ from = khác với.", "passage": "Living in Vietnam today differs greatly (19) ____ the lifestyle of 100 years ago. People in the past mainly worked in agriculture whereas today there are significantly less people working in this sector of the economy. These days, by comparison, people are more likely to be employed in manufacturing and tourism than in the rice fields. Moreover, Vietnam, which was traditionally agrarian, is transforming into (20) __________. While agriculture is still an important component of the Vietnamese economy, other enterprises are accounting for an increasing amount of economic activity.\n(21)__________, along with the differences, similarities also exist. The people of Vietnam have retained many of the characteristics of (22) ______. The Vietnamese are (23) ____ they were in the past. This is best exemplified in the way they welcome foreigners to their unique country. Moreover, the resilience and determination of the people of Vietnam has not changed. The Vietnamese work collectively and happily towards the (24) _______of their country.", "highlight": "(19)"}, {"level": 2, "tag": "CLOZE", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "question": "Question 20", "options": ["an entirely different country", "an different entirely country", "an different country entirely", "entirely different an country"], "correct": 0, "explanation": "an + adverb + adjective + noun: an entirely different country.", "passage": "Living in Vietnam today differs greatly (19) ____ the lifestyle of 100 years ago. People in the past mainly worked in agriculture whereas today there are significantly less people working in this sector of the economy. These days, by comparison, people are more likely to be employed in manufacturing and tourism than in the rice fields. Moreover, Vietnam, which was traditionally agrarian, is transforming into (20) __________. While agriculture is still an important component of the Vietnamese economy, other enterprises are accounting for an increasing amount of economic activity.\n(21)__________, along with the differences, similarities also exist. The people of Vietnam have retained many of the characteristics of (22) ______. The Vietnamese are (23) ____ they were in the past. This is best exemplified in the way they welcome foreigners to their unique country. Moreover, the resilience and determination of the people of Vietnam has not changed. The Vietnamese work collectively and happily towards the (24) _______of their country.", "highlight": "(20)"}, {"level": 2, "tag": "CLOZE", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "question": "Question 21", "options": ["Therefore", "Moreover", "In addition", "However"], "correct": 3, "explanation": "However shows contrast: along with differences, similarities exist.", "passage": "Living in Vietnam today differs greatly (19) ____ the lifestyle of 100 years ago. People in the past mainly worked in agriculture whereas today there are significantly less people working in this sector of the economy. These days, by comparison, people are more likely to be employed in manufacturing and tourism than in the rice fields. Moreover, Vietnam, which was traditionally agrarian, is transforming into (20) __________. While agriculture is still an important component of the Vietnamese economy, other enterprises are accounting for an increasing amount of economic activity.\n(21)__________, along with the differences, similarities also exist. The people of Vietnam have retained many of the characteristics of (22) ______. The Vietnamese are (23) ____ they were in the past. This is best exemplified in the way they welcome foreigners to their unique country. Moreover, the resilience and determination of the people of Vietnam has not changed. The Vietnamese work collectively and happily towards the (24) _______of their country.", "highlight": "(21)"}, {"level": 2, "tag": "CLOZE", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "question": "Question 22", "options": ["their forefathers", "theirs forefathers", "forefathers of their", "forefathers theirs"], "correct": 0, "explanation": "their forefathers = tổ tiên của họ.", "passage": "Living in Vietnam today differs greatly (19) ____ the lifestyle of 100 years ago. People in the past mainly worked in agriculture whereas today there are significantly less people working in this sector of the economy. These days, by comparison, people are more likely to be employed in manufacturing and tourism than in the rice fields. Moreover, Vietnam, which was traditionally agrarian, is transforming into (20) __________. While agriculture is still an important component of the Vietnamese economy, other enterprises are accounting for an increasing amount of economic activity.\n(21)__________, along with the differences, similarities also exist. The people of Vietnam have retained many of the characteristics of (22) ______. The Vietnamese are (23) ____ they were in the past. This is best exemplified in the way they welcome foreigners to their unique country. Moreover, the resilience and determination of the people of Vietnam has not changed. The Vietnamese work collectively and happily towards the (24) _______of their country.", "highlight": "(22)"}, {"level": 2, "tag": "CLOZE", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "question": "Question 23", "options": ["so friendly today as", "as friendly as today", "as friendly today as", "friendly as today"], "correct": 2, "explanation": "as + adjective + as: as friendly today as they were in the past.", "passage": "Living in Vietnam today differs greatly (19) ____ the lifestyle of 100 years ago. People in the past mainly worked in agriculture whereas today there are significantly less people working in this sector of the economy. These days, by comparison, people are more likely to be employed in manufacturing and tourism than in the rice fields. Moreover, Vietnam, which was traditionally agrarian, is transforming into (20) __________. While agriculture is still an important component of the Vietnamese economy, other enterprises are accounting for an increasing amount of economic activity.\n(21)__________, along with the differences, similarities also exist. The people of Vietnam have retained many of the characteristics of (22) ______. The Vietnamese are (23) ____ they were in the past. This is best exemplified in the way they welcome foreigners to their unique country. Moreover, the resilience and determination of the people of Vietnam has not changed. The Vietnamese work collectively and happily towards the (24) _______of their country.", "highlight": "(23)"}, {"level": 2, "tag": "CLOZE", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "question": "Question 24", "options": ["development", "develop", "developed", "developing"], "correct": 0, "explanation": "the development of their country (noun).", "passage": "Living in Vietnam today differs greatly (19) ____ the lifestyle of 100 years ago. People in the past mainly worked in agriculture whereas today there are significantly less people working in this sector of the economy. These days, by comparison, people are more likely to be employed in manufacturing and tourism than in the rice fields. Moreover, Vietnam, which was traditionally agrarian, is transforming into (20) __________. While agriculture is still an important component of the Vietnamese economy, other enterprises are accounting for an increasing amount of economic activity.\n(21)__________, along with the differences, similarities also exist. The people of Vietnam have retained many of the characteristics of (22) ______. The Vietnamese are (23) ____ they were in the past. This is best exemplified in the way they welcome foreigners to their unique country. Moreover, the resilience and determination of the people of Vietnam has not changed. The Vietnamese work collectively and happily towards the (24) _______of their country.", "highlight": "(24)"}, {"level": 3, "tag": "SENTENCE TRANSFORMATION", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "question": "Question 25. The winter gets close. It becomes dark.", "options": ["The more closer the winter gets, the more darker it becomes.", "The closer the winter gets, the darker it become.", "The closer the winter gets, the darker it becomes.", "The closer the winter get, the darker it becomes."], "correct": 2, "explanation": "The + comparative …, the + comparative: The closer…, the darker it becomes."}, {"level": 3, "tag": "SENTENCE TRANSFORMATION", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "question": "Question 26. The last time Mai travelled to Europe was two years ago.", "options": ["Mai last time travelled to Europe two years ago.", "It has been two years since Mai last travelled to Europe.", "Mai haven’t travelled to Europe for two years.", "Mai began travelling to Europe two years ago."], "correct": 1, "explanation": "The last time … was two years ago = It has been two years since …"}, {"level": 3, "tag": "SENTENCE BUILDING", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "question": "Question 27. Doctor/ advise/cut down/ his/ drinking/./", "options": ["The doctor advised him to cut down on his drinking.", "The doctor has advised him cutting down on his drinking.", "The doctor advise him to cut down his drinking.", "The doctor has advised him cut down on his drinking."], "correct": 0, "explanation": "advise somebody to V; cut down on = cắt giảm."}, {"level": 3, "tag": "SENTENCE BUILDING", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "question": "Question 28. Mai was studying. Her mum didn’t want to bother her.", "options": ["Mai was studying when her mum didn’t want to bother her.", "After Mai was studying, her mum didn’t want to bother her.", "Her mum didn’t want to bother her but she was studying.", "Mai’s mum didn’t want to bother her while she was studying."], "correct": 3, "explanation": "while + past continuous: while she was studying."}, {"level": 3, "tag": "SIGN / NOTICE", "instruction": "Read the following sign or notice and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 29. What does the sign mean?", "options": ["Pedestrians only, no vehicles traffic.", "Pedestrians stop.", "School advance warning, you’re entering school zone.", "Slow down, passengers crossing ahead."], "correct": 2, "explanation": "The sign warns of children crossing: you are entering a school zone.", "notice": "<img src='data:image/png;base64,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' alt='sign' style='max-width:300px;width:100%;display:block;margin:auto'>"}, {"level": 3, "tag": "SIGN / NOTICE", "instruction": "Read the following sign or notice and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 30. What does the notice mean?", "options": ["Pick flowers if you want to take them home.", "Avoid picking flowers to preserve the park's beauty.", "Pick only the flowers that are on the ground.", "Take flowers from the garden only."], "correct": 1, "explanation": "Do not pick the flowers, to keep the park beautiful.", "notice": "<div style='max-width:420px;margin:auto;background:#fffdf5;color:#222;border:3px solid #444;border-radius:10px;padding:14px 18px;text-align:center;font-family:Georgia,serif;line-height:1.45'><div>Please do not pick the flowers.<\/div><div>Help us keep the park beautiful.<\/div><\/div>"}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36", "question": "Question 31. What is the best title of the passage?", "options": ["Saigon: Lost and Found", "Saigon: Then and Now", "Saigon: Now and Then", "Saigon: Hub of the South East Vietnam"], "correct": 1, "explanation": "The passage tells Saigon's past and present: Then and Now.", "passage": "In the early 17th century, most of the southern region of Vietnam was nearly uninhabited and in the position of Ho Chi Minh City, there was a small village formed with a few residents. However, thanks to its advantage in location, the town grew both economically and politically. By the 19th century, this had become a cultural hub of the South as well as an important trading center of the country.\nYou might not know that there was a time Saigon was referred to as the Pearl of the Far East. Sadly, having been through various occurrences and two disastrous wars has stunted the city’s development. Only after the political instabilities had settled, Saigon recovered miraculously and maintained its leading position in terms of both the economics and culture. Officially named as Ho Chi Minh City, Saigon today has 22 districts in total and attracts hundreds of thousands of tourists annually.", "evidence": "In the early 17th century, most of the southern region of Vietnam was nearly uninhabited and in the position of Ho Chi Minh City, there was a small village formed with a few residents."}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36", "question": "Question 32. According to the passage, Saigon was ______ in the early 17th century.", "options": ["a financial center", "an uninhabited region", "a small village", "an important city"], "correct": 2, "explanation": "There was a small village in the position of Ho Chi Minh City.", "passage": "In the early 17th century, most of the southern region of Vietnam was nearly uninhabited and in the position of Ho Chi Minh City, there was a small village formed with a few residents. However, thanks to its advantage in location, the town grew both economically and politically. By the 19th century, this had become a cultural hub of the South as well as an important trading center of the country.\nYou might not know that there was a time Saigon was referred to as the Pearl of the Far East. Sadly, having been through various occurrences and two disastrous wars has stunted the city’s development. Only after the political instabilities had settled, Saigon recovered miraculously and maintained its leading position in terms of both the economics and culture. Officially named as Ho Chi Minh City, Saigon today has 22 districts in total and attracts hundreds of thousands of tourists annually.", "evidence": "In the early 17th century, most of the southern region of Vietnam was nearly uninhabited and in the position of Ho Chi Minh City, there was a small village formed with a few residents."}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36", "question": "Question 33. What happened with Saigon in the 19th century?", "options": ["It became popular all over Asia.", "It became a cultural hub of the South and an important trading center of Vietnam.", "It became the most important trading center in the world.", "It was no longer visited by international tourists."], "correct": 1, "explanation": "By the 19th century, it was a cultural hub and an important trading center.", "passage": "In the early 17th century, most of the southern region of Vietnam was nearly uninhabited and in the position of Ho Chi Minh City, there was a small village formed with a few residents. However, thanks to its advantage in location, the town grew both economically and politically. By the 19th century, this had become a cultural hub of the South as well as an important trading center of the country.\nYou might not know that there was a time Saigon was referred to as the Pearl of the Far East. Sadly, having been through various occurrences and two disastrous wars has stunted the city’s development. Only after the political instabilities had settled, Saigon recovered miraculously and maintained its leading position in terms of both the economics and culture. Officially named as Ho Chi Minh City, Saigon today has 22 districts in total and attracts hundreds of thousands of tourists annually.", "evidence": "By the 19th century, this had become a cultural hub of the South as well as an important trading center of the country."}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36", "question": "Question 34. The word “<span class='tgt-word'>important<\/span>” is OPPOSITE in meaning to ________.", "options": ["crucial", "significant", "vital", "trivial"], "correct": 3, "explanation": "important (quan trọng) ↔ trivial (tầm thường).", "passage": "In the early 17th century, most of the southern region of Vietnam was nearly uninhabited and in the position of Ho Chi Minh City, there was a small village formed with a few residents. However, thanks to its advantage in location, the town grew both economically and politically. By the 19th century, this had become a cultural hub of the South as well as an important trading center of the country.\nYou might not know that there was a time Saigon was referred to as the Pearl of the Far East. Sadly, having been through various occurrences and two disastrous wars has stunted the city’s development. Only after the political instabilities had settled, Saigon recovered miraculously and maintained its leading position in terms of both the economics and culture. Officially named as Ho Chi Minh City, Saigon today has 22 districts in total and attracts hundreds of thousands of tourists annually.", "evidence": "By the 19th century, this had become a cultural hub of the South as well as an important trading center of the country.", "target": "important", "targetIn": "By the 19th century, this had become a cultural hub of the South as well as an important trading center of the country."}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36", "question": "Question 35. According to the passage, which of the following statements is NOT true?", "options": ["Saigon was once known as the Pearl of the Far East.", "Ho Chi Minh City had 22 districts in the early 17th century.", "Saigon recovered economically and culturally after political instabilities.", "Ho Chi Minh City is a popular destination for tourists today."], "correct": 1, "explanation": "Saigon has 22 districts today, not in the 17th century.", "passage": "In the early 17th century, most of the southern region of Vietnam was nearly uninhabited and in the position of Ho Chi Minh City, there was a small village formed with a few residents. However, thanks to its advantage in location, the town grew both economically and politically. By the 19th century, this had become a cultural hub of the South as well as an important trading center of the country.\nYou might not know that there was a time Saigon was referred to as the Pearl of the Far East. Sadly, having been through various occurrences and two disastrous wars has stunted the city’s development. Only after the political instabilities had settled, Saigon recovered miraculously and maintained its leading position in terms of both the economics and culture. Officially named as Ho Chi Minh City, Saigon today has 22 districts in total and attracts hundreds of thousands of tourists annually.", "evidence": "Officially named as Ho Chi Minh City, Saigon today has 22 districts in total and attracts hundreds of thousands of tourists annually."}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36", "question": "Question 36. The word “<span class='tgt-word'>occurrences<\/span>” is CLOSEST in meaning to ________.", "options": ["situation", "adventures", "incidents", "occupation"], "correct": 2, "explanation": "occurrences = incidents (sự việc, biến cố).", "passage": "In the early 17th century, most of the southern region of Vietnam was nearly uninhabited and in the position of Ho Chi Minh City, there was a small village formed with a few residents. However, thanks to its advantage in location, the town grew both economically and politically. By the 19th century, this had become a cultural hub of the South as well as an important trading center of the country.\nYou might not know that there was a time Saigon was referred to as the Pearl of the Far East. Sadly, having been through various occurrences and two disastrous wars has stunted the city’s development. Only after the political instabilities had settled, Saigon recovered miraculously and maintained its leading position in terms of both the economics and culture. Officially named as Ho Chi Minh City, Saigon today has 22 districts in total and attracts hundreds of thousands of tourists annually.", "evidence": "Sadly, having been through various occurrences and two disastrous wars has stunted the city’s development.", "target": "occurrences"}, {"level": 4, "tag": "GAP SENTENCE", "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "question": "Question 37", "options": ["acquiring basic knowledge of Swahili and Afrikaans", "This adventure enhanced my knowledge of camping equipment and taught me problem-solving skills", "maintaining a positive attitude", "I received training in climbing instruction and first aid during this role"], "correct": 0, "explanation": "learning about the wildlife and culture, even acquiring basic Swahili and Afrikaans.", "passage": "During my five-month adventure in Africa, I explored Ethiopia, Kenya, and Tanzania in 2018. I used local transportation and organised my own accommodations, meals, and visas. This experience allowed me to engage in the local culture, traditions, and natural parks. I spent time learning about the wildlife and culture, even (37)____________________________________. This journey taught me independence and the ability to arrange my travel.\nMoreover, I worked as a leader at a summer camp for children in southern England in 2017. I organised various activities such as football, climbing, and campfire games for children aged 9-12. (38) ___________________. I developed skills in providing assistance, (39) _________________________, and strengthening friendships among strangers.\nI also successfully completed the Active Youth Challenge while in high school in 2016. This experience taught me patience and the importance of being friendly. Lastly, I organised a four-day camping and hiking trip in the Scottish mountains with my schoolmates. (40) _________________________ .", "highlight": "(37)", "noShuffle": true}, {"level": 4, "tag": "GAP SENTENCE", "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "question": "Question 38", "options": ["acquiring basic knowledge of Swahili and Afrikaans", "This adventure enhanced my knowledge of camping equipment and taught me problem-solving skills", "maintaining a positive attitude", "I received training in climbing instruction and first aid during this role"], "correct": 3, "explanation": "At the summer camp: I received training in climbing instruction and first aid.", "passage": "During my five-month adventure in Africa, I explored Ethiopia, Kenya, and Tanzania in 2018. I used local transportation and organised my own accommodations, meals, and visas. This experience allowed me to engage in the local culture, traditions, and natural parks. I spent time learning about the wildlife and culture, even (37)____________________________________. This journey taught me independence and the ability to arrange my travel.\nMoreover, I worked as a leader at a summer camp for children in southern England in 2017. I organised various activities such as football, climbing, and campfire games for children aged 9-12. (38) ___________________. I developed skills in providing assistance, (39) _________________________, and strengthening friendships among strangers.\nI also successfully completed the Active Youth Challenge while in high school in 2016. This experience taught me patience and the importance of being friendly. Lastly, I organised a four-day camping and hiking trip in the Scottish mountains with my schoolmates. (40) _________________________ .", "highlight": "(38)", "noShuffle": true}, {"level": 4, "tag": "GAP SENTENCE", "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "question": "Question 39", "options": ["acquiring basic knowledge of Swahili and Afrikaans", "This adventure enhanced my knowledge of camping equipment and taught me problem-solving skills", "maintaining a positive attitude", "I received training in climbing instruction and first aid during this role"], "correct": 2, "explanation": "skills in providing assistance, maintaining a positive attitude…", "passage": "During my five-month adventure in Africa, I explored Ethiopia, Kenya, and Tanzania in 2018. I used local transportation and organised my own accommodations, meals, and visas. This experience allowed me to engage in the local culture, traditions, and natural parks. I spent time learning about the wildlife and culture, even (37)____________________________________. This journey taught me independence and the ability to arrange my travel.\nMoreover, I worked as a leader at a summer camp for children in southern England in 2017. I organised various activities such as football, climbing, and campfire games for children aged 9-12. (38) ___________________. I developed skills in providing assistance, (39) _________________________, and strengthening friendships among strangers.\nI also successfully completed the Active Youth Challenge while in high school in 2016. This experience taught me patience and the importance of being friendly. Lastly, I organised a four-day camping and hiking trip in the Scottish mountains with my schoolmates. (40) _________________________ .", "highlight": "(39)", "noShuffle": true}, {"level": 4, "tag": "GAP SENTENCE", "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "question": "Question 40", "options": ["acquiring basic knowledge of Swahili and Afrikaans", "This adventure enhanced my knowledge of camping equipment and taught me problem-solving skills", "maintaining a positive attitude", "I received training in climbing instruction and first aid during this role"], "correct": 1, "explanation": "After the camping trip: it enhanced my knowledge of camping equipment.", "passage": "During my five-month adventure in Africa, I explored Ethiopia, Kenya, and Tanzania in 2018. I used local transportation and organised my own accommodations, meals, and visas. This experience allowed me to engage in the local culture, traditions, and natural parks. I spent time learning about the wildlife and culture, even (37)____________________________________. This journey taught me independence and the ability to arrange my travel.\nMoreover, I worked as a leader at a summer camp for children in southern England in 2017. I organised various activities such as football, climbing, and campfire games for children aged 9-12. (38) ___________________. I developed skills in providing assistance, (39) _________________________, and strengthening friendships among strangers.\nI also successfully completed the Active Youth Challenge while in high school in 2016. This experience taught me patience and the importance of being friendly. Lastly, I organised a four-day camping and hiking trip in the Scottish mountains with my schoolmates. (40) _________________________ .", "highlight": "(40)", "noShuffle": true}]}</script>
+<script>
+/* ===== CORE ENGINE (shared by all 4 themes) — inlined by scripts/build_game.py ===== */
+const DATA = JSON.parse(document.getElementById('game-data').textContent);
+const META = DATA.meta || {};
+const QUESTIONS = DATA.questions || [];
+
+/* ---------- helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const fmtTime = (sec) => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+const shuffle = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+/* Levels: derived from meta.levels or from the "level" values in the questions */
+function getLevels() {
+  if (META.levels && META.levels.length) return META.levels;
+  const ids = [...new Set(QUESTIONS.map(q => q.level))].sort((a, b) => a - b);
+  return ids.map(id => ({ id, name: 'Level ' + id, desc: '' }));
+}
+const LEVELS = getLevels();
+const levelInfo = (id) => LEVELS.find(l => l.id === id) || { id, name: 'Level ' + id, desc: '' };
+const questionsOfLevel = (id) => QUESTIONS.filter(q => q.level === id);
+const isBossLevel = (id) => { const l = levelInfo(id); return !!l.boss || (id === LEVELS[LEVELS.length - 1].id && LEVELS.length > 1 && META.lastLevelIsBoss !== false); };
+
+/* A question's options, optionally shuffled while remembering the correct one */
+function buildOptions(q) {
+  const items = q.options.map((t, i) => ({ text: t, correct: i === q.correct }));
+  return (META.shuffleOptions && !q.noShuffle) ? shuffle(items) : items; // q.noShuffle: options referenced by letter in the passage (missing-phrase blocks)
+}
+
+/* Marks the target token (e.g. "(3)") inside a reading passage */
+function passageHtml(q, markClass) {
+  if (!q.passage) return '';
+  let html = escapeHtml(q.passage).replace(/\n/g, '<br>');
+  if (q.highlight) {
+    const re = new RegExp('(' + escapeHtml(q.highlight).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'g');
+    html = html.replace(re, '<mark class="' + (markClass || 'hl') + '">$1</mark>');
+  }
+  if (q.target) { // word under question: bold + coloured in the passage; q.targetIn = exact context sentence (e.g. "in paragraph 2")
+    const re = new RegExp('\\b(' + escapeHtml(q.target).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'g');
+    const wrap = (t) => t.replace(re, '<b class="tgt-word">$1</b>');
+    if (q.targetIn) { const ctx = escapeHtml(q.targetIn).replace(/\n/g, '<br>'), k = html.indexOf(ctx); if (k > -1) html = html.slice(0, k) + wrap(ctx) + html.slice(k + ctx.length); }
+    else html = wrap(html);
+  }
+  return html;
+}
+
+/* After an answer is revealed: highlight the evidence sentence(s) in the passage in yellow (q.evidence = string | string[]) */
+function showEvidence(q, el) {
+  if (!q.evidence || !el) return;
+  const list = Array.isArray(q.evidence) ? q.evidence : [q.evidence];
+  let first = null;
+  list.forEach(e => {
+    const re = new RegExp([...escapeHtml(e)].map(ch => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:<[^>]*>)*'));
+    el.innerHTML = el.innerHTML.replace(re, m => '<mark class="evd">' + m + '</mark>');
+  });
+  first = el.querySelector('mark.evd');
+  if (first) setTimeout(() => first.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+}
+
+/* Rank by accuracy; ranks = [[min, label], ...] sorted descending */
+function rankFor(acc, ranks) { for (const [min, label] of ranks) if (acc >= min) return label; return ranks[ranks.length - 1][1]; }
+
+/* Knowledge-review list (shared markup; each theme styles .rv-*) */
+function renderReview(container, items, perfectText) {
+  container.innerHTML = '';
+  if (!items.length) { container.innerHTML = '<div class="rv-perfect">' + perfectText + '</div>'; return; }
+  items.forEach((it, i) => {
+    const d = document.createElement('div');
+    d.className = 'rv-item';
+    d.innerHTML = '<div class="rv-q"><b>' + (i + 1) + '.</b> ' + it.q + '</div>' +
+      (it.yours ? '<div class="rv-yours">✗ Your answer: <s>' + it.yours + '</s></div>' : '') +
+      '<div class="rv-correct">✓ Correct answer: ' + it.correct + '</div>' +
+      '<div class="rv-note">💡 ' + (it.note || '') + '</div>';
+    container.appendChild(d);
+  });
+}
+
+/* ---------- sound (Web Audio, no files needed) ---------- */
+const Sound = {
+  ctx: null, muted: false, timer: null, step: 0,
+  init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); },
+  tone(f, type, dur, vol) {
+    if (this.muted) return; this.init();
+    try {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain(), t = this.ctx.currentTime;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(vol || 0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.15));
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + (dur || 0.15));
+    } catch (e) { }
+  },
+  seq(notes, gap, type, dur, vol) { notes.forEach((f, i) => setTimeout(() => this.tone(f, type, dur, vol), i * gap)); },
+  correct() { this.seq([523.25, 659.25, 783.99], 85, 'sine', 0.2, 0.16); },
+  wrong() { this.seq([220, 165], 130, 'triangle', 0.28, 0.14); },
+  levelUp() { this.seq([440, 554.37, 659.25, 880], 100, 'triangle', 0.22, 0.14); },
+  win() { this.seq([523.25, 659.25, 783.99, 1046.5], 150, 'sine', 0.35, 0.16); },
+  click() { this.tone(700, 'sine', 0.06, 0.08); },
+  /* gentle looping background (kind: 'beat' | 'calm') – kept quiet on purpose */
+  startBgm(kind) {
+    if (this.timer || this.muted) return; this.init(); this.step = 0;
+    const calm = [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 392.0, 349.23];
+    const bass = [130.81, 130.81, 164.81, 146.83];
+    if (kind === 'beat') {
+      this.timer = setInterval(() => {
+        if (this.muted) return;
+        if (this.step % 2 === 0) this.tone(85, 'sine', 0.08, 0.1);
+        this.tone(1300, 'square', 0.03, 0.012);
+        if (this.step % 4 === 0) this.tone(bass[Math.floor(this.step / 4) % 4], 'triangle', 0.2, 0.08);
+        this.step = (this.step + 1) % 16;
+      }, 240);
+    } else {
+      this.timer = setInterval(() => { if (!this.muted) this.tone(calm[this.step++ % calm.length], 'sine', 0.3, 0.03); }, 450);
+    }
+  },
+  stopBgm() { if (this.timer) { clearInterval(this.timer); this.timer = null; } },
+  toggle(kind) { this.muted = !this.muted; if (this.muted) this.stopBgm(); else this.startBgm(kind); return this.muted; }
+};
+
+
+/* ---------- Time spent per question (until the answer is chosen; time away from the page is not counted) ---------- */
+const QTime = (() => {
+  const T = { t: {}, done: {}, cur: -1, since: 0 };
+  const flush = () => { if (T.cur >= 0 && T.since && !T.done[T.cur]) T.t[T.cur] = (T.t[T.cur] || 0) + (Date.now() - T.since) / 1000; T.since = 0; };
+  T.reset = () => { T.t = {}; T.done = {}; T.cur = -1; T.since = 0; };
+  T.show = (i) => { flush(); T.cur = i; T.since = document.visibilityState === 'hidden' ? 0 : Date.now(); };
+  T.answered = (i) => { if (i === T.cur) flush(); T.done[i] = true; };
+  T.stop = () => flush();
+  T.list = (n, ans) => Array.from({ length: n }, (_, i) => ans[i] ? Math.round((T.t[i] || 0) * 10) / 10 : -1); // -1 = not answered
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); else if (T.cur >= 0 && !T.done[T.cur]) T.since = Date.now(); });
+  return T;
+})();
+
+/* ---------- Anti-cheating guard (exam mode): detects leaving the page, blocks copy/paste/right-click, reports to the Sheet ---------- */
+const Guard = (() => {
+  const G = { quietUntil: 0, active: false, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: null };
+  let toastEl = null, hideT = null;
+  const say = (txt) => {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99998;padding:10px 18px;border-radius:14px;background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;font:700 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center'; document.body.appendChild(toastEl); }
+    toastEl.textContent = txt; toastEl.style.display = 'block'; clearTimeout(hideT); hideT = setTimeout(() => toastEl.style.display = 'none', 5000);
+  };
+  const leave = () => { if (!G.active || G.since || Date.now() < G.quietUntil) return; G.since = Date.now(); G.leaves++; };
+  const back = () => {
+    if (!G.active || !G.since || document.visibilityState !== 'visible' || !document.hasFocus()) return;
+    G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0;
+    say('⚠️ Hệ thống đã ghi nhận bạn rời khỏi bài làm (lần ' + G.leaves + ', ' + fmtTime(G.away) + '). Việc này được báo cho giáo viên.');
+    if (META.maxLeaves && G.leaves >= META.maxLeaves && G.onLimit) { const f = G.onLimit; G.onLimit = null; say('⛔ Bạn đã rời khỏi bài làm quá ' + META.maxLeaves + ' lần – bài được nộp tự động.'); setTimeout(f, 1200); }
+  };
+  const block = (e, why) => { if (!G.active) return; const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return; e.preventDefault(); G.blocked++; say('🚫 Không được sao chép / dùng chuột phải trong khi làm bài (' + why + ').'); };
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? leave() : back());
+  window.addEventListener('blur', leave); window.addEventListener('focus', () => setTimeout(back, 50));
+  ['copy', 'cut', 'paste', 'dragstart'].forEach(ev => document.addEventListener(ev, e => block(e, ev)));
+  document.addEventListener('contextmenu', e => block(e, 'chuột phải'));
+  document.addEventListener('keydown', e => {
+    if (!G.active) return; const k = e.key.toLowerCase(), m = e.ctrlKey || e.metaKey;
+    if ((m && ['c', 'x', 'v', 'a', 'p', 's', 'u'].includes(k)) || k === 'f12' || (m && e.shiftKey && ['i', 'j', 'c'].includes(k))) block(e, 'phím tắt');
+  });
+  G.mute = (ms) => { G.quietUntil = Date.now() + (ms || 1000); G.since = 0; }; // ignore blur/focus noise caused by our own confirm() dialogs
+  G.begin = (onLimit) => {
+    Object.assign(G, { active: true, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: onLimit || null });
+    document.body.classList.add('guard-on');
+    if (!document.getElementById('guard-css')) { const st = document.createElement('style'); st.id = 'guard-css'; st.textContent = 'body.guard-on,body.guard-on *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}body.guard-on input,body.guard-on textarea{-webkit-user-select:text!important;user-select:text!important}'; document.head.appendChild(st); }
+    say('🔒 Chế độ làm bài nghiêm túc: mỗi lần chuyển tab/cửa sổ hoặc sao chép đều được ghi lại và báo cho giáo viên.');
+  };
+  G.end = () => {
+    if (G.last) return G.last;
+    if (G.active && G.since) { G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0; }
+    G.active = false; document.body.classList.remove('guard-on');
+    return G.last = { leaves: G.leaves, away: G.away, blocked: G.blocked };
+  };
+  return G;
+})();
+
+/* ---------- Nối với web "Tiếng Anh cùng cô Thủy" (giao thức v1) ----------
+   Web mở bài trong khung kèm ?po=<địa chỉ web>. Trò nhận tên, lớp từ web và gửi điểm về.
+   Điểm thang 10, tính LẦN NỘP ĐẦU (taskId "CK"), làm lại chỉ để luyện. */
+const Web = (() => {
+  const PO = new URLSearchParams(location.search).get('po') || '';
+  const on = window.parent !== window && /^https?:\/\//.test(PO);
+  const W = { on, aid: '' }; let wait = null;
+  const post = (m) => { if (on) window.parent.postMessage(Object.assign({ v: 1 }, m), PO); };
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.value = v || ''; };
+  window.addEventListener('message', (e) => {
+    if (!on || e.source !== window.parent || e.origin !== PO) return;
+    const m = e.data; if (!m || m.v !== 1) return;
+    if (m.type === 'GAME_INIT') { W.aid = String(m.attemptId || ''); const st = m.student || {}; set('stName', st.displayName); set('stClass', st.className); }
+    if (m.type === 'GAME_ACK' && wait && m.submitId === wait.id) {
+      if (m.ok) { wait.say('✅ Đã gửi điểm cho cô giáo' + (m.late ? ' (nộp muộn)' : ''), 'ok'); wait = null; }
+      else if (m.retry) wait.say('📶 Chưa có mạng – giữ trang này, điểm sẽ tự gửi.', 'wait');
+      else { wait.say('⚠️ ' + (m.message || 'Web chưa nhận điểm'), 'bad'); wait = null; }
+    }
+  });
+  let n = 0; const hello = () => { if (!W.aid && n++ < 12) { post({ type: 'GAME_READY' }); setTimeout(hello, 800); } };
+  if (on) hello();
+  W.send = (r, say) => {
+    if (!on) { say('⚠️ Đang mở ngoài web: điểm KHÔNG gửi về cô.', 'bad'); return; }
+    const sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const payload = { taskId: 'CK', level: 'L1', score: Math.round(r.right / r.N * 1000) / 100, max: 10, seconds: r.secs, answers: 'Đúng ' + r.right + '/' + r.N + ((r.wrongList || []).length ? '. Sai/chưa làm: ' + r.wrongList.join(', ') : '') };
+    let tries = 0; wait = { id: sid, say }; say('⏳ Đang gửi điểm cho cô giáo…', 'wait');
+    (function go() {
+      if (!wait || wait.id !== sid) return;
+      if (++tries > 8) { say('⚠️ Chưa gửi được điểm. Kiểm tra mạng và báo cô.', 'bad'); return; }
+      if (W.aid) post({ type: 'GAME_SUBMIT', attemptId: W.aid, submitId: sid, payload }); else post({ type: 'GAME_READY' });
+      setTimeout(go, W.aid ? 3000 * tries : 1000);
+    })();
+  };
+  return W;
+})();
+
+/* ---------- Lưu bài làm dở: chỉ cho đề cương (META.revision). Lưu trên chính máy đang làm, xoá khi nộp ---------- */
+const Draft = (() => {
+  const D = { on: !!META.revision }; let key = '', last = null;
+  const sig = () => { let h = 7; for (const c of JSON.stringify(QUESTIONS)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
+  const val = (id) => (document.getElementById(id) || {}).value || '';
+  D.save = (S) => {
+    if (!D.on || !key || !S.ans) return; last = S;
+    try { localStorage.setItem(key, JSON.stringify({ S: Object.assign({}, S, { skipped: [...S.skipped], opts: undefined, used: Math.round((Date.now() - S.t0) / 1000) }), q: { t: QTime.t, done: QTime.done }, g: { leaves: Guard.leaves, away: Guard.away, blocked: Guard.blocked } })); } catch (e) { }
+  };
+  /* gọi ngay sau khi tạo trạng thái mới: chép bài cũ (nếu có) vào S, trả về số câu đã làm */
+  D.load = (S) => {
+    if (!D.on) return 0;
+    key = 'gs-draft:' + sig() + ':' + val('stName') + ':' + val('stClass'); last = null;
+    let d = null; try { d = JSON.parse(localStorage.getItem(key)); } catch (e) { }
+    if (!d || !d.S || !(d.S.t > 0)) return 0;
+    const used = d.S.used || 0; delete d.S.used;
+    Object.assign(S, d.S, { skipped: new Set(d.S.skipped), t0: Date.now() - used * 1000 });
+    Object.assign(QTime.t, d.q.t); Object.assign(QTime.done, d.q.done); Object.assign(Guard, d.g);
+    return Object.keys(S.ans).length;
+  };
+  D.clear = () => { if (key) try { localStorage.removeItem(key); } catch (e) { } key = ''; last = null; };
+  window.addEventListener('pagehide', () => { if (last) D.save(last); });
+  return D;
+})();
+const draftRule = () => Draft.on ? ' 💾 Bài được tự lưu: có thể thoát ra, lần sau mở lại trên cùng máy để làm tiếp.' : '';
+
+/* Đề dài: trên điện thoại bảng số câu cuộn trong khung thấp để không đẩy câu hỏi xuống xa */
+if (QUESTIONS.length > 40) { const st = document.createElement('style'); st.textContent = '@media(max-width:900px){.nvbox{max-height:176px!important;overflow-y:auto!important;overscroll-behavior:contain;padding:3px!important;align-content:start}}'; document.head.appendChild(st); }
+function showCurrent(el) { const b = el.querySelector('.nv.cur'); el.classList.add('nvbox'); if (!b) return; const r = b.getBoundingClientRect(), p = el.getBoundingClientRect(); if (r.top < p.top || r.bottom > p.bottom) el.scrollTop += r.top - p.top - (p.height - r.height) / 2; }
+
+/* Điện thoại: chọn câu xong thì đưa thẳng tới câu hỏi */
+function toQuestion() { if (innerWidth > 900) return; const e = ['qn', 'qTag', 'exb', 'hz'].map(i => document.getElementById(i)).find(Boolean); if (e) e.scrollIntoView({ block: 'start' }); }
+
+/* ---------- Đề cương: bảng số chia theo cụm kiến thức (q.group), bấm cụm nào chỉ hiện số câu của cụm đó ---------- */
+const groupOf = (q) => q.group || levelInfo(q.level).name.replace(/^Level \d+\s*:?\s*/i, '').replace(/^BOSS\s*[–—:-]\s*/i, '');
+function groupTabs(el, order, ans, cur, go) {
+  if (!META.revision) return;
+  const names = [...new Set(order.map(groupOf))]; if (names.length < 2) return;
+  let bar = el.parentNode.querySelector('.grpbar');
+  if (!bar) { bar = document.createElement('div'); bar.className = 'grpbar'; bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px'; el.parentNode.insertBefore(bar, el); }
+  const active = groupOf(order[cur]);
+  [...el.children].forEach((b, i) => b.style.display = groupOf(order[i]) === active ? '' : 'none');
+  bar.innerHTML = '';
+  names.forEach(n => {
+    const ids = order.map((q, i) => i).filter(i => groupOf(order[i]) === n), done = ids.filter(i => ans[i]).length;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'grp' + (n === active ? ' on' : '');
+    b.style.cssText = 'font:700 13px/1.3 system-ui,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;border:2px solid ' + (n === active ? '#fbbf24;background:#fbbf24;color:#1c1917' : 'rgba(148,163,184,.6);background:rgba(148,163,184,.14);color:inherit');
+    b.textContent = n + ' · ' + done + '/' + ids.length + (done === ids.length ? ' ✓' : '');
+    b.onclick = () => { const to = ids.find(i => !ans[i]); go(to === undefined ? ids[0] : to); if (innerWidth <= 900) setTimeout(() => el.parentNode.querySelector('.grpbar').scrollIntoView({ block: 'start' }), 450); };
+    bar.appendChild(b);
+  });
+}
+
+/* Hộp hỏi trong trang: khung của web chặn confirm()/alert() của trình duyệt */
+function askBox(text, yes) {
+  const o = document.createElement('div');
+  o.id = 'ask-box'; o.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML = '<div style="background:#fff;color:#111;border-radius:18px;padding:22px;max-width:420px;width:100%;text-align:center;font:700 18px/1.5 system-ui,sans-serif"><p style="white-space:pre-line;margin:0 0 16px"></p><button data-a="no" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #94a3b8;background:#fff;color:#111;cursor:pointer">Làm tiếp</button><button data-a="yes" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #15803d;background:#15803d;color:#fff;cursor:pointer">Nộp bài</button></div>';
+  o.querySelector('p').textContent = text;
+  o.onclick = (e) => { const a = e.target.dataset.a; if (!a) return; o.remove(); if (a === 'yes') yes(); };
+  const old = document.getElementById('ask-box'); if (old) old.remove();
+  document.body.appendChild(o);
+}
+
+/* ---------- Report to Google Sheet (optional: only when META.sheetUrl is set by build_game.py) ---------- */
+const Report = (() => {
+  const KEY = 'gs-queue-' + (META.sheetUrl || '').slice(-12), R = {};
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
+  const save = (q) => { try { localStorage.setItem(KEY, JSON.stringify(q)); } catch (e) { } };
+  const badge = (txt, cls) => {
+    let b = document.getElementById('rpt-badge');
+    if (!b) { b = document.createElement('div'); b.id = 'rpt-badge'; b.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;padding:9px 18px;border-radius:999px;font:700 15px/1.3 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:92vw;text-align:center'; document.body.appendChild(b); }
+    b.textContent = txt; b.style.background = cls === 'ok' ? '#dcfce7' : cls === 'wait' ? '#fef3c7' : '#fee2e2'; b.style.color = cls === 'ok' ? '#166534' : cls === 'wait' ? '#92400e' : '#991b1b'; b.style.display = 'block';
+    clearTimeout(b._h); if (cls === 'ok') b._h = setTimeout(() => b.style.display = 'none', 6000);
+  };
+  const post = (rec) => fetch(META.sheetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec) });
+  R.flush = async (quiet) => {
+    if (!META.sheetUrl) return;
+    let q = load(); if (!q.length) return;
+    const left = [];
+    for (const rec of q) { try { await post(rec); } catch (e) { left.push(rec); } }
+    save(left);
+    if (!quiet) left.length ? badge('📶 Chưa có mạng – bài làm đã được lưu, sẽ tự gửi cho cô khi có mạng.', 'wait') : badge('✅ Đã gửi kết quả cho cô giáo!', 'ok');
+  };
+  /* r = result from the game; name/class are read from the start screen inputs (#stName, #stClass) */
+  R.send = (r) => {
+    const ask = document.getElementById('ask-box'); if (ask) ask.remove();
+    if (Web.on || !META.sheetUrl) Web.send(r, badge);
+    if (!META.sheetUrl) return;
+    const v = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+    const rec = { token: META.sheetToken || '', id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      school: META.school || '', grade: META.grade ? 'Khối ' + META.grade : (META.gradeLabel || ''), term: META.term || '', test: META.reportName || META.title || document.title,
+      name: v('stName') || 'Không tên', cls: v('stClass'), score: r.score, combo: r.maxCombo, right: r.right, N: r.N, un: r.un, secs: r.secs, wrong: r.wrongList || [], qt: r.qt || [], leaves: (r.guard || {}).leaves || 0, awaySecs: (r.guard || {}).away || 0, blocked: (r.guard || {}).blocked || 0 };
+    const q = load(); q.push(rec); save(q); badge('⏳ Đang gửi kết quả cho cô giáo…', 'wait'); R.flush();
+  };
+  window.addEventListener('online', () => R.flush(true)); setTimeout(() => R.flush(true), 1500);
+  return R;
+})();
+
+// Cover title: line 1 = school / game name, line 2 = "Grade n" (never wrap "Grade 9" alone), everything centred.
+function coverTitle(el, title, upper) {
+  const t = String(title || ''), m = t.match(/^(.*?)\s*[–—-]\s*(Grade\s*\d+)\s*$/i);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), f = s => upper ? s.toUpperCase() : s;
+  el.style.textAlign = 'center';
+  el.innerHTML = m ? '<span style="display:block">' + esc(f(m[1])) + '</span><span style="display:block;font-size:.8em;margin-top:.15em">' + esc(f(m[2])) + '</span>' : esc(f(t));
+}
+
+/* ===== Đổ đề vào các khuôn dựng từ file gốc của cô (Khu vườn, Tháp, Thành phố mơ ước, Tô màu, Ấp trứng) ===== */
+const FEED = (() => {
+  const F = {};
+  const ORDER = LEVELS.flatMap(l => questionsOfLevel(l.id));
+  const plainText = (s) => { const d = document.createElement('div'); d.innerHTML = String(s || ''); return d.textContent.trim(); };
+  const titleCase = (s) => String(s).toLowerCase().replace(/(^|[\s&/-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+  let h = 7; for (const c of JSON.stringify(QUESTIONS)) h = (h * 31 + c.charCodeAt(0)) | 0;
+  F.sig = (h >>> 0).toString(36);
+  F.title = ('English ' + (META.grade || '') + ' - ' + (META.reportName || META.title || '')).replace('  ', ' ');
+  F.name = META.reportName || META.title || '';
+  F.plain = plainText;
+
+  /* Thứ tự lựa chọn: trộn theo từng máy, mở lại vẫn như cũ */
+  let seed = 0;
+  try { seed = +localStorage.getItem('gs-seed:' + F.sig) || 0; if (!seed) { seed = 1 + Math.floor(Math.random() * 1e9); localStorage.setItem('gs-seed:' + F.sig, seed); } } catch (e) { seed = 12345; }
+  const order = (q, i) => {
+    const a = q.options.map((_, k) => k);
+    if (!META.shuffleOptions || q.noShuffle) return a;
+    let x = (seed + i * 7919) % 2147483647 || 1;
+    for (let k = a.length - 1; k > 0; k--) { x = (x * 48271) % 2147483647; const j = x % (k + 1); [a[k], a[j]] = [a[j], a[k]]; }
+    return a;
+  };
+
+  /* Chặng: đề cương = mỗi cụm kiến thức một chặng; đề thi = tối đa 5 chặng chia đều, chặng cuối là BOSS */
+  const clusters = META.revision ? [...new Set(ORDER.map(groupOf))] : [];
+  const byCluster = clusters.length > 1;
+  const K = byCluster ? clusters.length : Math.min(5, Math.max(1, Math.ceil(ORDER.length / 8)));
+  const stageOf = (q, i) => byCluster ? clusters.indexOf(groupOf(q)) : Math.floor(i * K / ORDER.length);
+
+  const passIds = new Map();
+  F.questions = ORDER.map((q, i) => {
+    const perm = order(q, i);
+    let pid = null;
+    if (q.passage) { if (!passIds.has(q.passage)) passIds.set(q.passage, 'P' + (passIds.size + 1)); pid = passIds.get(q.passage); }
+    const m = q.passage && q.highlight && String(q.highlight).match(/^\((\d+)\)/);
+    return {
+      n: i + 1, src: q, stage: stageOf(q, i), tag: titleCase(q.tag || groupOf(q)),
+      instruction: plainText(q.instruction), stem: q.question, notice: q.notice || '',
+      options: perm.map(k => q.options[k]), answer: perm.indexOf(q.correct),
+      why: q.explanation || '', passageId: pid, blankNo: m ? +m[1] : null,
+      evidenceText: [].concat(q.evidence || []).join(' … ')
+    };
+  });
+
+  F.stages = Array.from({ length: K }, (_, s) => {
+    const qs = F.questions.filter(q => q.stage === s);
+    const boss = !byCluster && K >= 3 && s === K - 1;
+    const topics = byCluster ? clusters[s] : [...new Set(qs.map(q => q.tag))].slice(0, 4).join(', ');
+    const range = qs.length ? qs[0].n + '–' + qs[qs.length - 1].n : '';
+    return { i: s, boss, qs, topics, range, size: qs.length, name: byCluster ? clusters[s] : (boss ? 'BOSS' : 'Stage ' + (s + 1)) };
+  });
+
+  /* Bài đọc: trả về HTML, mỗi trò tự bọc chỗ trống / dẫn chứng / từ khoá bằng class của mình */
+  const rawPass = {}; passIds.forEach((id, text) => rawPass[id] = text);
+  F.passageIds = Object.keys(rawPass);
+  F.passage = (pid, wrap) => {
+    let raw = rawPass[pid];
+    const qs = F.questions.filter(q => q.passageId === pid);
+    let title = '';
+    const nl = raw.indexOf('\n'), first = raw.slice(0, nl).trim();
+    if (nl > 0 && first.length <= 70 && !/[.,:;_]$/.test(first) && !/\(\d+\)/.test(first)) { title = first; raw = raw.slice(nl + 1).replace(/^\n+/, ''); }
+    const blanks = [], marks = [];
+    const spots = (needle, from, to) => { const out = []; if (!needle) return out; for (let k = raw.indexOf(needle, from || 0); k > -1 && k < (to === undefined ? raw.length : to); k = raw.indexOf(needle, k + needle.length)) out.push(k); return out; };
+    qs.forEach(q => {
+      const s = q.src;
+      if (q.blankNo !== null) spots(s.highlight).forEach(k => { const tail = raw.slice(k + s.highlight.length).match(/^\s*_+/); blanks.push({ a: k, b: k + s.highlight.length + (tail ? tail[0].length : 0), n: q.n, no: q.blankNo }); });
+      else spots(s.highlight).forEach(k => marks.push({ a: k, b: k + s.highlight.length, n: q.n, type: 'kw' }));
+      if (s.target) {
+        const c = s.targetIn ? raw.indexOf(s.targetIn) : -1;
+        spots(s.target, c > -1 ? c : 0, c > -1 ? c + s.targetIn.length : undefined).forEach(k => marks.push({ a: k, b: k + s.target.length, n: q.n, type: 'kw' }));
+      }
+      [].concat(s.evidence || []).forEach(e => { const k = raw.indexOf(e); if (k > -1) marks.push({ a: k, b: k + e.length, n: q.n, type: 'ev' }); });
+    });
+    const cuts = new Set([0, raw.length]);
+    marks.concat(blanks).forEach(r => { cuts.add(r.a); cuts.add(r.b); });
+    blanks.forEach(r => [...cuts].forEach(c => { if (c > r.a && c < r.b) cuts.delete(c); }));
+    const pts = [...cuts].sort((a, b) => a - b);
+    let html = '';
+    for (let p = 0; p < pts.length - 1; p++) {
+      const a = pts[p], b = pts[p + 1];
+      const blank = blanks.find(r => r.a === a);
+      let piece = blank ? wrap.blank(blank.n, blank.no, escapeHtml(raw.slice(a, b))) : escapeHtml(raw.slice(a, b)).replace(/\n/g, '<br>');
+      const ids = (type) => [...new Set(marks.filter(r => r.type === type && r.a < b && r.b > a).map(r => r.n))];
+      const kw = ids('kw'), ev = ids('ev');
+      if (kw.length) piece = wrap.kw(kw, piece);
+      if (ev.length) piece = wrap.ev(ev, piece);
+      html += piece;
+    }
+    const nums = qs.map(q => q.n);
+    return { title, html, range: nums.length > 1 ? nums[0] + ' – ' + nums[nums.length - 1] : String(nums[0] || '') };
+  };
+
+  /* Bắt đầu làm bài / nộp bài: ghi nhận rời trang và gửi điểm cho cô (mỗi lượt gửi một lần) */
+  let t0 = Date.now(), sent = false, on = false;
+  F.begin = () => { t0 = Date.now(); sent = false; on = true; Guard.begin(); };
+  F.resume = () => { if (!on) F.begin(); };
+  F.report = (isRight, seconds) => {
+    if (sent) return;
+    sent = true; on = false;
+    const wrongList = F.questions.filter(q => !isRight(q.n)).map(q => 'Q' + q.n);
+    const right = F.questions.length - wrongList.length;
+    Report.send({ right, wrong: wrongList.length, un: 0, N: F.questions.length, score: right * 10, maxCombo: 0, secs: seconds || Math.round((Date.now() - t0) / 1000), wrongList, guard: Guard.end() });
+  };
+  return F;
+})();
+
+</script>
+<script>
+    /* =====================================================================
+       1. EXAM_DATA — 100% AUTHENTIC GRADE 6 EXAM (40 QUESTIONS, VERIFIED KEY)
+       ===================================================================== */
+    const KEYS = ['A', 'B', 'C', 'D'];
+    const EXAM_DATA = {
+      examId: FEED.sig, title: FEED.name,
+      stages: FEED.stages.map(s => ({
+        id: s.i + 1, ids: s.qs.map(q => q.n), topics: s.topics,
+        name: META.revision && FEED.stages.length > 1 ? s.name : `Stage ${s.i + 1}: ${s.topics.split(', ').slice(0, 2).join(' & ')}`,
+        range: [s.qs[0].n, s.qs[s.qs.length - 1].n]
+      })),
+      questions: FEED.questions.map(q => ({
+        id: q.n, stage: q.stage + 1, instruction: q.instruction, stem: q.stem, notice: q.notice, passageId: q.passageId, blankNum: q.blankNo,
+        options: q.options.map((html, k) => ({ key: KEYS[k], html })), correct: KEYS[q.answer], evidence: q.evidenceText, explanation: q.why
+      }))
+    };
+    /* Cảnh thành phố có 40 ô cửa và 40 viên đá: đề dài thì thắp từng đợt 40 câu */
+    const cityBase = () => Math.floor((state.currentQ - 1) / 40) * 40;
+
+    /* =====================================================================
+       2. WEB AUDIO API SYNTHESIZER (NO EXTERNAL AUDIO FILES, SAFE AUTOPLAY)
+       ===================================================================== */
+    class StudioSoundFX {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      playTone(freq, type = "sine", duration = 0.14, gainVal = 0.12, delay = 0) {
+        if (!this.enabled) return;
+        this.ensureContext();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      clickSelect() {
+        this.playTone(587.33, "triangle", 0.11, 0.12, 0);
+        this.playTone(880, "sine", 0.15, 0.1, 0.06);
+      }
+
+      playCorrect() {
+        this.playTone(523.25, "triangle", 0.12, 0.14, 0);
+        this.playTone(659.25, "triangle", 0.14, 0.14, 0.08);
+        this.playTone(783.99, "sine", 0.2, 0.15, 0.16);
+      }
+
+      playWrong() {
+        this.playTone(293.66, "sawtooth", 0.16, 0.11, 0);
+        this.playTone(233.08, "sawtooth", 0.22, 0.11, 0.12);
+      }
+
+      navStep() {
+        this.playTone(440, "sine", 0.08, 0.07, 0);
+      }
+
+      warningPop() {
+        this.playTone(260, "sawtooth", 0.18, 0.09, 0);
+        this.playTone(220, "sawtooth", 0.22, 0.09, 0.12);
+      }
+
+      fanfare() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => {
+          this.playTone(n, "triangle", 0.26, 0.14, idx * 0.09);
+        });
+      }
+    }
+
+    const sfx = new StudioSoundFX();
+
+    /* =====================================================================
+       3. STARRY COASTAL VILLAGE CANVAS ENGINE (INSPIRED BY 121.jpg)
+       40 ILLUMINATED WINDOWS + MOSAIC COBBLESTONE PATH + FULL MOON
+       ===================================================================== */
+    class KnowledgeCityCanvas {
+      constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        this.ctx = this.canvas.getContext("2d");
+        this.houses = [];
+        this.stones = [];
+        this.stars = [];
+        this.animId = null;
+        this.time = 0;
+
+        this.buildVillageScene();
+        this.resize();
+        window.addEventListener("resize", () => this.resize());
+      }
+
+      buildVillageScene() {
+        // 8 charming hillside houses corresponding to 8 stages (total 40 windows)
+        this.houses = [
+          // Foreground warm ochre & terracotta cottages
+          { xPct: 0.62, yPct: 0.56, wPct: 0.25, hPct: 0.20, wall: "#e9b949", roof: "#b45309", cols: 2, rows: 2, qStart: 1 },  // 4
+          { xPct: 0.36, yPct: 0.60, wPct: 0.22, hPct: 0.16, wall: "#f59e0b", roof: "#9a3412", cols: 4, rows: 2, qStart: 5 },  // 8
+          { xPct: 0.85, yPct: 0.63, wPct: 0.14, hPct: 0.14, wall: "#cbd5e1", roof: "#7c2d12", cols: 2, rows: 2, qStart: 13 }, // 4
+          // Midground hillside bay houses
+          { xPct: 0.78, yPct: 0.45, wPct: 0.17, hPct: 0.13, wall: "#eab308", roof: "#9a3412", cols: 2, rows: 1, qStart: 17 }, // 2
+          { xPct: 0.60, yPct: 0.42, wPct: 0.16, hPct: 0.12, wall: "#f472b6", roof: "#be123c", cols: 3, rows: 2, qStart: 19 }, // 6
+          { xPct: 0.72, yPct: 0.33, wPct: 0.14, hPct: 0.10, wall: "#fef08a", roof: "#b45309", cols: 2, rows: 2, qStart: 25 }, // 4
+          { xPct: 0.87, yPct: 0.35, wPct: 0.11, hPct: 0.10, wall: "#93c5fd", roof: "#1e3a8a", cols: 2, rows: 1, qStart: 29 }, // 2
+          { xPct: 0.64, yPct: 0.24, wPct: 0.28, hPct: 0.10, wall: "#fde68a", roof: "#9a3412", cols: 5, rows: 2, qStart: 31 }  // 10
+        ];
+
+        // 40 colorful mosaic cobblestones along the winding coastal path
+        const stonePalette = ["#c084fc", "#f59e0b", "#38bdf8", "#fb7185", "#34d399", "#ea580c", "#fde047"];
+        this.stones = Array.from({ length: 40 }, (_, i) => {
+          const t = i / 39; // 0 = hill top near tree, 1 = foreground bottom
+          const centerX = 0.24 - Math.sin(t * Math.PI * 1.15) * 0.13 + t * 0.22;
+          const y = 0.50 + t * 0.47;
+          const spread = (i % 3 - 1) * (0.025 + t * 0.055);
+          return {
+            qNum: i + 1,
+            xPct: centerX + spread,
+            yPct: y,
+            rx: 8 + t * 18,
+            ry: 5 + t * 10,
+            color: stonePalette[i % stonePalette.length]
+          };
+        });
+
+        this.stars = Array.from({ length: 75 }, () => ({
+          x: Math.random(),
+          y: Math.random() * 0.38,
+          r: Math.random() * 1.8 + 0.6,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      resize() {
+        if (!this.canvas) return;
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        const w = Math.max(300, rect.width);
+        const h = Math.max(420, rect.height);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.canvas.width = w * dpr;
+        this.canvas.height = h * dpr;
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      start() {
+        if (this.animId) cancelAnimationFrame(this.animId);
+        const loop = () => {
+          this.time += 0.028;
+          this.draw();
+          this.animId = requestAnimationFrame(loop);
+        };
+        loop();
+      }
+
+      draw() {
+        if (!this.canvas || !this.canvas.parentElement) return;
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        const ctx = this.ctx;
+
+        const litCount = Object.keys(state.answers).length;
+        const litRatio = litCount / EXAM_DATA.questions.length;
+
+        // 1. Deep Starry Night Sky + Golden Horizon
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.45);
+        skyGrad.addColorStop(0, "#030919");
+        skyGrad.addColorStop(0.55, "#0a244d");
+        skyGrad.addColorStop(0.85, "#0f5268");
+        skyGrad.addColorStop(1, litRatio > 0.5 ? "#fbbf24" : "#d97706");
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h * 0.46);
+
+        // Swirling night clouds
+        ctx.fillStyle = "rgba(14, 45, 92, 0.45)";
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath();
+          ctx.ellipse(w * (0.15 + i * 0.16), h * (0.14 + (i % 2) * 0.06), w * 0.18, h * 0.04, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Twinkling Stars
+        this.stars.forEach((s) => {
+          const alpha = 0.35 + 0.55 * Math.sin(this.time + s.phase);
+          ctx.fillStyle = `rgba(254, 249, 195, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 2. Giant Golden Full Moon (Top Right) + Setting Sun/Moon (Center Horizon)
+        const moonX = w * 0.78;
+        const moonY = h * 0.11;
+        const moonR = Math.min(w, h) * 0.095;
+        const moonGlow = ctx.createRadialGradient(moonX, moonY, moonR * 0.2, moonX, moonY, moonR * (1.7 + litRatio * 0.6));
+        moonGlow.addColorStop(0, "#fef08a");
+        moonGlow.addColorStop(0.45, "#f59e0b");
+        moonGlow.addColorStop(1, "rgba(245, 158, 11, 0)");
+        ctx.fillStyle = moonGlow;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#fbbf24";
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Horizon small golden orb
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(w * 0.56, h * 0.32, moonR * 0.36, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 3. Distant Coastal Mountains
+        ctx.fillStyle = "#062c30";
+        ctx.beginPath();
+        ctx.moveTo(w * 0.45, h * 0.41);
+        ctx.quadraticCurveTo(w * 0.72, h * 0.27, w, h * 0.36);
+        ctx.lineTo(w, h * 0.45);
+        ctx.closePath();
+        ctx.fill();
+
+        // 4. Turquoise Bay Water + Moon Shimmer Reflection
+        const seaGrad = ctx.createLinearGradient(0, h * 0.40, 0, h * 0.72);
+        seaGrad.addColorStop(0, "#0e7490");
+        seaGrad.addColorStop(0.5, "#084c61");
+        seaGrad.addColorStop(1, "#042f40");
+        ctx.fillStyle = seaGrad;
+        ctx.fillRect(0, h * 0.40, w, h * 0.34);
+
+        // Shimmering water ripples
+        ctx.strokeStyle = "rgba(103, 232, 249, 0.32)";
+        ctx.lineWidth = 2;
+        for (let r = 0; r < 10; r++) {
+          const ry = h * (0.42 + r * 0.024);
+          const rx = w * 0.48 + Math.sin(this.time + r) * 14;
+          ctx.beginPath();
+          ctx.moveTo(rx - 35 + r * 2, ry);
+          ctx.lineTo(rx + 45 - r * 2, ry);
+          ctx.stroke();
+        }
+
+        // Tiny white & gold sailboats
+        [
+          { x: 0.08, y: 0.43 },
+          { x: 0.21, y: 0.44 },
+          { x: 0.42, y: 0.42 },
+          { x: 0.51, y: 0.41 }
+        ].forEach((b, idx) => {
+          ctx.fillStyle = idx % 2 === 0 ? "#fef9c3" : "#fde047";
+          ctx.beginPath();
+          ctx.moveTo(w * b.x, h * b.y);
+          ctx.lineTo(w * b.x + 8, h * b.y);
+          ctx.lineTo(w * b.x + 3, h * b.y - 13);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        // 5. Right Hillside Land & Left Emerald Cliff Slope
+        ctx.fillStyle = "#063b2c";
+        ctx.beginPath();
+        ctx.moveTo(w * 0.55, h * 0.42);
+        ctx.quadraticCurveTo(w * 0.78, h * 0.36, w, h * 0.38);
+        ctx.lineTo(w, h);
+        ctx.lineTo(w * 0.30, h);
+        ctx.closePath();
+        ctx.fill();
+
+        // Foreground green grass & dark foliage embankment
+        const hillGrad = ctx.createLinearGradient(0, h * 0.48, 0, h);
+        hillGrad.addColorStop(0, "#0d5c46");
+        hillGrad.addColorStop(0.5, "#063729");
+        hillGrad.addColorStop(1, "#021318");
+        ctx.fillStyle = hillGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.49);
+        ctx.quadraticCurveTo(w * 0.36, h * 0.47, w * 0.44, h * 0.65);
+        ctx.quadraticCurveTo(w * 0.65, h * 0.72, w, h * 0.70);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+
+        // 6. Winding Mosaic Cobblestone Path (40 Stones = 40 Questions)
+        this.stones.forEach((st) => {
+          const sx = st.xPct * w;
+          const sy = st.yPct * h;
+          const isAnswered = Boolean(state.answers[cityBase() + st.qNum]);
+          const isCurrent = state.currentQ === cityBase() + st.qNum;
+
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.rotate(-0.15);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, st.rx, st.ry, 0, 0, Math.PI * 2);
+
+          if (isCurrent) {
+            ctx.fillStyle = "#fde047";
+            ctx.shadowColor = "#fbbf24";
+            ctx.shadowBlur = 18;
+          } else if (isAnswered) {
+            ctx.fillStyle = st.color;
+            ctx.shadowColor = st.color;
+            ctx.shadowBlur = 10;
+          } else {
+            ctx.fillStyle = "rgba(30, 41, 59, 0.72)";
+          }
+          ctx.fill();
+          ctx.strokeStyle = "#040b1a";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // 7. Signature Winding Golden-Trunk Fruit Tree on Left Cliff
+        const treeX = w * 0.25;
+        const treeY = h * 0.49;
+        ctx.strokeStyle = "#b45309";
+        ctx.lineWidth = 11;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(treeX, treeY);
+        ctx.quadraticCurveTo(treeX + 26, treeY - 45, treeX - 10, treeY - 95);
+        ctx.stroke();
+
+        // Tree Canopy
+        ctx.fillStyle = "#064e3b";
+        ctx.beginPath();
+        ctx.ellipse(treeX - 8, treeY - 122, w * 0.16, h * 0.085, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#10b981";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Glowing Orange & Gold Fruits in Canopy
+        const fruitOffsets = [
+          [-45, -125, "#fbbf24"], [-20, -142, "#ea580c"], [12, -138, "#fde047"],
+          [38, -122, "#f97316"], [-32, -108, "#f59e0b"], [5, -112, "#fbbf24"],
+          [28, -104, "#ea580c"], [-58, -114, "#fde047"]
+        ];
+        fruitOffsets.forEach(([dx, dy, col]) => {
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(treeX + dx * (w / 620), treeY + dy * (h / 720), 5.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 8. Multi-Story Coastal Houses & 40 Illuminated Arched Windows
+        this.houses.forEach((house, hIdx) => {
+          const hx = house.xPct * w;
+          const hy = house.yPct * h;
+          const hw = house.wPct * w;
+          const hh = house.hPct * h;
+
+          // House facade with warm depth shading
+          const wallGrad = ctx.createLinearGradient(hx, hy, hx + hw, hy + hh);
+          wallGrad.addColorStop(0, house.wall);
+          wallGrad.addColorStop(1, "#92400e");
+          ctx.fillStyle = wallGrad;
+          ctx.fillRect(hx, hy, hw, hh);
+          ctx.strokeStyle = "#090d16";
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(hx, hy, hw, hh);
+
+          // Multi-story floor cornice divider & balcony rail
+          if (house.rows > 1) {
+            const midY = hy + hh * 0.5;
+            ctx.strokeStyle = "#451a03";
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(hx - 2, midY);
+            ctx.lineTo(hx + hw + 2, midY);
+            ctx.stroke();
+
+            // Wrought-iron decorative balcony on select multi-story houses
+            if (hIdx % 2 === 0) {
+              ctx.fillStyle = "rgba(15, 23, 42, 0.75)";
+              ctx.fillRect(hx + hw * 0.12, midY - 5, hw * 0.76, 5);
+            }
+          }
+
+          // Chimney & warm puff on taller villas
+          if (hIdx < 4) {
+            ctx.fillStyle = house.roof;
+            ctx.fillRect(hx + hw * 0.72, hy - hh * 0.44, Math.max(6, hw * 0.1), hh * 0.25);
+          }
+
+          // Terracotta pitched roof with shingle ribs
+          ctx.fillStyle = house.roof;
+          ctx.beginPath();
+          ctx.moveTo(hx - 5, hy);
+          ctx.lineTo(hx + hw * 0.5, hy - hh * 0.36);
+          ctx.lineTo(hx + hw + 5, hy);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Roof ridge highlight
+          ctx.strokeStyle = "rgba(253, 224, 71, 0.45)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(hx - 2, hy - 1);
+          ctx.lineTo(hx + hw * 0.5, hy - hh * 0.34);
+          ctx.stroke();
+
+          // Windows (1 arched window = 1 question)
+          const padX = hw * 0.13;
+          const padY = hh * 0.14;
+          const cellW = (hw - padX * 2) / house.cols;
+          const cellH = (hh - padY * 1.3) / house.rows;
+          const winW = Math.max(8, cellW * 0.62);
+          const winH = Math.max(10, Math.min(22, cellH * 0.62));
+
+          let qNum = cityBase() + house.qStart;
+          for (let r = 0; r < house.rows; r++) {
+            for (let c = 0; c < house.cols; c++) {
+              const wx = hx + padX + c * cellW + (cellW - winW) / 2;
+              const wy = hy + padY + r * cellH;
+              const isAnswered = Boolean(state.answers[qNum]);
+              const isCurrent = state.currentQ === qNum && state.screen === "play";
+
+              ctx.save();
+              if (state.submitted || isAnswered) {
+                const qObj = EXAM_DATA.questions[qNum - 1] || {};
+                const isRight = state.answers[qNum] === qObj.correct;
+                ctx.fillStyle = isRight ? "#10b981" : "#f43f5e";
+                ctx.shadowColor = isRight ? "#10b981" : "#f43f5e";
+                ctx.shadowBlur = isCurrent ? 16 : 11;
+              } else if (isCurrent) {
+                ctx.fillStyle = "#2dd4bf";
+                ctx.shadowColor = "#2dd4bf";
+                ctx.shadowBlur = 14;
+              } else {
+                ctx.fillStyle = "#091326";
+              }
+
+              // Arched top window silhouette
+              const archR = winW / 2;
+              ctx.beginPath();
+              ctx.arc(wx + archR, wy + archR, archR, Math.PI, 0);
+              ctx.lineTo(wx + winW, wy + winH);
+              ctx.lineTo(wx, wy + winH);
+              ctx.closePath();
+              ctx.fill();
+
+              ctx.strokeStyle = "#090d16";
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
+
+              // Window cross-pane mullion
+              ctx.beginPath();
+              ctx.moveTo(wx + winW * 0.5, wy + 2);
+              ctx.lineTo(wx + winW * 0.5, wy + winH);
+              ctx.stroke();
+              ctx.restore();
+
+              qNum++;
+            }
+          }
+        });
+      }
+    }
+
+    /* =====================================================================
+       4. APPLICATION STATE & LOCALSTORAGE DRAFT PERSISTENCE
+       ===================================================================== */
+    const STORAGE_KEY = "LIGHT_UP_CITY_" + FEED.sig;
+
+    const state = {
+      screen: "start", // 'start' | 'play' | 'summary'
+      currentQ: 1,
+      answers: {}, // { 1: 'B', 2: 'A', ... }
+      flags: {},   // { 5: true, ... }
+      submitted: false,
+      highlightMissing: false,
+      passageExpandedMobile: false,
+      summaryFilter: "all" // 'all' | 'wrong'
+    };
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            currentQ: state.currentQ,
+            answers: state.answers,
+            flags: state.flags,
+            submitted: state.submitted
+          })
+        );
+      } catch (e) {
+        // Ignore storage quota issues safely
+      }
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (data && typeof data === "object") {
+          state.currentQ = data.currentQ || 1;
+          state.answers = data.answers || {};
+          state.flags = data.flags || {};
+          state.submitted = Boolean(data.submitted);
+          return Object.keys(state.answers).length > 0 || state.submitted;
+        }
+      } catch (e) {
+        return false;
+      }
+      return false;
+    }
+
+    function clearDraft() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    /* =====================================================================
+       5. MODAL HELPER (NO alert() OR confirm())
+       ===================================================================== */
+    function showModal({ title, message, buttons }) {
+      const modal = document.getElementById("studio-modal");
+      const titleEl = document.getElementById("modal-title");
+      const msgEl = document.getElementById("modal-message");
+      const actionsEl = document.getElementById("modal-actions");
+
+      titleEl.textContent = title;
+      msgEl.innerHTML = message;
+      actionsEl.innerHTML = "";
+
+      buttons.forEach((btn) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `btn-studio ${btn.className || ""}`;
+        b.textContent = btn.label;
+        b.addEventListener("click", () => {
+          closeModal();
+          if (btn.onClick) btn.onClick();
+        });
+        actionsEl.appendChild(b);
+      });
+
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("studio-modal").classList.remove("open");
+    }
+
+    /* =====================================================================
+       6. VISUAL SVG SIGNS FOR Q29 & Q30
+       ===================================================================== */
+    function renderVisualStimulus(type) {
+      if (type === "sign-no-swimming") {
+        return `
+          <svg width="170" height="220" viewBox="0 0 170 220" aria-label="No Swimming Sign">
+            <rect x="6" y="6" width="158" height="208" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="6"/>
+            <rect x="13" y="13" width="144" height="194" rx="11" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+            <circle cx="85" cy="76" r="46" fill="none" stroke="#dc2626" stroke-width="10"/>
+            <!-- Swimmer silhouette -->
+            <circle cx="64" cy="64" r="7" fill="#0f172a"/>
+            <path d="M72 68 L90 58 L108 62 L94 74 L106 82 L66 82 Z" fill="#0f172a"/>
+            <path d="M48 88 Q60 82 72 88 T96 88 T120 88" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M48 97 Q60 91 72 97 T96 97 T120 97" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+            <line x1="53" y1="44" x2="117" y2="108" stroke="#dc2626" stroke-width="10"/>
+            <text x="85" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#0f172a">NO</text>
+            <text x="85" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="20" fill="#0f172a">SWIMMING</text>
+          </svg>
+        `;
+      }
+      if (type === "notice-wet-floor") {
+        return `
+          <svg width="260" height="130" viewBox="0 0 260 130" aria-label="Wet Floor Notice">
+            <rect x="6" y="6" width="248" height="118" rx="14" fill="#fef08a" stroke="#ca8a04" stroke-width="5"/>
+            <polygon points="130,18 152,54 108,54" fill="#dc2626"/>
+            <text x="130" y="48" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#ffffff">!</text>
+            <text x="130" y="82" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="20" fill="#0f172a">The floor is wet.</text>
+            <text x="130" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="20" fill="#b91c1c">Be careful!</text>
+          </svg>
+        `;
+      }
+      return "";
+    }
+
+    /* =====================================================================
+       7. RENDERING ENGINE (NAVIGATION, PASSAGE, QUESTION, SUMMARY)
+       ===================================================================== */
+    function switchScreen(screenName) {
+      state.screen = screenName;
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      document.getElementById(`screen-${screenName}`).classList.add("active");
+      updateHud();
+    }
+
+    function updateHud() {
+      const answeredCount = Object.keys(state.answers).length;
+      document.getElementById("hud-lit-count").textContent = `${answeredCount} / ${EXAM_DATA.questions.length}`;
+    }
+
+    function renderStageTabs() {
+      const bar = document.getElementById("stage-tabs-bar");
+      bar.innerHTML = "";
+      const currentQuestionObj = EXAM_DATA.questions[state.currentQ - 1];
+
+      EXAM_DATA.stages.forEach((st) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "stage-tab" + (currentQuestionObj.stage === st.id ? " active" : "");
+
+        const totalInStage = st.ids.length;
+        const doneInStage = st.ids.filter(q => state.answers[q]).length;
+
+        btn.innerHTML = `${st.name} <span class="stage-count">${doneInStage}/${totalInStage}</span>`;
+        btn.addEventListener("click", () => {
+          sfx.navStep();
+          goToQuestion(st.ids[0]);
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderQuestionStrip() {
+      const strip = document.getElementById("question-strip-bar");
+      strip.innerHTML = "";
+
+      const curStage = EXAM_DATA.questions[state.currentQ - 1].stage;
+      EXAM_DATA.questions.filter(q => !META.revision || q.stage === curStage).forEach((q) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.textContent = q.id;
+        pill.className = "q-pill";
+
+        const userAns = state.answers[q.id];
+        if (state.submitted) {
+          if (userAns === q.correct) {
+            pill.classList.add("review-correct");
+          } else {
+            pill.classList.add("review-wrong");
+          }
+        } else {
+          if (userAns) {
+            if (userAns === q.correct) {
+              pill.classList.add("answered-correct");
+            } else {
+              pill.classList.add("answered-wrong");
+            }
+          } else {
+            pill.classList.add("unanswered");
+            if (state.highlightMissing) {
+              pill.classList.add("missing-alert");
+            }
+          }
+        }
+
+        if (state.flags[q.id]) {
+          pill.classList.add("flagged");
+        }
+
+        if (state.currentQ === q.id) {
+          pill.classList.add("current");
+        }
+
+        pill.addEventListener("click", () => {
+          sfx.navStep();
+          goToQuestion(q.id);
+        });
+        strip.appendChild(pill);
+      });
+    }
+
+    function renderPassage(qObj) {
+      const panel = document.getElementById("passage-panel");
+      const body = document.getElementById("passage-body");
+      const label = document.getElementById("passage-header-label");
+
+      if (!qObj.passageId) {
+        panel.style.display = "none";
+        return;
+      }
+
+      panel.style.display = "flex";
+      if (state.passageExpandedMobile) {
+        body.classList.remove("collapsed-mobile");
+      } else {
+        body.classList.add("collapsed-mobile");
+      }
+
+      const x = FEED.passage(qObj.passageId, {
+        blank: (n, no) => {
+          const chosen = EXAM_DATA.questions[n - 1].options.find(o => o.key === state.answers[n]);
+          if (n === qObj.id) return `<span class="blank-badge${chosen ? ' filled' : ''}">(${no}) ${chosen ? `${chosen.key}. ${chosen.html}` : '______'}</span>`;
+          return chosen ? `<span style="color:#93c5fd; font-weight:700;">${chosen.html}</span>` : `<span style="color:#64748b;">______</span>`;
+        },
+        ev: (ns, s) => `<span data-ev="${ns.join(',')}">${s}</span>`,
+        kw: (ns, s) => ns.includes(qObj.id) ? `<u><b style="color:#fbbf24">${s}</b></u>` : s
+      });
+      label.textContent = `READING PASSAGE (Question ${x.range})`;
+      body.innerHTML = `<div class="passage-title">${x.title}</div><p>${x.html}</p>`;
+
+      const answered = state.submitted || Boolean(state.answers[qObj.id]);
+      let target = null;
+      body.querySelectorAll("[data-ev]").forEach((span) => {
+        if (answered && span.getAttribute("data-ev").split(",").includes(String(qObj.id))) {
+          span.classList.add("evidence-hl");
+          target = target || span;
+        }
+      });
+      target = target || body.querySelector(".blank-badge");
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+    }
+
+    function renderQuestionStage() {
+      const qObj = EXAM_DATA.questions[state.currentQ - 1];
+
+      renderStageTabs();
+      renderQuestionStrip();
+      updateHud();
+
+      // Update left game scene stage badge & live caption
+      const stageObj = EXAM_DATA.stages.find((s) => s.id === qObj.stage);
+      const sceneStageTag = document.getElementById("scene-stage-tag");
+      if (sceneStageTag && stageObj) {
+        sceneStageTag.textContent = stageObj.name;
+      }
+
+      const sceneCaption = document.getElementById("scene-status-caption");
+      if (sceneCaption) {
+        const answeredCount = Object.keys(state.answers).length;
+        sceneCaption.textContent = state.submitted
+          ? "🌟 Review Mode: Green windows = Correct, Red = Needs Review!"
+          : `✨ Window & Cobblestone #${qObj.id} selected • ${answeredCount}/${EXAM_DATA.questions.length} lit!`;
+      }
+
+      // Mode badge
+      const modeLabel = document.getElementById("mode-label");
+      const modeBadge = document.getElementById("mode-indicator-badge");
+      if (state.submitted) {
+        modeLabel.textContent = "COMPLETED • KEY & EVIDENCE";
+        modeLabel.style.color = "#10b981";
+        modeBadge.style.borderColor = "#10b981";
+      } else {
+        modeLabel.textContent = "INSTANT KEY & EVIDENCE";
+        modeLabel.style.color = "#2dd4bf";
+        modeBadge.style.borderColor = "#2dd4bf";
+      }
+
+      // Instruction banner
+      document.getElementById("section-instruction-text").textContent = qObj.instruction;
+
+      // Render passage if present
+      renderPassage(qObj);
+
+      // Question Number Badge (synchronizes color with blank badge when blankNum exists)
+      const qBadge = document.getElementById("q-number-badge");
+      if (qObj.blankNum) {
+        qBadge.classList.add("sync-blank");
+        qBadge.textContent = `Question ${qObj.id} • Blank (${qObj.blankNum})`;
+      } else {
+        qBadge.classList.remove("sync-blank");
+        qBadge.textContent = `Question ${qObj.id} of ${EXAM_DATA.questions.length}`;
+      }
+
+      // Flag button state
+      const flagBtn = document.getElementById("btn-flag-question");
+      if (state.flags[qObj.id]) {
+        flagBtn.classList.add("active");
+        flagBtn.textContent = "★ Flagged for Review";
+      } else {
+        flagBtn.classList.remove("active");
+        flagBtn.textContent = "☆ Flag for Review";
+      }
+
+      // Visual Sign / Notice Stimulus
+      const visBox = document.getElementById("visual-stimulus-box");
+      if (qObj.notice) {
+        visBox.style.display = "flex";
+        visBox.innerHTML = qObj.notice;
+      } else {
+        visBox.style.display = "none";
+        visBox.innerHTML = "";
+      }
+
+      // Question Stem
+      document.getElementById("question-stem").innerHTML = qObj.stem;
+
+      // Answer Options (4 vertical single-line rows for Q18, 25-32, 36-40; 2-row grid for others)
+      const optsGrid = document.getElementById("options-grid");
+      optsGrid.innerHTML = "";
+      if (qObj.options.some(o => FEED.plain(o.html).length > 24)) {
+        optsGrid.classList.add("single-col-list");
+      } else {
+        optsGrid.classList.remove("single-col-list");
+      }
+
+      const userChoice = state.answers[qObj.id];
+      const showInstantKey = state.submitted || Boolean(userChoice);
+
+      qObj.options.forEach((opt) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "option-card";
+
+        if (!showInstantKey) {
+          card.addEventListener("click", () => {
+            selectOption(qObj.id, opt.key);
+          });
+        } else {
+          // Immediate or post-submit key & evidence styling
+          if (opt.key === qObj.correct) {
+            card.classList.add("review-is-correct");
+          } else if (userChoice === opt.key && userChoice !== qObj.correct) {
+            card.classList.add("review-is-wrong");
+          }
+          card.style.cursor = "default";
+        }
+
+        card.innerHTML = `
+          <span class="option-letter">${opt.key}</span>
+          <span>${opt.html}</span>
+        `;
+        optsGrid.appendChild(card);
+      });
+
+      // Explanation & Evidence Box (Shown immediately once answered or after Submit)
+      const expBox = document.getElementById("review-explanation-box");
+      if (showInstantKey) {
+        const isCorrect = userChoice === qObj.correct;
+        expBox.style.display = "block";
+        expBox.className = "review-explanation-box" + (isCorrect ? "" : " wrong-box");
+        const statusText = isCorrect
+          ? `✅ Correct! Key: ${qObj.correct}`
+          : userChoice
+          ? `❌ Wrong! Your choice: ${userChoice} — Correct Key: ${qObj.correct}`
+          : `⚠️ Unanswered — Correct Key: ${qObj.correct}`;
+
+        expBox.innerHTML = `
+          <div style="font-weight:900; font-size:21px; margin-bottom:6px;">${statusText}</div>
+          <div>${qObj.explanation}</div>
+          ${qObj.evidence ? `<div class="evidence-chip">🔑 Key Evidence: ${qObj.evidence}</div>` : ''}
+        `;
+      } else {
+        expBox.style.display = "none";
+      }
+
+      // Prev / Next / Submit button visibility
+      document.getElementById("btn-prev-q").disabled = state.currentQ === 1;
+
+      const nextBtn = document.getElementById("btn-next-q");
+      const backSummaryBtn = document.getElementById("btn-back-summary");
+      if (state.submitted) {
+        backSummaryBtn.style.display = "inline-flex";
+        nextBtn.textContent = "Next →";
+        nextBtn.disabled = state.currentQ === EXAM_DATA.questions.length;
+      } else {
+        backSummaryBtn.style.display = "none";
+        nextBtn.disabled = false;
+        nextBtn.textContent =
+          state.currentQ === EXAM_DATA.questions.length ? "Finish & Check →" : "Next →";
+      }
+    }
+
+    function goToQuestion(qNum) {
+      if (qNum < 1 || qNum > EXAM_DATA.questions.length) return;
+      state.currentQ = qNum;
+      saveDraft();
+      renderQuestionStage();
+      if (window.cityCanvasInstance) {
+        window.cityCanvasInstance.resize();
+      }
+    }
+
+    function selectOption(qId, optKey) {
+      if (state.submitted || state.answers[qId]) return;
+      const qObj = EXAM_DATA.questions[qId - 1];
+      if (optKey === qObj.correct) {
+        sfx.playCorrect();
+      } else {
+        sfx.playWrong();
+      }
+      state.answers[qId] = optKey;
+      saveDraft();
+      renderQuestionStage();
+    }
+
+    function toggleFlag(qId) {
+      sfx.navStep();
+      if (state.flags[qId]) {
+        delete state.flags[qId];
+      } else {
+        state.flags[qId] = true;
+      }
+      saveDraft();
+      renderQuestionStage();
+    }
+
+    /* =====================================================================
+       8. SUBMIT VALIDATION & SUMMARY REPORT
+       ===================================================================== */
+    function handleAttemptSubmit() {
+      const unanswered = [];
+      const flagged = [];
+
+      EXAM_DATA.questions.forEach((q) => {
+        if (!state.answers[q.id]) unanswered.push(q.id);
+        if (state.flags[q.id]) flagged.push(q.id);
+      });
+
+      if (unanswered.length > 0) {
+        sfx.warningPop();
+        state.highlightMissing = true;
+        renderQuestionStrip();
+
+        const previewList = unanswered.slice(0, 12).join(", ") + (unanswered.length > 12 ? "..." : "");
+        showModal({
+          title: "⚠️ Incomplete City Power Grid!",
+          message: `You still have <strong>${unanswered.length} unanswered question(s)</strong> (Q: ${previewList}).<br>Unanswered questions are now highlighted in red on the top bar.<br><br>Would you like to jump to the first missing question or submit anyway?`,
+          buttons: [
+            {
+              label: `Jump to Question ${unanswered[0]}`,
+              className: "btn-primary-glow",
+              onClick: () => goToQuestion(unanswered[0])
+            },
+            {
+              label: "Submit Anyway",
+              className: "btn-gold-glow",
+              onClick: () => finalizeSubmission()
+            }
+          ]
+        });
+        return;
+      }
+
+      const flagNote =
+        flagged.length > 0
+          ? `<br>You have <strong>${flagged.length} flagged question(s)</strong> (Q: ${flagged.join(", ")}).`
+          : "";
+
+      showModal({
+        title: `🚀 Submit All ${EXAM_DATA.questions.length} Answers?`,
+        message: `All ${EXAM_DATA.questions.length} city windows are powered!${flagNote}<br>Confirm submission to view your score and unlock highlighted passage evidence.`,
+        buttons: [
+          {
+            label: "Keep Checking",
+            className: ""
+          },
+          {
+            label: "Confirm & Submit",
+            className: "btn-emerald-glow",
+            onClick: () => finalizeSubmission()
+          }
+        ]
+      });
+    }
+
+    function finalizeSubmission() {
+      FEED.report(n => state.answers[n] === EXAM_DATA.questions[n - 1].correct);
+      state.submitted = true;
+      state.highlightMissing = false;
+      saveDraft();
+      sfx.fanfare();
+      renderSummaryScreen();
+      switchScreen("summary");
+    }
+
+    function renderSummaryScreen() {
+      let correctCount = 0;
+      EXAM_DATA.questions.forEach((q) => {
+        if (state.answers[q.id] === q.correct) correctCount++;
+      });
+
+      const total = EXAM_DATA.questions.length;
+      const wrongCount = total - correctCount;
+      const scale10 = ((correctCount / total) * 10).toFixed(2);
+      const pct = Math.round((correctCount / total) * 100);
+
+      document.getElementById("stat-correct").textContent = `${correctCount} / ${total}`;
+      document.getElementById("stat-wrong").textContent = `${wrongCount}`;
+      document.getElementById("stat-scale10").textContent = scale10;
+      document.getElementById("stat-percent").textContent = `${pct}%`;
+
+      document.getElementById("summary-headline").textContent =
+        correctCount >= total * 0.8
+          ? "🌟 KNOWLEDGE CITY ILLUMINATED!"
+          : "⚡ CITY POWER REPORT — REVIEW & IMPROVE";
+
+      const listContainer = document.getElementById("summary-review-list");
+      listContainer.innerHTML = "";
+
+      EXAM_DATA.questions.forEach((q) => {
+        const userAns = state.answers[q.id];
+        const isCorrect = userAns === q.correct;
+        if (state.summaryFilter === "wrong" && isCorrect) return;
+
+        const row = document.createElement("div");
+        row.className = "review-item" + (isCorrect ? "" : " is-wrong");
+
+        row.innerHTML = `
+          <div style="flex:1; min-width:260px;">
+            <div style="font-size:19px; font-weight:900; color:${isCorrect ? "#34d399" : "#fb7185"};">
+              ${isCorrect ? "✓" : "✕"} Question ${q.id} — Correct: ${q.correct} ${userAns ? `(Your choice: ${userAns})` : "(Blank)"}
+            </div>
+            <div style="font-size:17px; color:#cbd5e1; margin-top:4px;">
+              🔑 <strong>Evidence:</strong> ${q.evidence || q.explanation}
+            </div>
+          </div>
+          <button type="button" class="btn-studio btn-primary-glow" style="min-height:44px; padding:8px 16px;">
+            View on Stage →
+          </button>
+        `;
+
+        row.querySelector("button").addEventListener("click", () => {
+          sfx.navStep();
+          switchScreen("play");
+          goToQuestion(q.id);
+        });
+
+        listContainer.appendChild(row);
+      });
+    }
+
+    /* =====================================================================
+       9. CLEAN RESET & EVENT BINDINGS
+       ===================================================================== */
+    function resetAllGameData() {
+      FEED.begin();
+      state.currentQ = 1;
+      state.answers = {};
+      state.flags = {};
+      state.submitted = false;
+      state.highlightMissing = false;
+      state.passageExpandedMobile = false;
+      state.summaryFilter = "all";
+      clearDraft();
+      updateHud();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      // Start skyline animation
+      document.querySelectorAll('.feed-name').forEach(e => e.textContent = FEED.name);
+      document.querySelectorAll('.feed-grade').forEach(e => e.textContent = META.grade || '');
+      document.querySelectorAll('.feed-n').forEach(e => e.textContent = EXAM_DATA.questions.length);
+      document.querySelectorAll('.feed-k').forEach(e => e.textContent = EXAM_DATA.stages.length);
+      document.getElementById('districtPreview').innerHTML = EXAM_DATA.stages.map(s => `<div class="district-card"><h4>District ${s.id} • ${META.revision ? s.ids.length + ' questions' : 'Q' + s.range[0] + '–Q' + s.range[1]}</h4><p>${s.topics}</p></div>`).join('');
+      window.cityCanvasInstance = new KnowledgeCityCanvas("city-bg-canvas");
+      window.cityCanvasInstance.start();
+
+      // Check existing saved draft
+      const hasDraft = loadDraft();
+      updateHud();
+      const resumeBtn = document.getElementById("btn-resume-game");
+      if (hasDraft) resumeBtn.style.display = "inline-flex";
+      {
+        resumeBtn.addEventListener("click", () => {
+          sfx.clickSelect();
+          if (!state.submitted) FEED.resume();
+          if (state.submitted) {
+            renderSummaryScreen();
+            switchScreen("summary");
+          } else {
+            switchScreen("play");
+            goToQuestion(state.currentQ);
+          }
+        });
+      }
+
+      // Start fresh mission
+      document.getElementById("btn-start-game").addEventListener("click", () => {
+        resetAllGameData();
+        sfx.fanfare();
+        switchScreen("play");
+        goToQuestion(1);
+      });
+
+      // SFX Toggle
+      const sfxBtn = document.getElementById("btn-sfx-toggle");
+      sfxBtn.addEventListener("click", () => {
+        sfx.enabled = !sfx.enabled;
+        sfxBtn.textContent = sfx.enabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+        if (sfx.enabled) sfx.navStep();
+      });
+
+      // Home button
+      document.getElementById("btn-home").addEventListener("click", () => {
+        sfx.navStep();
+        const hasProgress = Object.keys(state.answers).length > 0;
+        document.getElementById("btn-resume-game").style.display = hasProgress || state.submitted ? "inline-flex" : "none";
+        switchScreen("start");
+      });
+
+      // Restart buttons
+      const triggerRestartConfirm = () => {
+        sfx.warningPop();
+        showModal({
+          title: "🔄 Restart from Scratch?",
+          message: "This will clear all answers, flags, and saved draft progress.",
+          buttons: [
+            { label: "Cancel", className: "" },
+            {
+              label: "Yes, Reset All",
+              className: "btn-gold-glow",
+              onClick: () => {
+                resetAllGameData();
+                switchScreen("play");
+                goToQuestion(1);
+              }
+            }
+          ]
+        });
+      };
+
+      document.getElementById("btn-restart").addEventListener("click", triggerRestartConfirm);
+      document.getElementById("btn-summary-restart").addEventListener("click", () => {
+        resetAllGameData();
+        sfx.fanfare();
+        switchScreen("play");
+        goToQuestion(1);
+      });
+
+      // Prev / Next / Flag / Submit
+      document.getElementById("btn-prev-q").addEventListener("click", () => {
+        if (state.currentQ > 1) {
+          sfx.navStep();
+          goToQuestion(state.currentQ - 1);
+        }
+      });
+
+      document.getElementById("btn-next-q").addEventListener("click", () => {
+        if (state.currentQ < EXAM_DATA.questions.length) {
+          sfx.navStep();
+          goToQuestion(state.currentQ + 1);
+        } else if (!state.submitted) {
+          handleAttemptSubmit();
+        }
+      });
+
+      document.getElementById("btn-flag-question").addEventListener("click", () => {
+        toggleFlag(state.currentQ);
+      });
+
+      document.getElementById("btn-back-summary").addEventListener("click", () => {
+        sfx.navStep();
+        renderSummaryScreen();
+        switchScreen("summary");
+      });
+
+      // Mobile Passage Expand & Jump-to-Question helpers
+      document.getElementById("btn-toggle-passage").addEventListener("click", (e) => {
+        state.passageExpandedMobile = !state.passageExpandedMobile;
+        e.target.textContent = state.passageExpandedMobile ? "Collapse" : "Expand";
+        renderPassage(EXAM_DATA.questions[state.currentQ - 1]);
+      });
+
+      document.getElementById("btn-jump-question").addEventListener("click", () => {
+        document.getElementById("question-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      // Summary filter buttons
+      document.getElementById("filter-all").addEventListener("click", (e) => {
+        state.summaryFilter = "all";
+        e.target.classList.add("btn-primary-glow");
+        document.getElementById("filter-wrong").classList.remove("btn-primary-glow");
+        renderSummaryScreen();
+      });
+
+      document.getElementById("filter-wrong").addEventListener("click", (e) => {
+        state.summaryFilter = "wrong";
+        e.target.classList.add("btn-primary-glow");
+        document.getElementById("filter-all").classList.remove("btn-primary-glow");
+        renderSummaryScreen();
+      });
+
+      document.getElementById("btn-review-all-stage").addEventListener("click", () => {
+        sfx.navStep();
+        switchScreen("play");
+        goToQuestion(1);
+      });
+
+      // Keyboard shortcuts (A/B/C/D or 1/2/3/4, Left/Right arrows)
+      window.addEventListener("keydown", (e) => {
+        if (state.screen !== "play") return;
+        if (document.getElementById("studio-modal").classList.contains("open")) return;
+
+        const key = e.key.toUpperCase();
+        if (["A", "B", "C", "D"].includes(key) && !state.submitted && !state.answers[state.currentQ]) {
+          selectOption(state.currentQ, key);
+        } else if (["1", "2", "3", "4"].includes(key) && !state.submitted && !state.answers[state.currentQ]) {
+          const map = { "1": "A", "2": "B", "3": "C", "4": "D" };
+          selectOption(state.currentQ, map[key]);
+        } else if (e.key === "ArrowLeft" && state.currentQ > 1) {
+          sfx.navStep();
+          goToQuestion(state.currentQ - 1);
+        } else if (e.key === "ArrowRight" && state.currentQ < EXAM_DATA.questions.length) {
+          sfx.navStep();
+          goToQuestion(state.currentQ + 1);
+        }
+      });
+
+      // Warn on page unload if in-progress and unsubmitted
+      window.addEventListener("beforeunload", (e) => {
+        if (state.screen === "play" && !state.submitted && Object.keys(state.answers).length > 0) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
