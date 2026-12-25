@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NT - 2nd Mid-Semester Test – Grade 9</title>
+    <style>
+        /* ==========================================================================
+           1. THIẾT LẬP GIAO DIỆN & BIẾN MÀU SẮC (CỠ CHỮ SIÊU TO GẤP 4 LẦN)
+           ========================================================================== */
+        :root {
+            --studio-bg-top: #090d16;
+            --studio-bg-mid: #111827;
+            --studio-bg-bottom: #064e3b;
+            --wood-dark: #451a03;
+            --wood-light: #92400e;
+            --leaf-dark: #065f46;
+            --leaf-mid: #059669;
+            --leaf-light: #34d399;
+            --panel-bg: rgba(15, 23, 42, 0.94);
+            --card-surface: rgba(30, 41, 59, 0.88);
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --accent-gold: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-blue: #38bdf8;
+            --accent-purple: #a855f7;
+            --font-main: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: clamp(22px, 2.4vw, 34px);
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: var(--font-main);
+            background:
+                radial-gradient(circle at 50% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 52%),
+                radial-gradient(circle at 50% 62%, rgba(251, 191, 36, 0.1) 0%, transparent 58%),
+                linear-gradient(180deg, var(--studio-bg-top) 0%, var(--studio-bg-mid) 74%, #065f46 75%, #022c22 100%);
+            color: var(--text-main);
+        }
+
+        /* ==========================================================================
+           2. KHUNG CHỨA GAME CHÍNH & HIỆU ỨNG STUDIO SPOTLIGHT
+           ========================================================================== */
+        #game-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 0%, rgba(148, 163, 184, 0.12), transparent 65%);
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(148, 163, 184, 0.1);
+            border-radius: 50px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatCloud linear infinite;
+            filter: blur(1px);
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+        .cloud-1 { width: 140px; height: 48px; top: 8%; left: -160px; animation-duration: 38s; }
+        .cloud-1::before { width: 65px; height: 65px; top: -30px; left: 20px; }
+        .cloud-1::after { width: 48px; height: 48px; top: -18px; left: 70px; }
+
+        .cloud-2 { width: 170px; height: 54px; top: 18%; left: -210px; animation-duration: 52s; animation-delay: 10s; }
+        .cloud-2::before { width: 78px; height: 78px; top: -35px; left: 28px; }
+        .cloud-2::after { width: 56px; height: 56px; top: -22px; left: 90px; }
+
+        @keyframes floatCloud {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 260px)); }
+        }
+
+        /* ==========================================================================
+           3. THANH TRẠNG THÁI (HUD) & THANH CÔNG CỤ 40 CÂU PHÍA TRÊN
+           ========================================================================== */
+        #hud {
+            position: relative;
+            z-index: 20;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 16px;
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 2.5px solid rgba(56, 189, 248, 0.3);
+            gap: 8px;
+        }
+
+        .hud-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 13px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 0.88rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+            background: rgba(30, 41, 59, 0.9);
+            border: 2.5px solid rgba(148, 163, 184, 0.35);
+            color: #f8fafc;
+        }
+
+        .badge-level { background: rgba(120, 53, 15, 0.65); border-color: #f59e0b; color: #fde68a; }
+        .badge-score { background: rgba(6, 78, 59, 0.7); border-color: #34d399; color: #a7f3d0; }
+        .badge-combo { background: rgba(127, 29, 29, 0.7); border-color: #f87171; color: #fecaca; }
+
+        /* Thanh công cụ 40 câu phía trên */
+        #question-toolbar {
+            position: relative;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            background: rgba(9, 13, 22, 0.9);
+            border-bottom: 2px solid rgba(56, 189, 248, 0.25);
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #38bdf8 #0f172a;
+        }
+        .q-pill {
+            flex-shrink: 0;
+            min-width: 44px;
+            height: 30px;
+            padding: 0 6px;
+            border-radius: 8px;
+            border: 2px solid rgba(148, 163, 184, 0.4);
+            background: rgba(30, 41, 59, 0.92);
+            color: #e2e8f0;
+            font-weight: 900;
+            font-size: 0.62rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .q-pill:hover {
+            border-color: #38bdf8;
+            transform: translateY(-1px);
+        }
+        .q-pill.done {
+            background: #059669;
+            border-color: #34d399;
+            color: #ffffff;
+        }
+        .q-pill.wrong {
+            background: #dc2626;
+            border-color: #f87171;
+            color: #ffffff;
+            cursor: pointer;
+        }
+        .q-pill.next { animation: nextPill 0.8s ease-in-out infinite; border-color: #fde047; }
+        @keyframes nextPill { 0%, 100% { box-shadow: 0 0 0 0 rgba(253, 224, 71, 0); } 50% { box-shadow: 0 0 12px 3px #fde047; } }
+        .q-pill.current {
+            border-color: #fbbf24;
+            box-shadow: 0 0 8px rgba(251, 191, 36, 0.75);
+        }
+
+        /* Thanh chọn 5 Giỏ Quả (Basket 1 -> Basket 5 thay thế Stage) */
+        #basket-selector {
+            position: relative;
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid rgba(148, 163, 184, 0.25);
+            flex-wrap: wrap;
+        }
+        .basket-tab {
+            border: 2.5px solid rgba(148, 163, 184, 0.4);
+            background: rgba(30, 41, 59, 0.88);
+            color: #e2e8f0;
+            border-radius: 14px;
+            padding: 4px 12px;
+            font-weight: 900;
+            font-size: 0.76rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .basket-tab:hover {
+            border-color: #38bdf8;
+            background: rgba(14, 116, 144, 0.45);
+            color: #ffffff;
+        }
+        .basket-tab.active {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            border-color: #7dd3fc;
+            color: #ffffff;
+            transform: scale(1.04);
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+        }
+        .basket-tab.completed {
+            background: rgba(6, 95, 70, 0.75);
+            border-color: #34d399;
+            color: #a7f3d0;
+        }
+        .basket-tab.active.completed {
+            background: #059669;
+            color: #ffffff;
+        }
+
+        .progress-container {
+            width: 115px;
+            height: 15px;
+            background: rgba(30, 41, 59, 0.9);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 2px solid rgba(148, 163, 184, 0.45);
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #22c55e, #10b981);
+            transition: width 0.4s ease;
+        }
+
+        /* Nút điều khiển trên HUD */
+        .btn-icon {
+            cursor: pointer;
+            border: none;
+            border-radius: 14px;
+            padding: 7px 13px;
+            font-weight: 900;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.15s, box-shadow 0.15s;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.22);
+        }
+        .btn-icon:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,0.22); }
+        .btn-audio { background: #3b82f6; color: white; }
+        .btn-home { background: #f59e0b; color: white; }
+        .btn-submit { background: #10b981; color: white; }
+        .btn-restart-top { background: #ef4444; color: white; }
+
+        /* ==========================================================================
+           4. KHU VỰC CÂY KIẾN THỨC TO RỘNG, QUẢ MỌNG NƯỚC & GIỎ TRONG SUỐT
+           ========================================================================== */
+        #play-area {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        #mission-banner {
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(8px);
+            border: 2.5px solid rgba(56, 189, 248, 0.55);
+            padding: 6px 18px;
+            border-radius: 22px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #7dd3fc;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            z-index: 18;
+            text-align: center;
+            width: 94%;
+            max-width: 1100px;
+        }
+
+        /* Thanh vật phẩm hỗ trợ - chỉ giữ nút Hint gọn bên trái, bỏ Shield để không che cây */
+        #powerups-bar {
+            position: absolute;
+            left: 14px;
+            top: 64px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 19;
+        }
+
+        .powerup-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(30, 41, 59, 0.88);
+            backdrop-filter: blur(6px);
+            border: 2.5px solid rgba(148, 163, 184, 0.45);
+            border-radius: 16px;
+            padding: 8px 14px;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+            transition: all 0.2s;
+            font-weight: 900;
+            font-size: 0.85rem;
+            color: #f8fafc;
+        }
+        .powerup-btn:hover:not(:disabled) { transform: scale(1.05); border-color: #fbbf24; background: rgba(51, 65, 85, 0.95); }
+        .powerup-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .powerup-count {
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 1.35rem;
+            height: 1.35rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        /* Cấu trúc Cây Đại Thụ To Rộng */
+        #tree-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 24px;
+        }
+
+        .tree-trunk {
+            position: absolute;
+            bottom: 22px;
+            width: 150px;
+            height: 48%;
+            background: linear-gradient(90deg, #5c280a 0%, #854d0e 45%, #5c280a 100%);
+            border-radius: 26px 26px 8px 8px;
+            z-index: 2;
+            box-shadow: inset -10px 0 15px rgba(0,0,0,0.3);
+        }
+        .tree-trunk::before, .tree-trunk::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            width: 64px;
+            height: 36px;
+            background: #6b310e;
+            border-radius: 50% 50% 0 0;
+        }
+        .tree-trunk::before { left: -32px; transform: rotate(-15deg); }
+        .tree-trunk::after { right: -32px; transform: rotate(15deg); }
+
+        .tree-canopy {
+            position: relative;
+            width: min(95vw, 940px);
+            height: min(63vh, 500px);
+            margin-bottom: 118px;
+            z-index: 5;
+        }
+
+        .canopy-puff {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, var(--leaf-light), var(--leaf-mid) 60%, var(--leaf-dark) 100%);
+            box-shadow: 0 12px 22px rgba(0,0,0,0.2), inset 0 -8px 15px rgba(0,0,0,0.2);
+        }
+        .puff-1 { width: 56%; height: 68%; top: 2%; left: 22%; z-index: 2; }
+        .puff-2 { width: 48%; height: 62%; top: 22%; left: 2%; z-index: 1; }
+        .puff-3 { width: 48%; height: 62%; top: 22%; right: 2%; z-index: 1; }
+        .puff-4 { width: 44%; height: 52%; top: 38%; left: 16%; z-index: 3; }
+        .puff-5 { width: 44%; height: 52%; top: 38%; right: 16%; z-index: 3; }
+
+        /* ==========================================================================
+           5. QUẢ KIẾN THỨC TO, MỌNG NƯỚC, MÀU THẬT TREO TRÊN CÂY
+           ========================================================================== */
+        .fruit-item {
+            position: absolute;
+            z-index: 10;
+            width: clamp(92px, 8.2vw, 118px);
+            height: clamp(96px, 8.6vw, 122px);
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s;
+            animation: fruitSway 3s ease-in-out infinite alternate;
+            padding: 0;
+        }
+
+        .fruit-item:hover {
+            transform: scale(1.16) !important;
+            z-index: 15;
+            filter: brightness(1.1);
+        }
+
+        .fruit-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
+            overflow: visible;
+        }
+
+        /* Thẻ tag số câu Q1..Q40 gắn trên quả */
+        .fruit-tag {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #0f172a;
+            color: #fef08a;
+            border: 2.5px solid #fbbf24;
+            border-radius: 999px;
+            padding: 2px 9px;
+            font-size: 0.68rem;
+            font-weight: 900;
+            line-height: 1.25;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.65);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .fruit-wrong-locked {
+            filter: grayscale(0.88) brightness(0.62) !important;
+            opacity: 0.74;
+            cursor: pointer !important;
+            animation: none !important;
+        }
+        .fruit-wrong-locked .fruit-tag {
+            background: #991b1b;
+            color: #fecaca;
+            border-color: #f87171;
+        }
+        .fruit-wrong-locked:hover {
+            transform: none !important;
+            filter: grayscale(0.88) brightness(0.62) !important;
+        }
+
+        .fruit-shake {
+            animation: shakeFruit 0.5s ease-in-out !important;
+        }
+        @keyframes shakeFruit {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px) rotate(-8deg); }
+            40% { transform: translateX(8px) rotate(8deg); }
+            60% { transform: translateX(-6px) rotate(-5deg); }
+            80% { transform: translateX(6px) rotate(5deg); }
+        }
+
+        /* quả cần làm tiếp: nhấp nháy để khỏi phải tìm */
+        .fruit-item.fruit-next { animation: nextFruit 0.8s ease-in-out infinite; z-index: 16; }
+        .fruit-item.fruit-next .fruit-tag { background: #fde047; color: #0f172a; border-color: #ffffff; }
+        @keyframes nextFruit {
+            0%, 100% { transform: scale(1); filter: brightness(1) drop-shadow(0 0 0 rgba(253, 224, 71, 0)); }
+            50% { transform: scale(1.24); filter: brightness(1.4) drop-shadow(0 0 22px #fde047); }
+        }
+
+        @keyframes fruitSway {
+            0% { transform: rotate(-3deg); }
+            100% { transform: rotate(3deg); }
+        }
+
+        .falling-fruit {
+            position: fixed;
+            z-index: 50;
+            pointer-events: none;
+            transition: all 0.65s cubic-bezier(0.55, 0.06, 0.68, 0.19);
+        }
+
+        /* ==========================================================================
+           6. GIỎ HỨNG QUẢ TRONG SUỐT CÓ VIỀN MÀU (NHÌN THẤY QUẢ RƠI BÊN TRONG)
+           ========================================================================== */
+        #basket-zone {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 12;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #basket {
+            position: relative;
+            width: 300px;
+            height: 98px;
+            border-radius: 14px 14px 44px 44px;
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 10px;
+            color: #ffffff;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+            font-weight: 900;
+            font-size: 0.85rem;
+            overflow: hidden;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        /* Hiệu ứng lưới đan trong suốt phía trước giỏ */
+        #basket::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.09) 0px, rgba(255, 255, 255, 0.09) 2px, transparent 2px, transparent 14px),
+                repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.09) 0px, rgba(255, 255, 255, 0.09) 2px, transparent 2px, transparent 14px);
+            pointer-events: none;
+            z-index: 3;
+        }
+        #basket.catch-bounce {
+            transform: scale(1.16, 0.86);
+        }
+
+        .basket-theme-red {
+            background: linear-gradient(180deg, rgba(239, 68, 68, 0.14) 0%, rgba(185, 28, 28, 0.34) 100%);
+            border: 4px solid #f87171;
+            border-top: 8px solid #fca5a5;
+            box-shadow: 0 10px 24px rgba(239, 68, 68, 0.28), inset 0 0 16px rgba(248, 113, 113, 0.38);
+        }
+        .basket-theme-orange {
+            background: linear-gradient(180deg, rgba(249, 115, 22, 0.14) 0%, rgba(194, 65, 12, 0.34) 100%);
+            border: 4px solid #fb923c;
+            border-top: 8px solid #fdba74;
+            box-shadow: 0 10px 24px rgba(249, 115, 22, 0.28), inset 0 0 16px rgba(251, 146, 60, 0.38);
+        }
+        .basket-theme-yellow {
+            background: linear-gradient(180deg, rgba(234, 179, 8, 0.14) 0%, rgba(161, 98, 7, 0.34) 100%);
+            border: 4px solid #facc15;
+            border-top: 8px solid #fef08a;
+            box-shadow: 0 10px 24px rgba(234, 179, 8, 0.28), inset 0 0 16px rgba(250, 204, 21, 0.38);
+        }
+        .basket-theme-purple {
+            background: linear-gradient(180deg, rgba(168, 85, 247, 0.14) 0%, rgba(107, 33, 168, 0.34) 100%);
+            border: 4px solid #c084fc;
+            border-top: 8px solid #e9d5ff;
+            box-shadow: 0 10px 24px rgba(168, 85, 247, 0.28), inset 0 0 16px rgba(192, 132, 252, 0.38);
+        }
+        .basket-theme-gold {
+            background: linear-gradient(180deg, rgba(244, 63, 94, 0.14) 0%, rgba(159, 18, 57, 0.34) 100%);
+            border: 4px solid #fb7185;
+            border-top: 8px solid #fecdd3;
+            box-shadow: 0 10px 24px rgba(244, 63, 94, 0.3), inset 0 0 16px rgba(251, 113, 133, 0.38);
+        }
+
+        #basket-pile {
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 94%;
+            height: 88%;
+            display: flex;
+            flex-wrap: wrap-reverse;
+            justify-content: center;
+            align-items: flex-end;
+            align-content: flex-start;
+            gap: 4px;
+            padding: 4px;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .piled-fruit-icon {
+            font-size: 1.25rem;
+            line-height: 1;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.65));
+            animation: dropInsideBasket 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes dropInsideBasket {
+            0% { transform: translateY(-45px) scale(1.25); opacity: 0.2; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        #basket-label-text {
+            position: relative;
+            z-index: 4;
+            background: rgba(15, 23, 42, 0.76);
+            padding: 2px 12px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* ==========================================================================
+           7. BẢNG HỘP THOẠI TƯƠNG TÁC CÂU HỎI SIÊU TO RÕ NÉT
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(6px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--panel-bg);
+            backdrop-filter: blur(14px);
+            width: 86vw;
+            max-width: 960px;
+            min-height: 56vh;
+            max-height: 86vh;
+            overflow-y: auto;
+            border-radius: 26px;
+            padding: 20px 24px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+            border: 4px solid rgba(56, 189, 248, 0.65);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #f8fafc;
+            animation: popModal 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes popModal {
+            0% { transform: scale(0.88); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2.5px dashed rgba(148, 163, 184, 0.35);
+        }
+        .q-tag {
+            background: rgba(14, 116, 144, 0.45);
+            border: 2px solid #38bdf8;
+            color: #bae6fd;
+            padding: 6px 18px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 0.95rem;
+        }
+        .btn-close-q {
+            background: rgba(153, 27, 27, 0.55);
+            border: 2.5px solid #f87171;
+            width: 2.2rem;
+            height: 2.2rem;
+            border-radius: 50%;
+            font-weight: 900;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: #fecaca;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .q-context {
+            background: rgba(30, 41, 59, 0.85);
+            border-left: 8px solid #38bdf8;
+            padding: 13px 16px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            font-size: 0.96rem;
+            line-height: 1.55;
+            color: #f1f5f9;
+            max-height: 21vh;
+            overflow-y: auto;
+            scrollbar-width: auto;
+            scrollbar-color: #38bdf8 #1e293b;
+        }
+        .q-context::-webkit-scrollbar {
+            width: 14px;
+        }
+        .q-context::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 10px;
+        }
+        .q-context::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 10px;
+            border: 3px solid #1e293b;
+        }
+        .blank-highlight {
+            color: #fef08a;
+            font-weight: 900;
+            background: rgba(180, 83, 9, 0.65);
+            padding: 2px 8px;
+            border-radius: 8px;
+            border: 2px solid #fbbf24;
+        }
+        .other-blank-muted {
+            color: #94a3b8;
+            font-weight: 700;
+        }
+        .query-keyword {
+            color: #f3e8ff;
+            font-weight: 900;
+            background: rgba(107, 33, 168, 0.65);
+            padding: 2px 8px;
+            border-radius: 8px;
+            border: 2px solid #c084fc;
+        }
+        .evidence-highlight {
+            color: #ecfdf5;
+            font-weight: 900;
+            background: rgba(6, 95, 70, 0.9);
+            padding: 2px 8px;
+            border-radius: 8px;
+            border: 2.5px solid #34d399;
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+            text-underline-offset: 4px;
+            box-shadow: 0 2px 10px rgba(52, 211, 153, 0.45);
+            transition: all 0.25s ease;
+        }
+
+        .q-sign-box {
+            display: flex;
+            justify-content: center;
+            margin: 10px 0 16px;
+        }
+
+        .q-prompt {
+            font-size: 1.12rem;
+            font-weight: 900;
+            margin-bottom: 14px;
+            line-height: 1.4;
+            color: #f8fafc;
+        }
+        .q-prompt u {
+            text-decoration-thickness: 4px;
+            text-underline-offset: 5px;
+            color: #fca5a5;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+        @media (min-width: 760px) {
+            .options-grid.two-cols {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-tile {
+            background: rgba(30, 41, 59, 0.9);
+            border: 3px solid rgba(148, 163, 184, 0.45);
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 1.02rem;
+            font-weight: 800;
+            text-align: left;
+            color: #f8fafc;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.15s;
+            box-shadow: 0 4px 0 rgba(15, 23, 42, 0.85);
+        }
+        .option-tile:hover {
+            border-color: #38bdf8;
+            background: rgba(14, 116, 144, 0.45);
+            transform: translateY(-2px);
+        }
+        .option-tile:active {
+            transform: translateY(3px);
+            box-shadow: none;
+        }
+        .option-tile:disabled { cursor: default; transform: none; }
+        .option-tile.is-correct, .option-tile.is-correct:hover { border-color: #34d399; background: rgba(6, 95, 70, 0.95); }
+        .option-tile.is-wrong, .option-tile.is-wrong:hover { border-color: #f87171; background: rgba(153, 27, 27, 0.9); }
+        .pick-mark { margin-left: auto; font-weight: 900; white-space: nowrap; padding-left: 8px; }
+        .review-item.can-open { cursor: pointer; }
+        .piled-fruit-icon { cursor: pointer; }
+        .option-tile u {
+            text-decoration-thickness: 4px;
+            text-underline-offset: 5px;
+            color: #fca5a5;
+        }
+        .option-key {
+            background: rgba(51, 65, 85, 0.95);
+            border: 2px solid rgba(148, 163, 184, 0.45);
+            color: #7dd3fc;
+            width: 1.9rem;
+            height: 1.9rem;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .order-builder {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .order-slots {
+            min-height: 76px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 3px dashed rgba(148, 163, 184, 0.55);
+            border-radius: 18px;
+            padding: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+        .order-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .chip-btn {
+            background: rgba(30, 41, 59, 0.95);
+            border: 3px solid #38bdf8;
+            color: #e0f2fe;
+            padding: 12px 18px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #0369a1;
+            transition: transform 0.1s;
+            text-align: left;
+        }
+        .chip-btn:active { transform: translateY(2px); box-shadow: none; }
+        .chip-btn.in-slot { background: rgba(14, 116, 144, 0.65); border-color: #7dd3fc; }
+        .clue-word {
+            color: #fef08a;
+            font-weight: 900;
+            background: rgba(180, 83, 9, 0.65);
+            padding: 1px 6px;
+            border-radius: 6px;
+            border-bottom: 2px solid #fbbf24;
+        }
+
+        #feedback-box {
+            margin-top: 16px;
+            padding: 16px 20px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            display: none;
+            line-height: 1.45;
+        }
+        #feedback-box.error {
+            display: block;
+            background: rgba(127, 29, 29, 0.65);
+            border: 3px solid #f87171;
+            color: #fecaca;
+        }
+        #feedback-box.success {
+            display: block;
+            background: rgba(6, 78, 59, 0.7);
+            border: 3px solid #34d399;
+            color: #a7f3d0;
+        }
+
+        .q-actions {
+            margin-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* ==========================================================================
+           8. MÀN HÌNH CHÀO (START), CHUYỂN GIỎ & TỔNG KẾT CUỐI GAME
+           ========================================================================== */
+        .screen-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 25%, rgba(14, 116, 144, 0.92), rgba(9, 13, 22, 0.97));
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+        .screen-overlay.hidden { display: none; }
+
+        .screen-card {
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(16px);
+            width: 96vw;
+            max-width: 1120px;
+            max-height: 94vh;
+            overflow-y: auto;
+            border-radius: 32px;
+            padding: 28px 26px;
+            text-align: center;
+            color: #f8fafc;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.75);
+            border: 4px solid rgba(250, 204, 21, 0.75);
+        }
+
+        .game-title {
+            font-size: 1.85rem;
+            font-weight: 900;
+            color: #4ade80;
+            text-shadow: 0 3px 12px rgba(74, 222, 128, 0.35);
+            margin-bottom: 8px;
+        }
+        .game-subtitle {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #38bdf8;
+            margin-bottom: 16px;
+        }
+
+        .rules-list {
+            text-align: left;
+            background: rgba(30, 41, 59, 0.85);
+            border-radius: 20px;
+            padding: 18px 22px;
+            margin-bottom: 22px;
+            font-size: 0.98rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+            border: 2.5px solid rgba(148, 163, 184, 0.35);
+        }
+        .rules-list li {
+            margin-bottom: 10px;
+            list-style-position: inside;
+        }
+
+        .btn-primary {
+            background: linear-gradient(180deg, #22c55e, #16a34a);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 16px 34px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #15803d;
+            transition: transform 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-primary:hover { filter: brightness(1.06); }
+        .btn-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #15803d; }
+
+        .btn-secondary {
+            background: linear-gradient(180deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 16px 30px;
+            font-size: 1.15rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #1d4ed8;
+            transition: transform 0.15s;
+        }
+        .btn-secondary:active { transform: translateY(3px); box-shadow: 0 2px 0 #1d4ed8; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 16px 0;
+        }
+        .stat-box {
+            background: rgba(30, 41, 59, 0.85);
+            padding: 14px;
+            border-radius: 18px;
+            border: 2.5px solid rgba(148, 163, 184, 0.4);
+        }
+        .stat-val {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #f8fafc;
+        }
+        .stat-lbl {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #94a3b8;
+        }
+
+        .review-box {
+            text-align: left;
+            background: rgba(120, 53, 15, 0.35);
+            border: 2.5px solid rgba(251, 191, 36, 0.55);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 20px;
+            max-height: 240px;
+            overflow-y: auto;
+        }
+        .review-box h4 {
+            color: #fde047;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+        .review-item {
+            font-size: 0.95rem;
+            padding: 8px 0;
+            border-bottom: 2px dashed rgba(251, 191, 36, 0.3);
+            color: #fef3c7;
+            font-weight: 600;
+        }
+        .review-item:last-child { border-bottom: none; }
+
+        #toast-msg {
+            position: fixed;
+            top: 86px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #0f172a;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            z-index: 300;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 92vw;
+        }
+        #toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 700px) {
+            html { font-size: 20px; }
+            .fruit-item { width: 72px; height: 76px; }
+            #powerups-bar { flex-direction: row; top: auto; bottom: 112px; left: 50%; transform: translateX(-50%); }
+            .tree-canopy { margin-bottom: 155px; }
+            .modal-card { width: 98vw; padding: 18px 16px; }
+        }
+        /* thêm cho khuôn đổ đề */
+        #question-toolbar { flex-shrink: 0; }
+        #basket-selector.many { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+        #basket-selector.many .basket-tab { flex-shrink: 0; }
+        #mission-banner.paged { cursor: pointer; }
+        .q-sign-box > * { max-width: 100%; }
+        /* điện thoại: bảng giỏ một hàng để còn chỗ cho cây và giỏ */
+        @media (max-width: 700px) {
+            #basket-selector { flex-direction: row; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+            #basket-selector .basket-tab { flex-shrink: 0; }
+            #play-area { min-height: 0; }
+            .tree-canopy { height: min(48vh, 400px); }
+            #mission-banner { font-size: 0.62rem; padding: 4px 10px; }
+        }
+        /* màn máy tính thấp: thu cây một chút để thấy đủ giỏ */
+        @media (min-width: 701px) and (max-height: 900px) { .tree-canopy { height: min(50vh, 500px); } }
+        .q-instruction { display: block; font-size: 0.7rem; font-weight: 700; color: #94a3b8; margin-bottom: 6px; }
+        .q-context mark.evd { color: #ecfdf5; font-weight: 900; background: rgba(6, 95, 70, 0.9); padding: 2px 8px; border-radius: 8px; border: 2.5px solid #34d399; }
+        .q-context mark.blank-highlight mark.evd, .q-context mark.evd mark.blank-highlight { padding: 0 4px; }
+    </style>
+</head>
+<body>
+
+<div id="game-wrapper">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+
+    <div id="toast-msg"></div>
+
+    <!-- TOP HUD BAR -->
+    <header id="hud">
+        <div class="hud-group">
+            <span id="hud-level" class="badge badge-level">🍎 Basket 1</span>
+            <span id="hud-score" class="badge badge-score">⭐ 0</span>
+            <span id="hud-combo" class="badge badge-combo">🔥 x0</span>
+        </div>
+
+        <div class="hud-group">
+            <div style="display:flex; align-items:center; gap:8px;">
+                <span id="hud-progress-text" style="font-size:0.88rem; font-weight:900; color:#e2e8f0;">0/40</span>
+                <div class="progress-container">
+                    <div id="hud-progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+            <button id="btn-toggle-audio" class="btn-icon btn-audio" title="Toggle Sound">🔊 Sound</button>
+            <button id="btn-hud-submit" class="btn-icon btn-submit" title="Submit Exam">📨 Submit</button>
+            <button id="btn-hud-home" class="btn-icon btn-home" title="Go Home">🏠 Home</button>
+        </div>
+    </header>
+
+    <!-- 40-QUESTION QUICK TOOLBAR -->
+    <div id="question-toolbar" aria-label="Questions Toolbar"></div>
+
+    <!-- 5 FRUIT BASKETS SELECTOR (REPLACES STAGE TABS) -->
+    <nav id="basket-selector" aria-label="Choose any fruit basket">
+        </nav>
+
+    <!-- MAIN PLAY AREA -->
+    <main id="play-area">
+        <div id="mission-banner">Tap a juicy fruit on the tree to harvest it into your basket!</div>
+
+        <!-- Power-up Items (Shield removed so tree is completely unobstructed) -->
+        <div id="powerups-bar">
+            <button id="item-hint" class="powerup-btn" title="Show hint for current question">
+                💡 Hint <span id="count-hint" class="powerup-count">3</span>
+            </button>
+        </div>
+
+        <!-- Giant Tree & Juicy Fruits -->
+        <div id="tree-container">
+            <div id="tree-canopy" class="tree-canopy">
+                <div class="canopy-puff puff-1"></div>
+                <div class="canopy-puff puff-2"></div>
+                <div class="canopy-puff puff-3"></div>
+                <div class="canopy-puff puff-4"></div>
+                <div class="canopy-puff puff-5"></div>
+            </div>
+            <div class="tree-trunk"></div>
+
+            <!-- Translucent Catching Basket with Colored Border -->
+            <div id="basket-zone">
+                <div id="basket" class="basket-theme-red">
+                    <div id="basket-pile"></div>
+                    <span id="basket-label-text">🍎 APPLE BASKET (0/6)</span>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- ==========================================================================
+     LARGE INTERACTIVE QUESTION MODAL
+     ========================================================================== -->
+<div id="question-modal" class="modal-overlay">
+    <div class="modal-card">
+        <div>
+            <div class="q-header">
+                <span id="q-category-tag" class="q-tag">Topic</span>
+                <button id="btn-close-modal" class="btn-close-q" title="Pick another fruit">✕</button>
+            </div>
+
+            <div id="q-context-area" class="q-context" style="display:none;"></div>
+            <div id="q-sign-area" class="q-sign-box" style="display:none;"></div>
+            <div id="q-prompt-text" class="q-prompt">Question prompt</div>
+
+            <div id="q-interactive-area"></div>
+
+            <div id="feedback-box"></div>
+        </div>
+
+        <div class="q-actions">
+            <button id="btn-modal-hint" class="powerup-btn">💡 Use Hint</button>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button id="btn-modal-continue" class="btn-primary" style="display:none; margin-left:auto;">Continue ➡️</button>
+                <button id="btn-modal-other" class="btn-icon" style="background:#334155; color:#f8fafc; border: 2px solid #64748b;">🌳 Do Later / Pick Another</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================================================
+     START SCREEN
+     ========================================================================== -->
+<div id="start-screen" class="screen-overlay">
+    <div class="screen-card">
+        <div style="font-size: 2.5rem; margin-bottom: 6px;">🌳🍎🍊🍈🍇🍓</div>
+        <h1 class="game-title">KNOWLEDGE FRUIT HARVEST</h1>
+        <p class="game-subtitle" id="start-subtitle"></p>
+
+        <ul class="rules-list" id="rules-list">
+        </ul>
+
+        <button id="btn-start-game" class="btn-primary">▶️ START GAME</button>
+    </div>
+</div>
+
+<!-- ==========================================================================
+     BASKET COMPLETED TRANSITION SCREEN
+     ========================================================================== -->
+<div id="levelup-screen" class="screen-overlay hidden">
+    <div class="screen-card">
+        <div id="levelup-icon" style="font-size: 3rem; margin-bottom: 8px;">🧺🎉</div>
+        <h2 id="levelup-title" class="game-title">APPLE BASKET FULL!</h2>
+        <p id="levelup-desc" style="font-size: 1.05rem; color: #e2e8f0; margin: 14px 0 22px; line-height: 1.5; font-weight: 700;"></p>
+        <button id="btn-next-level" class="btn-primary">NEXT BASKET ➡️</button>
+    </div>
+</div>
+
+<!-- ==========================================================================
+     END GAME SUMMARY SCREEN
+     ========================================================================== -->
+<div id="end-screen" class="screen-overlay hidden">
+    <div class="screen-card">
+        <div id="end-icon" style="font-size: 3rem; margin-bottom: 6px;">🏆</div>
+        <h2 id="end-title" class="game-title">CONGRATULATIONS!</h2>
+        <p id="end-subtitle" class="game-subtitle"></p>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div id="stat-score" class="stat-val">0</div>
+                <div class="stat-lbl">⭐ TOTAL SCORE</div>
+            </div>
+            <div class="stat-box">
+                <div id="stat-combo" class="stat-val">x0</div>
+                <div class="stat-lbl">🔥 MAX COMBO</div>
+            </div>
+            <div class="stat-box">
+                <div id="stat-accuracy" class="stat-val">0 / 0</div>
+                <div class="stat-lbl">✅ CORRECT / ❌ WRONG</div>
+            </div>
+            <div class="stat-box">
+                <div id="stat-time" class="stat-val">00:00</div>
+                <div class="stat-lbl">⏱️ COMPLETION TIME</div>
+            </div>
+        </div>
+
+        <div class="review-box">
+            <h4>📚 KNOWLEDGE TO REVIEW</h4>
+            <div id="review-list">
+                <div class="review-item">Awesome! You made zero mistakes.</div>
+            </div>
+        </div>
+
+        <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+            <button id="btn-end-restart" class="btn-primary">🔄 PLAY ROUND 2</button>
+            <button id="btn-end-home" class="btn-secondary">🏠 HOME</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================================================
+     UNHARVESTED FRUITS WARNING MODAL (BEFORE LEAVING GAME)
+     ========================================================================== -->
+<div id="leave-warning-modal" class="modal-overlay" style="z-index: 250;">
+    <div class="modal-card" style="min-height: auto; max-width: 780px; border-color: #f59e0b; text-align: center;">
+        <div>
+            <div style="font-size: 2.8rem; margin-bottom: 6px;">⚠️🍎</div>
+            <h2 class="game-title" style="color: #fbbf24; text-shadow: none; font-size: 1.5rem;">UNHARVESTED FRUITS REMAINING!</h2>
+            <p id="leave-warning-text" style="font-size: 1.05rem; font-weight: 800; color: #f8fafc; margin: 12px 0; line-height: 1.5;"></p>
+            <div id="leave-warning-stages" style="background: rgba(120, 53, 15, 0.45); border: 2.5px solid #f59e0b; border-radius: 16px; padding: 12px 16px; font-size: 0.95rem; font-weight: 800; color: #fde68a; margin-bottom: 18px; text-align: left;"></div>
+        </div>
+        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+            <button id="btn-stay-harvest" class="btn-primary">🌳 STAY & HARVEST</button>
+            <button id="btn-confirm-leave" class="btn-icon btn-restart-top" style="padding: 16px 26px; font-size: 1.05rem; border-radius: 20px;">🏠 LEAVE ANYWAY</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==========================================================================
+     INCOMPLETE SUBMIT WARNING MODAL
+     ========================================================================== -->
+<div id="submit-warning-modal" class="modal-overlay" style="z-index: 260;">
+    <div class="modal-card" style="min-height: auto; max-width: 820px; border-color: #ef4444; text-align: center;">
+        <div>
+            <div style="font-size: 2.8rem; margin-bottom: 6px;">🚫📋</div>
+            <h2 class="game-title" style="color: #f87171; text-shadow: none; font-size: 1.5rem;">CANNOT SUBMIT YET!</h2>
+            <p id="submit-warning-text" style="font-size: 1.05rem; font-weight: 800; color: #f8fafc; margin: 12px 0; line-height: 1.5;"></p>
+            <div id="submit-warning-list" style="background: rgba(127, 29, 29, 0.45); border: 2.5px solid #f87171; border-radius: 16px; padding: 12px 16px; font-size: 0.92rem; font-weight: 800; color: #fecaca; margin-bottom: 18px; text-align: left; max-height: 220px; overflow-y: auto;"></div>
+        </div>
+        <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+            <button id="btn-back-to-finish" class="btn-primary">🌳 CONTINUE HARVESTING</button>
+        </div>
+    </div>
+</div>
+
+<script id="game-data" type="application/json">{"meta": {"title": "NT - 2nd Mid-Semester Test – Grade 9", "school": "NT", "schoolCode": "NT", "grade": 9, "gradeLabel": "Grade 9", "term": "GKII", "totalMinutes": 45, "askStudentInfo": false, "lead": "NT - 2nd Mid-Semester Test – 40 questions in 45 minutes. Do the questions in any order, skip and come back!", "levels": [{"id": 1, "name": "Level 1: Sounds, Words & Grammar", "desc": "Questions 1-12"}, {"id": 2, "name": "Level 2: Notices, Texts & Cloze", "desc": "Questions 13-24"}, {"id": 3, "name": "Level 3: Meaning, Cues & Signs", "desc": "Questions 25-30"}, {"id": 4, "name": "Level 4: BOSS – Reading", "desc": "Questions 31-40", "boss": true}], "pageTitle": "NT - 2nd Mid-Semester Test – Grade 9", "subtitle": "NT - 2nd Mid-Semester Test • Grade 9", "badge": "NT - 2ND MID-SEMESTER TEST • GRADE 9", "reportName": "NT - 2nd Mid-Semester Test", "revision": false, "shuffleOptions": true}, "questions": [{"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "options": ["bro<u>ch<\/u>ure", "<u>ch<\/u>arming", "it<u>ch<\/u>y", "ex<u>ch<\/u>ange"], "correct": 0, "explanation": "'ch' in brochure is /ʃ/; in the others it is /tʃ/.", "tag": "PRONUNCIATION", "question": "Question 1."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "options": ["<u>e<\/u>xplore", "<u>e<\/u>nvironment", "r<u>e<\/u>sort", "d<u>e<\/u>stination"], "correct": 3, "explanation": "'e' in destination is /e/; in the others it is /ɪ/.", "tag": "PRONUNCIATION", "question": "Question 2."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "options": ["relation", "clarity", "position", "decision"], "correct": 1, "explanation": "clarity is stressed on syllable 1; the others on syllable 2.", "tag": "WORD STRESS", "question": "Question 3."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "options": ["romantic", "fantastic", "dynamic", "catholic"], "correct": 3, "explanation": "catholic is stressed on syllable 1; the others on syllable 2.", "tag": "WORD STRESS", "question": "Question 4."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["copied up", "got up", "held up", "picked up"], "correct": 3, "explanation": "pick up = learn a language without studying it.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 5. When I was in France, I _____ some French words."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["urgent", "charming", "risky", "threatened"], "correct": 2, "explanation": "risky = dangerous; it needs a lot of preparation.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 6. The trip to explore Son Doong Cave is very \t\t. It needs a lot of equipment and thorough preparation."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["said", "asked her", "tell her", "told"], "correct": 1, "explanation": "Reported question: asked her whether…", "tag": "VOCABULARY & GRAMMAR", "question": "Question 7. Her children _______ whether they would pay a visit to Thien Duong Cave that week."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["ticket", "passport", "recipe", "brochure"], "correct": 3, "explanation": "A brochure gives information about places and things to do.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 8. Before deciding on a destination, you can read the ________ to learn more about things to do and places to stay."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["Fascinating!", "Don’t forget to tip!", "I’m glad you’re enjoying it!", "Maybe, but it’s so boring to me."], "correct": 2, "explanation": "The guide is happy that Mike enjoys the museum.", "tag": "COMMUNICATION", "question": "Question 9. Mike and the tour guide are talking about the museum.<br>- Mike: “Wow, this museum is incredible!” - Tour guide: “____________”"}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["that", "whom", "whose", "when"], "correct": 0, "explanation": "that: the students that took part.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 10. All the students __________ participated in the exchange program improved their English skills."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["foreign", "common", "global", "official"], "correct": 3, "explanation": "English is an official language in Singapore.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 11. English is a/ an __________ language in Singapore."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["bilingual", "fluent", "complicated", "foreign"], "correct": 1, "explanation": "fluent in English = can speak it very well.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 12. If you are __________ in English, you can speak it very well."}, {"level": 2, "instruction": "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", "options": ["system", "systematic", "structural", "formally"], "correct": 0, "explanation": "the largest coral reef system of its kind.", "tag": "CLOZE", "question": "Question 13. Choose the best option for blank (13).", "passage": "EXPLORING THE WORLD’S NATURAL WONDERS 1. The Great Barrier Reef: Located off the coast of Australia, this coral reef system is home to thousands of marine species. It is the largest (13) ______ of its kind in the world. 2. Mount Everest: This iconic peak in the Himalayas attracts climbers from around the globe. It remains the highest point on Earth (14) ______ 8,848 meters above sea level. 3. The Amazon Rainforest: Spanning several South American countries, this rainforest is known for its incredible biodiversity and serves as (15) ______ lungs of the planet. 4. The Grand Canyon: Carved by the Colorado River, this natural wonder showcases stunning rock formations (16) ______ unique landscapes.", "highlight": "(13)"}, {"level": 2, "instruction": "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", "options": ["with", "at", "in", "by"], "correct": 1, "explanation": "at 8,848 meters (a point on a scale).", "tag": "CLOZE", "question": "Question 14. Choose the best option for blank (14).", "passage": "EXPLORING THE WORLD’S NATURAL WONDERS 1. The Great Barrier Reef: Located off the coast of Australia, this coral reef system is home to thousands of marine species. It is the largest (13) ______ of its kind in the world. 2. Mount Everest: This iconic peak in the Himalayas attracts climbers from around the globe. It remains the highest point on Earth (14) ______ 8,848 meters above sea level. 3. The Amazon Rainforest: Spanning several South American countries, this rainforest is known for its incredible biodiversity and serves as (15) ______ lungs of the planet. 4. The Grand Canyon: Carved by the Colorado River, this natural wonder showcases stunning rock formations (16) ______ unique landscapes.", "highlight": "(14)"}, {"level": 2, "instruction": "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", "options": ["an", "a", "the", "no article"], "correct": 2, "explanation": "the lungs of the planet (a famous name).", "tag": "CLOZE", "question": "Question 15. Choose the best option for blank (15).", "passage": "EXPLORING THE WORLD’S NATURAL WONDERS 1. The Great Barrier Reef: Located off the coast of Australia, this coral reef system is home to thousands of marine species. It is the largest (13) ______ of its kind in the world. 2. Mount Everest: This iconic peak in the Himalayas attracts climbers from around the globe. It remains the highest point on Earth (14) ______ 8,848 meters above sea level. 3. The Amazon Rainforest: Spanning several South American countries, this rainforest is known for its incredible biodiversity and serves as (15) ______ lungs of the planet. 4. The Grand Canyon: Carved by the Colorado River, this natural wonder showcases stunning rock formations (16) ______ unique landscapes.", "highlight": "(15)"}, {"level": 2, "instruction": "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", "options": ["or", "and", "but", "so"], "correct": 1, "explanation": "rock formations and unique landscapes.", "tag": "CLOZE", "question": "Question 16. Choose the best option for blank (16).", "passage": "EXPLORING THE WORLD’S NATURAL WONDERS 1. The Great Barrier Reef: Located off the coast of Australia, this coral reef system is home to thousands of marine species. It is the largest (13) ______ of its kind in the world. 2. Mount Everest: This iconic peak in the Himalayas attracts climbers from around the globe. It remains the highest point on Earth (14) ______ 8,848 meters above sea level. 3. The Amazon Rainforest: Spanning several South American countries, this rainforest is known for its incredible biodiversity and serves as (15) ______ lungs of the planet. 4. The Grand Canyon: Carved by the Colorado River, this natural wonder showcases stunning rock formations (16) ______ unique landscapes.", "highlight": "(16)"}, {"level": 2, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions 17.", "options": ["a - b - c", "b - a - c", "c - a - b", "a - c - b"], "correct": 1, "explanation": "Planning (b) → in each country (a) → photos and learning (c).", "tag": "TEXT ORDER", "question": "Question 17. Put the sentences (a-c) in the correct order, then fill in the blank to make a logical text.<br><br>Our family vacation included visiting several countries and learning about their cultures. Here’s what we did.<br>[ ___ ]<br>a. In each country, we visited museums, tried local foods, and attended cultural events.<br>b. We planned our trip to include different countries with rich cultural histories.<br>c. We took lots of photos and enjoyed learning about the unique traditions and customs of each place.", "passage": "Our family vacation included visiting several countries and learning about their cultures. Here’s what we did. ______\na. In each country, we visited museums, tried local foods, and attended cultural events.\nb. We planned our trip to include different countries with rich cultural histories.\nc. We took lots of photos and enjoyed learning about the unique traditions and customs of each place.", "evidence": ["We planned our trip to include different countries with rich cultural histories.", "In each country, we visited museums, tried local foods, and attended cultural events.", "We took lots of photos and enjoyed learning about the unique traditions and customs of each place."]}, {"level": 2, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions 17.", "options": ["We collected souvenirs from each country to remember our trip.", "We met many local people and learned interesting facts about their daily lives.", "The trip was an amazing experience, and we gained a deeper understanding of world cultures.", "We spend a lot of time planning our next vacation to explore even more countries."], "correct": 2, "explanation": "A closing sentence about the whole trip.", "tag": "TEXT ENDING", "question": "Question 18. Choose the sentence that most appropriately ends the text (in Question 17).", "passage": "Our family vacation included visiting several countries and learning about their cultures. Here’s what we did. ______\na. In each country, we visited museums, tried local foods, and attended cultural events.\nb. We planned our trip to include different countries with rich cultural histories.\nc. We took lots of photos and enjoyed learning about the unique traditions and customs of each place.", "evidence": ["We took lots of photos and enjoyed learning about the unique traditions and customs of each place."]}, {"level": 2, "instruction": "Read the following passage and mark the letter A, B, C, or D to indicate the correct answer that best fits each of the numbered blanks.", "options": ["quickly more", "more quickly", "quick more", "quicklier"], "correct": 1, "explanation": "more quickly (comparative adverb).", "tag": "CLOZE", "question": "Question 19. Choose the best option for blank (19).", "passage": "If you want to learn English (19) ________, lots of reading is important. When you read in English, you can improve your vocabulary, grammar, and writing at the same time. When you read, try to figure out the meaning of (20) ________ from the words around it. Even if you are not always correct, it is good to practise thinking about what a new word might mean. You may need to learn the meaning of a word or phrase. The more words you understand, the better you will (21) ________ read. A dictionary - hard copy or online version - can help you find the meanings of words (22) ________ to you. You should keep a list of new words, their definitions, and a sentence for each word which shows how to (23) _______ use it. You can keep this vocabulary list in a notebook you always have with you. This helps you (24) _______ what you have learnt wherever you are.", "highlight": "(19)"}, {"level": 2, "instruction": "Read the following passage and mark the letter A, B, C, or D to indicate the correct answer that best fits each of the numbered blanks.", "options": ["a new word", "new a word", "new word a", "a word new"], "correct": 0, "explanation": "the meaning of a new word.", "tag": "CLOZE", "question": "Question 20. Choose the best option for blank (20).", "passage": "If you want to learn English (19) ________, lots of reading is important. When you read in English, you can improve your vocabulary, grammar, and writing at the same time. When you read, try to figure out the meaning of (20) ________ from the words around it. Even if you are not always correct, it is good to practise thinking about what a new word might mean. You may need to learn the meaning of a word or phrase. The more words you understand, the better you will (21) ________ read. A dictionary - hard copy or online version - can help you find the meanings of words (22) ________ to you. You should keep a list of new words, their definitions, and a sentence for each word which shows how to (23) _______ use it. You can keep this vocabulary list in a notebook you always have with you. This helps you (24) _______ what you have learnt wherever you are.", "highlight": "(20)"}, {"level": 2, "instruction": "Read the following passage and mark the letter A, B, C, or D to indicate the correct answer that best fits each of the numbered blanks.", "options": ["be able to", "be able for", "be to able", "able be to"], "correct": 0, "explanation": "will be able to read.", "tag": "CLOZE", "question": "Question 21. Choose the best option for blank (21).", "passage": "If you want to learn English (19) ________, lots of reading is important. When you read in English, you can improve your vocabulary, grammar, and writing at the same time. When you read, try to figure out the meaning of (20) ________ from the words around it. Even if you are not always correct, it is good to practise thinking about what a new word might mean. You may need to learn the meaning of a word or phrase. The more words you understand, the better you will (21) ________ read. A dictionary - hard copy or online version - can help you find the meanings of words (22) ________ to you. You should keep a list of new words, their definitions, and a sentence for each word which shows how to (23) _______ use it. You can keep this vocabulary list in a notebook you always have with you. This helps you (24) _______ what you have learnt wherever you are.", "highlight": "(21)"}, {"level": 2, "instruction": "Read the following passage and mark the letter A, B, C, or D to indicate the correct answer that best fits each of the numbered blanks.", "options": ["which new are", "which are new", "new are which", "new which are"], "correct": 1, "explanation": "words which are new to you.", "tag": "CLOZE", "question": "Question 22. Choose the best option for blank (22).", "passage": "If you want to learn English (19) ________, lots of reading is important. When you read in English, you can improve your vocabulary, grammar, and writing at the same time. When you read, try to figure out the meaning of (20) ________ from the words around it. Even if you are not always correct, it is good to practise thinking about what a new word might mean. You may need to learn the meaning of a word or phrase. The more words you understand, the better you will (21) ________ read. A dictionary - hard copy or online version - can help you find the meanings of words (22) ________ to you. You should keep a list of new words, their definitions, and a sentence for each word which shows how to (23) _______ use it. You can keep this vocabulary list in a notebook you always have with you. This helps you (24) _______ what you have learnt wherever you are.", "highlight": "(22)"}, {"level": 2, "instruction": "Read the following passage and mark the letter A, B, C, or D to indicate the correct answer that best fits each of the numbered blanks.", "options": ["good", "clearly", "properly", "easily"], "correct": 2, "explanation": "use it properly = use it correctly.", "tag": "CLOZE", "question": "Question 23. Choose the best option for blank (23).", "passage": "If you want to learn English (19) ________, lots of reading is important. When you read in English, you can improve your vocabulary, grammar, and writing at the same time. When you read, try to figure out the meaning of (20) ________ from the words around it. Even if you are not always correct, it is good to practise thinking about what a new word might mean. You may need to learn the meaning of a word or phrase. The more words you understand, the better you will (21) ________ read. A dictionary - hard copy or online version - can help you find the meanings of words (22) ________ to you. You should keep a list of new words, their definitions, and a sentence for each word which shows how to (23) _______ use it. You can keep this vocabulary list in a notebook you always have with you. This helps you (24) _______ what you have learnt wherever you are.", "highlight": "(23)"}, {"level": 2, "instruction": "Read the following passage and mark the letter A, B, C, or D to indicate the correct answer that best fits each of the numbered blanks.", "options": ["revising", "revised", "to revise", "to revising"], "correct": 2, "explanation": "help somebody (to) do something: to revise.", "tag": "CLOZE", "question": "Question 24. Choose the best option for blank (24).", "passage": "If you want to learn English (19) ________, lots of reading is important. When you read in English, you can improve your vocabulary, grammar, and writing at the same time. When you read, try to figure out the meaning of (20) ________ from the words around it. Even if you are not always correct, it is good to practise thinking about what a new word might mean. You may need to learn the meaning of a word or phrase. The more words you understand, the better you will (21) ________ read. A dictionary - hard copy or online version - can help you find the meanings of words (22) ________ to you. You should keep a list of new words, their definitions, and a sentence for each word which shows how to (23) _______ use it. You can keep this vocabulary list in a notebook you always have with you. This helps you (24) _______ what you have learnt wherever you are.", "highlight": "(24)"}, {"level": 3, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "options": ["The teacher asked me if I like learning English.", "The teacher asked me if I liked learning English.", "The teacher asked me that I liked learning English.", "The teacher asked me whether I like learning English."], "correct": 1, "explanation": "Reported question: if + past (liked).", "tag": "CLOSEST MEANING", "question": "Question 25. “Do you like learning English?”, the teacher asked me."}, {"level": 3, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "options": ["I wish I went to Ban Gioc Waterfall with you.", "I wish I could go to Ban Gioc Waterfall with you.", "I wish I will be able to go to Ban Gioc Waterfall with you.", "I wish going to Ban Gioc Waterfall with you."], "correct": 1, "explanation": "What a pity I can't = I wish I could.", "tag": "CLOSEST MEANING", "question": "Question 26. What a pity I can’t go to Ban Gioc Waterfall with you."}, {"level": 3, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "options": ["The touchscreen on my smartphone makes it easy for me to interact with apps and features.", "The touchscreen in my smartphone makes it easy for me to interact with apps and features.", "The touchscreen on my smartphone makes it easy me to interact with apps and features.", "The touchscreen on my smartphone makes it easy for me interact apps and features."], "correct": 0, "explanation": "The touchscreen on my smartphone makes it easy for me to…", "tag": "SENTENCE BUILDING", "question": "Question 27. touchscreen / my smartphone / make / it / easy / me / interact / apps and features /."}, {"level": 3, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "options": ["The Grand Canyon, which is located in Arizona, is one of the most breathtaking natural wonders on Earth.", "The Grand Canyon, that is located in Arizona, is one of the most breathtaking natural wonders on Earth.", "The Grand Canyon located in Arizona, which is one most breathtaking natural wonder on Earth.", "The Grand Canyon located in Arizona is one most breathtaking natural wonder on Earth."], "correct": 0, "explanation": "which (non-defining) + one of the most + plural noun.", "tag": "SENTENCE BUILDING", "question": "Question 28. The Grand Canyon/ located/ Arizona/ one/ breathtaking/ natural wonder/ Earth."}, {"level": 3, "instruction": "Read the following sign or notice and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["You must keep your seat belt fastened.", "You can wear your seat belt if you want.", "It’s not good to fasten your seat belt.", "You need to bring a seat belt."], "correct": 0, "explanation": "The sign means you must fasten your seat belt.", "tag": "SIGNS & NOTICES", "question": "Question 29. What does the sign mean?", "notice": "<div style='background:#fff;color:#111;border:4px solid #1d4ed8;border-radius:16px;padding:14px 18px;text-align:center;max-width:320px;margin:0 auto'><div style='width:140px;height:140px;margin:0 auto 8px;border-radius:50%;background:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:66px'>💺<\/div><div style='font-weight:900;font-size:1.25rem;letter-spacing:1px;color:#1d4ed8'>FASTEN SEAT BELT<\/div><\/div>"}, {"level": 3, "instruction": "Read the following sign or notice and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["The fence is safe.", "Electricity on the fence can kill you.", "You can put your hand on the fence.", "Electricity on the fence is permitted."], "correct": 1, "explanation": "Danger: the electric fence can kill you.", "tag": "SIGNS & NOTICES", "question": "Question 30. What does the sign mean?", "notice": "<div style='background:#fff;color:#111;border:4px solid #b8860b;border-radius:16px;padding:14px 18px;text-align:center;max-width:320px;margin:0 auto'><div style='width:0;height:0;margin:0 auto;border-left:80px solid transparent;border-right:80px solid transparent;border-bottom:138px solid #f4c430;position:relative'><div style='position:absolute;left:-40px;top:40px;width:80px;text-align:center;font-size:54px'>⚡<\/div><\/div><div style='font-weight:900;font-size:1.25rem;letter-spacing:1px;color:#b8860b'>DANGER<\/div><div style='font-size:1rem;color:#333;margin-top:4px'>Electric fence – do not touch<\/div><\/div>"}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36", "options": ["The importance of traditional festivals", "The advantages of traveling", "How to become a great traveler", "The history of tourism"], "correct": 1, "explanation": "The passage is about the benefits of travelling.", "tag": "READING", "passage": "The Benefits of Traveling\nTraveling is one of the most exciting and educational experiences a person can have. It allows people to see new places, meet different cultures, and gain fresh perspectives on life. Whether traveling abroad or within one’s own country, it helps people learn about the world in ways that books cannot provide.\nCultural Understanding\nWhen people visit new countries, they have the chance to experience different customs, traditions, and ways of life. This helps them develop a deeper understanding of and respect for other cultures. Many travelers also enjoy tasting new foods and participating in local festivals, which can be both fun and educational.\nPersonal Growth\nTraveling can also be a great way to grow as a person. Being in a new environment challenges people to adapt and solve problems, which builds confidence and independence. In addition, it helps people improve their communication skills as they interact with locals and other travelers.\nHealth Benefits\nTraveling is not just about learning—it can also improve health. Walking around new cities, hiking in nature, and trying different outdoor activities help people stay active. Studies show that taking vacations reduces stress and makes people feel happier.", "question": "Question 31. What is the main idea of the passage?", "evidence": ["Traveling is one of the most exciting and educational experiences a person can have."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36", "options": ["By staying at home and reading about them", "By watching television about those cultures", "By visiting new countries and experiencing traditions firsthand", "By avoiding trying new foods and customs"], "correct": 2, "explanation": "Visit new countries and experience their customs.", "tag": "READING", "passage": "The Benefits of Traveling\nTraveling is one of the most exciting and educational experiences a person can have. It allows people to see new places, meet different cultures, and gain fresh perspectives on life. Whether traveling abroad or within one’s own country, it helps people learn about the world in ways that books cannot provide.\nCultural Understanding\nWhen people visit new countries, they have the chance to experience different customs, traditions, and ways of life. This helps them develop a deeper understanding of and respect for other cultures. Many travelers also enjoy tasting new foods and participating in local festivals, which can be both fun and educational.\nPersonal Growth\nTraveling can also be a great way to grow as a person. Being in a new environment challenges people to adapt and solve problems, which builds confidence and independence. In addition, it helps people improve their communication skills as they interact with locals and other travelers.\nHealth Benefits\nTraveling is not just about learning—it can also improve health. Walking around new cities, hiking in nature, and trying different outdoor activities help people stay active. Studies show that taking vacations reduces stress and makes people feel happier.", "question": "Question 32. What is one way travelers can learn about different cultures?", "evidence": ["When people visit new countries, they have the chance to experience different customs, traditions, and ways of life."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36", "options": ["It allows people to sleep more.", "It helps people become more confident and independent.", "It encourages people to stay at home and study.", "It makes people more focused on their own country."], "correct": 1, "explanation": "It builds confidence and independence.", "tag": "READING", "passage": "The Benefits of Traveling\nTraveling is one of the most exciting and educational experiences a person can have. It allows people to see new places, meet different cultures, and gain fresh perspectives on life. Whether traveling abroad or within one’s own country, it helps people learn about the world in ways that books cannot provide.\nCultural Understanding\nWhen people visit new countries, they have the chance to experience different customs, traditions, and ways of life. This helps them develop a deeper understanding of and respect for other cultures. Many travelers also enjoy tasting new foods and participating in local festivals, which can be both fun and educational.\nPersonal Growth\nTraveling can also be a great way to grow as a person. Being in a new environment challenges people to adapt and solve problems, which builds confidence and independence. In addition, it helps people improve their communication skills as they interact with locals and other travelers.\nHealth Benefits\nTraveling is not just about learning—it can also improve health. Walking around new cities, hiking in nature, and trying different outdoor activities help people stay active. Studies show that taking vacations reduces stress and makes people feel happier.", "question": "Question 33. According to the passage, how can traveling help with personal growth?", "evidence": ["Being in a new environment challenges people to adapt and solve problems, which builds confidence and independence."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36", "options": ["habits", "technology", "transportation", "businesses"], "correct": 0, "explanation": "customs = habits, traditions.", "tag": "READING", "passage": "The Benefits of Traveling\nTraveling is one of the most exciting and educational experiences a person can have. It allows people to see new places, meet different cultures, and gain fresh perspectives on life. Whether traveling abroad or within one’s own country, it helps people learn about the world in ways that books cannot provide.\nCultural Understanding\nWhen people visit new countries, they have the chance to experience different customs, traditions, and ways of life. This helps them develop a deeper understanding of and respect for other cultures. Many travelers also enjoy tasting new foods and participating in local festivals, which can be both fun and educational.\nPersonal Growth\nTraveling can also be a great way to grow as a person. Being in a new environment challenges people to adapt and solve problems, which builds confidence and independence. In addition, it helps people improve their communication skills as they interact with locals and other travelers.\nHealth Benefits\nTraveling is not just about learning—it can also improve health. Walking around new cities, hiking in nature, and trying different outdoor activities help people stay active. Studies show that taking vacations reduces stress and makes people feel happier.", "target": "customs", "question": "Question 34. The word <span class=\"tgt-word\">“customs”<\/span> in paragraph 2 is CLOSEST in meaning to ________.", "evidence": ["When people visit new countries, they have the chance to experience different customs, traditions, and ways of life."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36", "options": ["Traveling helps people understand different cultures.", "Traveling can improve people’s problem-solving skills.", "Traveling makes people feel stressed and tired.", "Traveling keeps people active and healthy."], "correct": 2, "explanation": "Travel reduces stress; it doesn't make people stressed.", "tag": "READING", "passage": "The Benefits of Traveling\nTraveling is one of the most exciting and educational experiences a person can have. It allows people to see new places, meet different cultures, and gain fresh perspectives on life. Whether traveling abroad or within one’s own country, it helps people learn about the world in ways that books cannot provide.\nCultural Understanding\nWhen people visit new countries, they have the chance to experience different customs, traditions, and ways of life. This helps them develop a deeper understanding of and respect for other cultures. Many travelers also enjoy tasting new foods and participating in local festivals, which can be both fun and educational.\nPersonal Growth\nTraveling can also be a great way to grow as a person. Being in a new environment challenges people to adapt and solve problems, which builds confidence and independence. In addition, it helps people improve their communication skills as they interact with locals and other travelers.\nHealth Benefits\nTraveling is not just about learning—it can also improve health. Walking around new cities, hiking in nature, and trying different outdoor activities help people stay active. Studies show that taking vacations reduces stress and makes people feel happier.", "question": "Question 35. According to the passage, which of the following statements is NOT true?", "evidence": ["This helps them develop a deeper understanding of and respect for other cultures", "challenges people to adapt and solve problems", "help people stay active"]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36", "options": ["relaxation", "tension", "pressure", "worry"], "correct": 0, "explanation": "stress ≠ relaxation.", "tag": "READING", "passage": "The Benefits of Traveling\nTraveling is one of the most exciting and educational experiences a person can have. It allows people to see new places, meet different cultures, and gain fresh perspectives on life. Whether traveling abroad or within one’s own country, it helps people learn about the world in ways that books cannot provide.\nCultural Understanding\nWhen people visit new countries, they have the chance to experience different customs, traditions, and ways of life. This helps them develop a deeper understanding of and respect for other cultures. Many travelers also enjoy tasting new foods and participating in local festivals, which can be both fun and educational.\nPersonal Growth\nTraveling can also be a great way to grow as a person. Being in a new environment challenges people to adapt and solve problems, which builds confidence and independence. In addition, it helps people improve their communication skills as they interact with locals and other travelers.\nHealth Benefits\nTraveling is not just about learning—it can also improve health. Walking around new cities, hiking in nature, and trying different outdoor activities help people stay active. Studies show that taking vacations reduces stress and makes people feel happier.", "target": "stress", "question": "Question 36. The word <span class=\"tgt-word\">“stress”<\/span> in paragraph 4 is OPPOSITE in meaning to ________.", "evidence": ["Studies show that taking vacations reduces stress and makes people feel happier."]}, {"level": 4, "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "options": ["This is because it exercises the brain and strengthens mental abilities.", "In today’s competitive job market, bilingual candidates stand out.", "people connect with others in different countries.", "have more authentic and enriching travel experiences."], "correct": 2, "explanation": "It helps people connect with others abroad.", "tag": "MISSING SENTENCES", "question": "Question 37. Choose the sentence or phrase that best fits blank (37).", "passage": "The Importance of Learning a Second Language\nLearning a second language is becoming more important in today’s globalized world. Firstly, it helps (37) ___________________. When students or workers travel abroad, knowing the local language helps them communicate better and understand the culture. This skill also allows them to make new friends and interact confidently.\nSecondly, speaking more than one language can increase job opportunities. (38) __________________. Many international companies prefer employees who can speak more than one language, as it helps them connect with clients and business partners from different countries.\nIn addition, learning a foreign language improves cognitive skills. Studies show that people who speak two or more languages have better memory, problem-solving skills, and creativity. (39) ____________________.\nFinally, being bilingual or multilingual makes traveling easier and more enjoyable. Instead of relying on translation apps, people can confidently ask for directions, order food, and engage in meaningful conversations. As a result, they can (40) ____________________.", "highlight": "(37)", "evidence": ["When students or workers travel abroad, knowing the local language helps them communicate better"]}, {"level": 4, "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "options": ["This is because it exercises the brain and strengthens mental abilities.", "In today’s competitive job market, bilingual candidates stand out.", "people connect with others in different countries.", "have more authentic and enriching travel experiences."], "correct": 1, "explanation": "Bilingual people stand out in the job market.", "tag": "MISSING SENTENCES", "question": "Question 38. Choose the sentence or phrase that best fits blank (38).", "passage": "The Importance of Learning a Second Language\nLearning a second language is becoming more important in today’s globalized world. Firstly, it helps (37) ___________________. When students or workers travel abroad, knowing the local language helps them communicate better and understand the culture. This skill also allows them to make new friends and interact confidently.\nSecondly, speaking more than one language can increase job opportunities. (38) __________________. Many international companies prefer employees who can speak more than one language, as it helps them connect with clients and business partners from different countries.\nIn addition, learning a foreign language improves cognitive skills. Studies show that people who speak two or more languages have better memory, problem-solving skills, and creativity. (39) ____________________.\nFinally, being bilingual or multilingual makes traveling easier and more enjoyable. Instead of relying on translation apps, people can confidently ask for directions, order food, and engage in meaningful conversations. As a result, they can (40) ____________________.", "highlight": "(38)", "evidence": ["Many international companies prefer employees who can speak more than one language"]}, {"level": 4, "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "options": ["This is because it exercises the brain and strengthens mental abilities.", "In today’s competitive job market, bilingual candidates stand out.", "people connect with others in different countries.", "have more authentic and enriching travel experiences."], "correct": 0, "explanation": "The reason: it exercises the brain.", "tag": "MISSING SENTENCES", "question": "Question 39. Choose the sentence or phrase that best fits blank (39).", "passage": "The Importance of Learning a Second Language\nLearning a second language is becoming more important in today’s globalized world. Firstly, it helps (37) ___________________. When students or workers travel abroad, knowing the local language helps them communicate better and understand the culture. This skill also allows them to make new friends and interact confidently.\nSecondly, speaking more than one language can increase job opportunities. (38) __________________. Many international companies prefer employees who can speak more than one language, as it helps them connect with clients and business partners from different countries.\nIn addition, learning a foreign language improves cognitive skills. Studies show that people who speak two or more languages have better memory, problem-solving skills, and creativity. (39) ____________________.\nFinally, being bilingual or multilingual makes traveling easier and more enjoyable. Instead of relying on translation apps, people can confidently ask for directions, order food, and engage in meaningful conversations. As a result, they can (40) ____________________.", "highlight": "(39)", "evidence": ["people who speak two or more languages have better memory, problem-solving skills, and creativity"]}, {"level": 4, "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "options": ["This is because it exercises the brain and strengthens mental abilities.", "In today’s competitive job market, bilingual candidates stand out.", "people connect with others in different countries.", "have more authentic and enriching travel experiences."], "correct": 3, "explanation": "They can have richer travel experiences.", "tag": "MISSING SENTENCES", "question": "Question 40. Choose the sentence or phrase that best fits blank (40).", "passage": "The Importance of Learning a Second Language\nLearning a second language is becoming more important in today’s globalized world. Firstly, it helps (37) ___________________. When students or workers travel abroad, knowing the local language helps them communicate better and understand the culture. This skill also allows them to make new friends and interact confidently.\nSecondly, speaking more than one language can increase job opportunities. (38) __________________. Many international companies prefer employees who can speak more than one language, as it helps them connect with clients and business partners from different countries.\nIn addition, learning a foreign language improves cognitive skills. Studies show that people who speak two or more languages have better memory, problem-solving skills, and creativity. (39) ____________________.\nFinally, being bilingual or multilingual makes traveling easier and more enjoyable. Instead of relying on translation apps, people can confidently ask for directions, order food, and engage in meaningful conversations. As a result, they can (40) ____________________.", "highlight": "(40)", "evidence": ["people can confidently ask for directions, order food, and engage in meaningful conversations"]}]}</script>
+<script>
+/* ===== CORE ENGINE (shared by all 4 themes) — inlined by scripts/build_game.py ===== */
+const DATA = JSON.parse(document.getElementById('game-data').textContent);
+const META = DATA.meta || {};
+const QUESTIONS = DATA.questions || [];
+
+/* ---------- helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const fmtTime = (sec) => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+const shuffle = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+/* Levels: derived from meta.levels or from the "level" values in the questions */
+function getLevels() {
+  if (META.levels && META.levels.length) return META.levels;
+  const ids = [...new Set(QUESTIONS.map(q => q.level))].sort((a, b) => a - b);
+  return ids.map(id => ({ id, name: 'Level ' + id, desc: '' }));
+}
+const LEVELS = getLevels();
+const levelInfo = (id) => LEVELS.find(l => l.id === id) || { id, name: 'Level ' + id, desc: '' };
+const questionsOfLevel = (id) => QUESTIONS.filter(q => q.level === id);
+const isBossLevel = (id) => { const l = levelInfo(id); return !!l.boss || (id === LEVELS[LEVELS.length - 1].id && LEVELS.length > 1 && META.lastLevelIsBoss !== false); };
+
+/* A question's options, optionally shuffled while remembering the correct one */
+function buildOptions(q) {
+  const items = q.options.map((t, i) => ({ text: t, correct: i === q.correct }));
+  return (META.shuffleOptions && !q.noShuffle) ? shuffle(items) : items; // q.noShuffle: options referenced by letter in the passage (missing-phrase blocks)
+}
+
+/* Marks the target token (e.g. "(3)") inside a reading passage */
+function passageHtml(q, markClass) {
+  if (!q.passage) return '';
+  let html = escapeHtml(q.passage).replace(/\n/g, '<br>');
+  if (q.highlight) {
+    const re = new RegExp('(' + escapeHtml(q.highlight).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'g');
+    html = html.replace(re, '<mark class="' + (markClass || 'hl') + '">$1</mark>');
+  }
+  if (q.target) { // word under question: bold + coloured in the passage; q.targetIn = exact context sentence (e.g. "in paragraph 2")
+    const re = new RegExp('\\b(' + escapeHtml(q.target).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'g');
+    const wrap = (t) => t.replace(re, '<b class="tgt-word">$1</b>');
+    if (q.targetIn) { const ctx = escapeHtml(q.targetIn).replace(/\n/g, '<br>'), k = html.indexOf(ctx); if (k > -1) html = html.slice(0, k) + wrap(ctx) + html.slice(k + ctx.length); }
+    else html = wrap(html);
+  }
+  return html;
+}
+
+/* After an answer is revealed: highlight the evidence sentence(s) in the passage in yellow (q.evidence = string | string[]) */
+function showEvidence(q, el) {
+  if (!q.evidence || !el) return;
+  const list = Array.isArray(q.evidence) ? q.evidence : [q.evidence];
+  let first = null;
+  list.forEach(e => {
+    const re = new RegExp([...escapeHtml(e)].map(ch => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:<[^>]*>)*'));
+    el.innerHTML = el.innerHTML.replace(re, m => '<mark class="evd">' + m + '</mark>');
+  });
+  first = el.querySelector('mark.evd');
+  if (first) setTimeout(() => first.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+}
+
+/* Rank by accuracy; ranks = [[min, label], ...] sorted descending */
+function rankFor(acc, ranks) { for (const [min, label] of ranks) if (acc >= min) return label; return ranks[ranks.length - 1][1]; }
+
+/* Knowledge-review list (shared markup; each theme styles .rv-*) */
+function renderReview(container, items, perfectText) {
+  container.innerHTML = '';
+  if (!items.length) { container.innerHTML = '<div class="rv-perfect">' + perfectText + '</div>'; return; }
+  items.forEach((it, i) => {
+    const d = document.createElement('div');
+    d.className = 'rv-item';
+    d.innerHTML = '<div class="rv-q"><b>' + (i + 1) + '.</b> ' + it.q + '</div>' +
+      (it.yours ? '<div class="rv-yours">✗ Your answer: <s>' + it.yours + '</s></div>' : '') +
+      '<div class="rv-correct">✓ Correct answer: ' + it.correct + '</div>' +
+      '<div class="rv-note">💡 ' + (it.note || '') + '</div>';
+    container.appendChild(d);
+  });
+}
+
+/* ---------- sound (Web Audio, no files needed) ---------- */
+const Sound = {
+  ctx: null, muted: false, timer: null, step: 0,
+  init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); },
+  tone(f, type, dur, vol) {
+    if (this.muted) return; this.init();
+    try {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain(), t = this.ctx.currentTime;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(vol || 0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.15));
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + (dur || 0.15));
+    } catch (e) { }
+  },
+  seq(notes, gap, type, dur, vol) { notes.forEach((f, i) => setTimeout(() => this.tone(f, type, dur, vol), i * gap)); },
+  correct() { this.seq([523.25, 659.25, 783.99], 85, 'sine', 0.2, 0.16); },
+  wrong() { this.seq([220, 165], 130, 'triangle', 0.28, 0.14); },
+  levelUp() { this.seq([440, 554.37, 659.25, 880], 100, 'triangle', 0.22, 0.14); },
+  win() { this.seq([523.25, 659.25, 783.99, 1046.5], 150, 'sine', 0.35, 0.16); },
+  click() { this.tone(700, 'sine', 0.06, 0.08); },
+  /* gentle looping background (kind: 'beat' | 'calm') – kept quiet on purpose */
+  startBgm(kind) {
+    if (this.timer || this.muted) return; this.init(); this.step = 0;
+    const calm = [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 392.0, 349.23];
+    const bass = [130.81, 130.81, 164.81, 146.83];
+    if (kind === 'beat') {
+      this.timer = setInterval(() => {
+        if (this.muted) return;
+        if (this.step % 2 === 0) this.tone(85, 'sine', 0.08, 0.1);
+        this.tone(1300, 'square', 0.03, 0.012);
+        if (this.step % 4 === 0) this.tone(bass[Math.floor(this.step / 4) % 4], 'triangle', 0.2, 0.08);
+        this.step = (this.step + 1) % 16;
+      }, 240);
+    } else {
+      this.timer = setInterval(() => { if (!this.muted) this.tone(calm[this.step++ % calm.length], 'sine', 0.3, 0.03); }, 450);
+    }
+  },
+  stopBgm() { if (this.timer) { clearInterval(this.timer); this.timer = null; } },
+  toggle(kind) { this.muted = !this.muted; if (this.muted) this.stopBgm(); else this.startBgm(kind); return this.muted; }
+};
+
+
+/* ---------- Time spent per question (until the answer is chosen; time away from the page is not counted) ---------- */
+const QTime = (() => {
+  const T = { t: {}, done: {}, cur: -1, since: 0 };
+  const flush = () => { if (T.cur >= 0 && T.since && !T.done[T.cur]) T.t[T.cur] = (T.t[T.cur] || 0) + (Date.now() - T.since) / 1000; T.since = 0; };
+  T.reset = () => { T.t = {}; T.done = {}; T.cur = -1; T.since = 0; };
+  T.show = (i) => { flush(); T.cur = i; T.since = document.visibilityState === 'hidden' ? 0 : Date.now(); };
+  T.answered = (i) => { if (i === T.cur) flush(); T.done[i] = true; };
+  T.stop = () => flush();
+  T.list = (n, ans) => Array.from({ length: n }, (_, i) => ans[i] ? Math.round((T.t[i] || 0) * 10) / 10 : -1); // -1 = not answered
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); else if (T.cur >= 0 && !T.done[T.cur]) T.since = Date.now(); });
+  return T;
+})();
+
+/* ---------- Anti-cheating guard (exam mode): detects leaving the page, blocks copy/paste/right-click, reports to the Sheet ---------- */
+const Guard = (() => {
+  const G = { quietUntil: 0, active: false, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: null };
+  let toastEl = null, hideT = null;
+  const say = (txt) => {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99998;padding:10px 18px;border-radius:14px;background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;font:700 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center'; document.body.appendChild(toastEl); }
+    toastEl.textContent = txt; toastEl.style.display = 'block'; clearTimeout(hideT); hideT = setTimeout(() => toastEl.style.display = 'none', 5000);
+  };
+  const leave = () => { if (!G.active || G.since || Date.now() < G.quietUntil) return; G.since = Date.now(); G.leaves++; };
+  const back = () => {
+    if (!G.active || !G.since || document.visibilityState !== 'visible' || !document.hasFocus()) return;
+    G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0;
+    say('⚠️ Hệ thống đã ghi nhận bạn rời khỏi bài làm (lần ' + G.leaves + ', ' + fmtTime(G.away) + '). Việc này được báo cho giáo viên.');
+    if (META.maxLeaves && G.leaves >= META.maxLeaves && G.onLimit) { const f = G.onLimit; G.onLimit = null; say('⛔ Bạn đã rời khỏi bài làm quá ' + META.maxLeaves + ' lần – bài được nộp tự động.'); setTimeout(f, 1200); }
+  };
+  const block = (e, why) => { if (!G.active) return; const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return; e.preventDefault(); G.blocked++; say('🚫 Không được sao chép / dùng chuột phải trong khi làm bài (' + why + ').'); };
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? leave() : back());
+  window.addEventListener('blur', leave); window.addEventListener('focus', () => setTimeout(back, 50));
+  ['copy', 'cut', 'paste', 'dragstart'].forEach(ev => document.addEventListener(ev, e => block(e, ev)));
+  document.addEventListener('contextmenu', e => block(e, 'chuột phải'));
+  document.addEventListener('keydown', e => {
+    if (!G.active) return; const k = e.key.toLowerCase(), m = e.ctrlKey || e.metaKey;
+    if ((m && ['c', 'x', 'v', 'a', 'p', 's', 'u'].includes(k)) || k === 'f12' || (m && e.shiftKey && ['i', 'j', 'c'].includes(k))) block(e, 'phím tắt');
+  });
+  G.mute = (ms) => { G.quietUntil = Date.now() + (ms || 1000); G.since = 0; }; // ignore blur/focus noise caused by our own confirm() dialogs
+  G.begin = (onLimit) => {
+    Object.assign(G, { active: true, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: onLimit || null });
+    document.body.classList.add('guard-on');
+    if (!document.getElementById('guard-css')) { const st = document.createElement('style'); st.id = 'guard-css'; st.textContent = 'body.guard-on,body.guard-on *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}body.guard-on input,body.guard-on textarea{-webkit-user-select:text!important;user-select:text!important}'; document.head.appendChild(st); }
+    say('🔒 Chế độ làm bài nghiêm túc: mỗi lần chuyển tab/cửa sổ hoặc sao chép đều được ghi lại và báo cho giáo viên.');
+  };
+  G.end = () => {
+    if (G.last) return G.last;
+    if (G.active && G.since) { G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0; }
+    G.active = false; document.body.classList.remove('guard-on');
+    return G.last = { leaves: G.leaves, away: G.away, blocked: G.blocked };
+  };
+  return G;
+})();
+
+/* ---------- Nối với web "Tiếng Anh cùng cô Thủy" (giao thức v1) ----------
+   Web mở bài trong khung kèm ?po=<địa chỉ web>. Trò nhận tên, lớp từ web và gửi điểm về.
+   Điểm thang 10, tính LẦN NỘP ĐẦU (taskId "CK"), làm lại chỉ để luyện. */
+const Web = (() => {
+  const PO = new URLSearchParams(location.search).get('po') || '';
+  const on = window.parent !== window && /^https?:\/\//.test(PO);
+  const W = { on, aid: '' }; let wait = null;
+  const post = (m) => { if (on) window.parent.postMessage(Object.assign({ v: 1 }, m), PO); };
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.value = v || ''; };
+  window.addEventListener('message', (e) => {
+    if (!on || e.source !== window.parent || e.origin !== PO) return;
+    const m = e.data; if (!m || m.v !== 1) return;
+    if (m.type === 'GAME_INIT') { W.aid = String(m.attemptId || ''); const st = m.student || {}; set('stName', st.displayName); set('stClass', st.className); }
+    if (m.type === 'GAME_ACK' && wait && m.submitId === wait.id) {
+      if (m.ok) { wait.say('✅ Đã gửi điểm cho cô giáo' + (m.late ? ' (nộp muộn)' : ''), 'ok'); wait = null; }
+      else if (m.retry) wait.say('📶 Chưa có mạng – giữ trang này, điểm sẽ tự gửi.', 'wait');
+      else { wait.say('⚠️ ' + (m.message || 'Web chưa nhận điểm'), 'bad'); wait = null; }
+    }
+  });
+  let n = 0; const hello = () => { if (!W.aid && n++ < 12) { post({ type: 'GAME_READY' }); setTimeout(hello, 800); } };
+  if (on) hello();
+  W.home = () => post({ type: 'GAME_HOME' });
+  W.send = (r, say) => {
+    if (!on) { say('⚠️ Đang mở ngoài web: điểm KHÔNG gửi về cô.', 'bad'); return; }
+    const sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const payload = { taskId: 'CK', level: 'L1', score: r.score10 != null ? r.score10 : Math.round(r.right / r.N * 1000) / 100, max: 10, seconds: r.secs, answers: ('Đúng ' + r.right + '/' + r.N + ((r.wrongList || []).length ? '. Sai/chưa làm: ' + r.wrongList.join(', ') : '') + (r.extra ? '. Bài gõ tay: ' + r.extra : '')).slice(0, 1800) };
+    let tries = 0; wait = { id: sid, say }; say('⏳ Đang gửi điểm cho cô giáo…', 'wait');
+    (function go() {
+      if (!wait || wait.id !== sid) return;
+      if (++tries > 8) { say('⚠️ Chưa gửi được điểm. Kiểm tra mạng và báo cô.', 'bad'); return; }
+      if (W.aid) post({ type: 'GAME_SUBMIT', attemptId: W.aid, submitId: sid, payload }); else post({ type: 'GAME_READY' });
+      setTimeout(go, W.aid ? 3000 * tries : 1000);
+    })();
+  };
+  return W;
+})();
+
+/* ---------- Lưu bài làm dở: chỉ cho đề cương (META.revision). Lưu trên chính máy đang làm, xoá khi nộp ---------- */
+const Draft = (() => {
+  const D = { on: !!META.revision }; let key = '', last = null;
+  const sig = () => { let h = 7; for (const c of JSON.stringify(QUESTIONS)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
+  const val = (id) => (document.getElementById(id) || {}).value || '';
+  D.save = (S) => {
+    if (!D.on || !key || !S.ans) return; last = S;
+    try { localStorage.setItem(key, JSON.stringify({ S: Object.assign({}, S, { skipped: [...S.skipped], opts: undefined, used: Math.round((Date.now() - S.t0) / 1000) }), q: { t: QTime.t, done: QTime.done }, g: { leaves: Guard.leaves, away: Guard.away, blocked: Guard.blocked } })); } catch (e) { }
+  };
+  /* gọi ngay sau khi tạo trạng thái mới: chép bài cũ (nếu có) vào S, trả về số câu đã làm */
+  D.load = (S) => {
+    if (!D.on) return 0;
+    key = 'gs-draft:' + sig() + ':' + val('stName') + ':' + val('stClass'); last = null;
+    let d = null; try { d = JSON.parse(localStorage.getItem(key)); } catch (e) { }
+    if (!d || !d.S || !(d.S.t > 0)) return 0;
+    const used = d.S.used || 0; delete d.S.used;
+    Object.assign(S, d.S, { skipped: new Set(d.S.skipped), t0: Date.now() - used * 1000 });
+    Object.assign(QTime.t, d.q.t); Object.assign(QTime.done, d.q.done); Object.assign(Guard, d.g);
+    return Object.keys(S.ans).length;
+  };
+  D.clear = () => { if (key) try { localStorage.removeItem(key); } catch (e) { } key = ''; last = null; };
+  window.addEventListener('pagehide', () => { if (last) D.save(last); });
+  return D;
+})();
+const draftRule = () => Draft.on ? ' 💾 Bài được tự lưu: có thể thoát ra, lần sau mở lại trên cùng máy để làm tiếp.' : '';
+
+/* Đề dài: trên điện thoại bảng số câu cuộn trong khung thấp để không đẩy câu hỏi xuống xa */
+if (QUESTIONS.length > 40) { const st = document.createElement('style'); st.textContent = '@media(max-width:900px){.nvbox{max-height:176px!important;overflow-y:auto!important;overscroll-behavior:contain;padding:3px!important;align-content:start}}'; document.head.appendChild(st); }
+function showCurrent(el) { const b = el.querySelector('.nv.cur'); el.classList.add('nvbox'); if (!b) return; const r = b.getBoundingClientRect(), p = el.getBoundingClientRect(); if (r.top < p.top || r.bottom > p.bottom) el.scrollTop += r.top - p.top - (p.height - r.height) / 2; }
+
+/* Điện thoại: chọn câu xong thì đưa thẳng tới câu hỏi */
+function toQuestion() { if (innerWidth > 900) return; const e = ['qn', 'qTag', 'exb', 'hz'].map(i => document.getElementById(i)).find(Boolean); if (e) e.scrollIntoView({ block: 'start' }); }
+
+/* ---------- Đề cương: bảng số chia theo cụm kiến thức (q.group), bấm cụm nào chỉ hiện số câu của cụm đó ---------- */
+const groupOf = (q) => q.group || levelInfo(q.level).name.replace(/^Level \d+\s*:?\s*/i, '').replace(/^BOSS\s*[–—:-]\s*/i, '');
+function groupTabs(el, order, ans, cur, go) {
+  if (!META.revision) return;
+  const names = [...new Set(order.map(groupOf))]; if (names.length < 2) return;
+  let bar = el.parentNode.querySelector('.grpbar');
+  if (!bar) { bar = document.createElement('div'); bar.className = 'grpbar'; bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px'; el.parentNode.insertBefore(bar, el); }
+  const active = groupOf(order[cur]);
+  [...el.children].forEach((b, i) => b.style.display = groupOf(order[i]) === active ? '' : 'none');
+  bar.innerHTML = '';
+  names.forEach(n => {
+    const ids = order.map((q, i) => i).filter(i => groupOf(order[i]) === n), done = ids.filter(i => ans[i]).length;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'grp' + (n === active ? ' on' : '');
+    b.style.cssText = 'font:700 13px/1.3 system-ui,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;border:2px solid ' + (n === active ? '#fbbf24;background:#fbbf24;color:#1c1917' : 'rgba(148,163,184,.6);background:rgba(148,163,184,.14);color:inherit');
+    b.textContent = n + ' · ' + done + '/' + ids.length + (done === ids.length ? ' ✓' : '');
+    b.onclick = () => { const to = ids.find(i => !ans[i]); go(to === undefined ? ids[0] : to); if (innerWidth <= 900) setTimeout(() => el.parentNode.querySelector('.grpbar').scrollIntoView({ block: 'start' }), 450); };
+    bar.appendChild(b);
+  });
+}
+
+/* Hộp hỏi trong trang: khung của web chặn confirm()/alert() của trình duyệt */
+function askBox(text, yes) {
+  const o = document.createElement('div');
+  o.id = 'ask-box'; o.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML = '<div style="background:#fff;color:#111;border-radius:18px;padding:22px;max-width:420px;width:100%;text-align:center;font:700 18px/1.5 system-ui,sans-serif"><p style="white-space:pre-line;margin:0 0 16px"></p><button data-a="no" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #94a3b8;background:#fff;color:#111;cursor:pointer">Làm tiếp</button><button data-a="yes" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #15803d;background:#15803d;color:#fff;cursor:pointer">Nộp bài</button></div>';
+  o.querySelector('p').textContent = text;
+  o.onclick = (e) => { const a = e.target.dataset.a; if (!a) return; o.remove(); if (a === 'yes') yes(); };
+  const old = document.getElementById('ask-box'); if (old) old.remove();
+  document.body.appendChild(o);
+}
+
+/* ---------- Report to Google Sheet (optional: only when META.sheetUrl is set by build_game.py) ---------- */
+const Report = (() => {
+  const KEY = 'gs-queue-' + (META.sheetUrl || '').slice(-12), R = {};
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
+  const save = (q) => { try { localStorage.setItem(KEY, JSON.stringify(q)); } catch (e) { } };
+  const badge = (txt, cls) => {
+    let b = document.getElementById('rpt-badge');
+    if (!b) { b = document.createElement('div'); b.id = 'rpt-badge'; b.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;padding:9px 18px;border-radius:999px;font:700 15px/1.3 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:92vw;text-align:center'; document.body.appendChild(b); }
+    b.textContent = txt; b.style.background = cls === 'ok' ? '#dcfce7' : cls === 'wait' ? '#fef3c7' : '#fee2e2'; b.style.color = cls === 'ok' ? '#166534' : cls === 'wait' ? '#92400e' : '#991b1b'; b.style.display = 'block';
+    clearTimeout(b._h); if (cls === 'ok') b._h = setTimeout(() => b.style.display = 'none', 6000);
+  };
+  const post = (rec) => fetch(META.sheetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec) });
+  R.flush = async (quiet) => {
+    if (!META.sheetUrl) return;
+    let q = load(); if (!q.length) return;
+    const left = [];
+    for (const rec of q) { try { await post(rec); } catch (e) { left.push(rec); } }
+    save(left);
+    if (!quiet) left.length ? badge('📶 Chưa có mạng – bài làm đã được lưu, sẽ tự gửi cho cô khi có mạng.', 'wait') : badge('✅ Đã gửi kết quả cho cô giáo!', 'ok');
+  };
+  /* r = result from the game; name/class are read from the start screen inputs (#stName, #stClass) */
+  R.send = (r) => {
+    const ask = document.getElementById('ask-box'); if (ask) ask.remove();
+    if (Web.on || !META.sheetUrl) Web.send(r, badge);
+    if (!META.sheetUrl) return;
+    const v = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+    const rec = { token: META.sheetToken || '', id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      school: META.school || '', grade: META.grade ? 'Khối ' + META.grade : (META.gradeLabel || ''), term: META.term || '', test: META.reportName || META.title || document.title,
+      name: v('stName') || 'Không tên', cls: v('stClass'), score: r.score, combo: r.maxCombo, right: r.right, N: r.N, un: r.un, secs: r.secs, wrong: r.wrongList || [], qt: r.qt || [], leaves: (r.guard || {}).leaves || 0, awaySecs: (r.guard || {}).away || 0, blocked: (r.guard || {}).blocked || 0 };
+    const q = load(); q.push(rec); save(q); badge('⏳ Đang gửi kết quả cho cô giáo…', 'wait'); R.flush();
+  };
+  window.addEventListener('online', () => R.flush(true)); setTimeout(() => R.flush(true), 1500);
+  return R;
+})();
+
+// Cover title: line 1 = school / game name, line 2 = "Grade n" (never wrap "Grade 9" alone), everything centred.
+function coverTitle(el, title, upper) {
+  const t = String(title || ''), m = t.match(/^(.*?)\s*[–—-]\s*(Grade\s*\d+)\s*$/i);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), f = s => upper ? s.toUpperCase() : s;
+  el.style.textAlign = 'center';
+  el.innerHTML = m ? '<span style="display:block">' + esc(f(m[1])) + '</span><span style="display:block;font-size:.8em;margin-top:.15em">' + esc(f(m[2])) + '</span>' : esc(f(t));
+}
+
+</script>
+<script>
+/**
+ * ============================================================================
+ * 1. WEB AUDIO API SOUND ENGINE
+ * ============================================================================
+ */
+class SoundEngine {
+    constructor() {
+        this.ctx = null;
+        this.enabled = true;
+        this.bgmInterval = null;
+        this.bgmStep = 0;
+    }
+
+    init() {
+        if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+        }
+    }
+
+    playTone(freq, type, duration, vol = 0.15, delay = 0) {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+    }
+
+    playCorrect() {
+        this.playTone(523.25, 'sine', 0.15, 0.2, 0);
+        this.playTone(659.25, 'sine', 0.15, 0.2, 0.1);
+        this.playTone(783.99, 'triangle', 0.3, 0.22, 0.2);
+    }
+
+    playWrong() {
+        this.playTone(220, 'sawtooth', 0.18, 0.15, 0);
+        this.playTone(185, 'sawtooth', 0.25, 0.15, 0.14);
+    }
+
+    playLevelUp() {
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((n, idx) => this.playTone(n, 'triangle', 0.22, 0.2, idx * 0.12));
+    }
+
+    playVictory() {
+        const melody = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+        melody.forEach((n, idx) => this.playTone(n, 'sine', 0.25, 0.22, idx * 0.14));
+    }
+
+    startBGM() {
+        this.stopBGM();
+        if (!this.enabled) return;
+        const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66];
+        this.bgmInterval = setInterval(() => {
+            if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
+            const note = scale[this.bgmStep % scale.length];
+            this.playTone(note, 'sine', 0.28, 0.045, 0);
+            this.bgmStep++;
+        }, 520);
+    }
+
+    stopBGM() {
+        if (this.bgmInterval) {
+            clearInterval(this.bgmInterval);
+            this.bgmInterval = null;
+        }
+    }
+
+    toggle() {
+        this.enabled = !this.enabled;
+        if (this.enabled) {
+            this.init();
+            this.startBGM();
+        } else {
+            this.stopBGM();
+        }
+        return this.enabled;
+    }
+}
+
+const sound = new SoundEngine();
+
+const JUICY_FRUIT_SVGS = {
+    apple: `
+        <svg class="fruit-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="juicy-apple" cx="34%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#fecaca"/>
+                    <stop offset="28%" stop-color="#ef4444"/>
+                    <stop offset="78%" stop-color="#b91c1c"/>
+                    <stop offset="100%" stop-color="#7f1d1d"/>
+                </radialGradient>
+            </defs>
+            <path d="M32 17 C32 10, 36 6, 41 5" stroke="#5c280a" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M33 14 C42 7, 51 11, 48 18 C42 20, 35 18, 33 14 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/>
+            <path d="M32 19 C22 14, 10 21, 12 37 C14 51, 24 58, 32 55 C40 58, 50 51, 52 37 C54 21, 42 14, 32 19 Z" fill="url(#juicy-apple)" stroke="#7f1d1d" stroke-width="1.8"/>
+            <ellipse cx="21" cy="29" rx="4.5" ry="9" transform="rotate(-22 21 29)" fill="#ffffff" opacity="0.52"/>
+            <circle cx="25" cy="40" r="1.8" fill="#ffffff" opacity="0.4"/>
+        </svg>`,
+    orange: `
+        <svg class="fruit-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="juicy-orange" cx="34%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#ffedd5"/>
+                    <stop offset="30%" stop-color="#fb923c"/>
+                    <stop offset="78%" stop-color="#ea580c"/>
+                    <stop offset="100%" stop-color="#9a3412"/>
+                </radialGradient>
+            </defs>
+            <path d="M32 15 L32 7" stroke="#5c280a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M32 13 C41 6, 50 10, 48 17 C42 19, 35 17, 32 13 Z" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+            <circle cx="32" cy="36" r="21" fill="url(#juicy-orange)" stroke="#9a3412" stroke-width="1.8"/>
+            <ellipse cx="23" cy="27" rx="6" ry="3.8" transform="rotate(-30 23 27)" fill="#ffffff" opacity="0.5"/>
+            <circle cx="40" cy="42" r="1.3" fill="#7c2d12" opacity="0.45"/>
+            <circle cx="26" cy="45" r="1.3" fill="#7c2d12" opacity="0.45"/>
+            <circle cx="42" cy="32" r="1.3" fill="#7c2d12" opacity="0.45"/>
+            <circle cx="34" cy="47" r="1.3" fill="#7c2d12" opacity="0.45"/>
+        </svg>`,
+    melon: `
+        <svg class="fruit-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="juicy-melon" cx="35%" cy="28%" r="68%">
+                    <stop offset="0%" stop-color="#fef9c3"/>
+                    <stop offset="35%" stop-color="#facc15"/>
+                    <stop offset="80%" stop-color="#ca8a04"/>
+                    <stop offset="100%" stop-color="#854d0e"/>
+                </radialGradient>
+            </defs>
+            <path d="M32 15 C32 9, 36 6, 42 7" stroke="#3f6212" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M31 14 C23 9, 17 12, 20 17 C24 18, 29 17, 31 14 Z" fill="#4ade80" stroke="#14532d" stroke-width="1.4"/>
+            <ellipse cx="32" cy="37" rx="20" ry="21" fill="url(#juicy-melon)" stroke="#854d0e" stroke-width="1.8"/>
+            <path d="M23 17 C16 28, 16 46, 23 57" stroke="#a16207" stroke-width="2" fill="none" opacity="0.72"/>
+            <path d="M32 16 L32 58" stroke="#a16207" stroke-width="2" fill="none" opacity="0.72"/>
+            <path d="M41 17 C48 28, 48 46, 41 57" stroke="#a16207" stroke-width="2" fill="none" opacity="0.72"/>
+            <ellipse cx="22" cy="28" rx="4.2" ry="8.5" transform="rotate(-18 22 28)" fill="#ffffff" opacity="0.54"/>
+        </svg>`,
+    grape: `
+        <svg class="fruit-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="juicy-grape" cx="35%" cy="30%" r="65%">
+                    <stop offset="0%" stop-color="#f3e8ff"/>
+                    <stop offset="35%" stop-color="#a855f7"/>
+                    <stop offset="88%" stop-color="#581c87"/>
+                </radialGradient>
+            </defs>
+            <path d="M32 15 L32 7" stroke="#5c280a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M32 13 C22 7, 15 12, 18 18 C24 19, 29 17, 32 13 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/>
+            <circle cx="22" cy="25" r="8.8" fill="url(#juicy-grape)" stroke="#3b0764" stroke-width="1.6"/>
+            <circle cx="32" cy="24" r="8.8" fill="url(#juicy-grape)" stroke="#3b0764" stroke-width="1.6"/>
+            <circle cx="42" cy="25" r="8.8" fill="url(#juicy-grape)" stroke="#3b0764" stroke-width="1.6"/>
+            <circle cx="26" cy="36" r="8.8" fill="url(#juicy-grape)" stroke="#3b0764" stroke-width="1.6"/>
+            <circle cx="38" cy="36" r="8.8" fill="url(#juicy-grape)" stroke="#3b0764" stroke-width="1.6"/>
+            <circle cx="32" cy="48" r="8.8" fill="url(#juicy-grape)" stroke="#3b0764" stroke-width="1.6"/>
+            <circle cx="20" cy="22" r="2.4" fill="#ffffff" opacity="0.65"/>
+            <circle cx="30" cy="21" r="2.4" fill="#ffffff" opacity="0.65"/>
+            <circle cx="40" cy="22" r="2.4" fill="#ffffff" opacity="0.65"/>
+            <circle cx="24" cy="33" r="2.4" fill="#ffffff" opacity="0.65"/>
+            <circle cx="36" cy="33" r="2.4" fill="#ffffff" opacity="0.65"/>
+            <circle cx="30" cy="45" r="2.4" fill="#ffffff" opacity="0.65"/>
+        </svg>`,
+    strawberry: `
+        <svg class="fruit-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="juicy-strawberry" cx="35%" cy="28%" r="70%">
+                    <stop offset="0%" stop-color="#fecdd3"/>
+                    <stop offset="32%" stop-color="#f43f5e"/>
+                    <stop offset="80%" stop-color="#be123c"/>
+                    <stop offset="100%" stop-color="#881337"/>
+                </radialGradient>
+            </defs>
+            <path d="M15 21 C12 34, 22 52, 32 58 C42 52, 52 34, 49 21 C45 16, 19 16, 15 21 Z" fill="url(#juicy-strawberry)" stroke="#881337" stroke-width="1.8"/>
+            <path d="M32 14 L32 7" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M32 18 C24 12, 15 15, 14 21 C20 21, 25 20, 28 23 C30 20, 31 20, 32 24 C33 20, 34 20, 36 23 C39 20, 44 21, 50 21 C49 15, 40 12, 32 18 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.4"/>
+            <ellipse cx="22" cy="29" rx="3.4" ry="7" transform="rotate(-18 22 29)" fill="#ffffff" opacity="0.5"/>
+            <ellipse cx="25" cy="31" rx="1.2" ry="1.8" fill="#fef08a"/>
+            <ellipse cx="32" cy="29" rx="1.2" ry="1.8" fill="#fef08a"/>
+            <ellipse cx="39" cy="31" rx="1.2" ry="1.8" fill="#fef08a"/>
+            <ellipse cx="23" cy="39" rx="1.2" ry="1.8" fill="#fef08a"/>
+            <ellipse cx="30" cy="38" rx="1.2" ry="1.8" fill="#fef08a"/>
+            <ellipse cx="37" cy="39" rx="1.2" ry="1.8" fill="#fef08a"/>
+            <ellipse cx="27" cy="46" rx="1.2" ry="1.8" fill="#fef08a"/>
+            <ellipse cx="34" cy="46" rx="1.2" ry="1.8" fill="#fef08a"/>
+            <ellipse cx="32" cy="52" rx="1.1" ry="1.6" fill="#fef08a"/>
+        </svg>`
+};
+
+/* ===== Dữ liệu đề đổ vào khuôn Hái quả gốc ===== */
+const FRUIT_LOOKS = [
+    { word: 'APPLE', themeClass: 'basket-theme-red', fruitType: 'apple', icon: '🍎', lead: 'Juicy Red Apples' },
+    { word: 'ORANGE', themeClass: 'basket-theme-orange', fruitType: 'orange', icon: '🍊', lead: 'Sweet Oranges' },
+    { word: 'YELLOW MELON', themeClass: 'basket-theme-yellow', fruitType: 'melon', icon: '🍈', lead: 'Golden Melons' },
+    { word: 'GRAPE', themeClass: 'basket-theme-purple', fruitType: 'grape', icon: '🍇', lead: 'Ripe Purple Grapes' },
+    { word: 'STRAWBERRY', themeClass: 'basket-theme-gold', fruitType: 'strawberry', icon: '🍓', lead: 'Fresh Strawberries' }
+];
+const ORDER = LEVELS.flatMap(l => questionsOfLevel(l.id));
+const titleCase = (s) => String(s).toLowerCase().replace(/(^|[\s&/-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+
+/* Chia giỏ: đề cương = mỗi cụm kiến thức một giỏ; đề thi = tối đa 5 giỏ chia đều như bản gốc */
+const CLUSTERS = META.revision ? [...new Set(ORDER.map(groupOf))] : [];
+const BY_CLUSTER = CLUSTERS.length > 1;
+const BASKET_COUNT = BY_CLUSTER ? CLUSTERS.length : Math.min(5, Math.max(1, Math.ceil(ORDER.length / 8)));
+const basketOf = (q, i) => BY_CLUSTER ? CLUSTERS.indexOf(groupOf(q)) + 1 : Math.floor(i * BASKET_COUNT / ORDER.length) + 1;
+
+const QUESTIONS_DB = ORDER.map((q, i) => ({
+    id: i + 1, basket: basketOf(q, i), label: 'Q' + (i + 1), category: titleCase(q.tag || groupOf(q)), src: q
+}));
+const BASKET_NUMS = Array.from({ length: BASKET_COUNT }, (_, k) => k + 1);
+const BASKET_CONFIG = {};
+BASKET_NUMS.forEach(n => {
+    const look = FRUIT_LOOKS[(n - 1) % FRUIT_LOOKS.length];
+    const qs = QUESTIONS_DB.filter(q => q.basket === n);
+    const topics = BY_CLUSTER ? CLUSTERS[n - 1] : [...new Set(qs.map(q => q.category))].slice(0, 4).join(', ');
+    const word = look.word + (n > FRUIT_LOOKS.length ? ' ' + Math.ceil(n / FRUIT_LOOKS.length) : '');
+    BASKET_CONFIG[n] = Object.assign({}, look, {
+        name: `${look.icon} ${word} BASKET`,
+        tab: BY_CLUSTER ? `${look.icon} ${CLUSTERS[n - 1]}` : `${look.icon} ${titleCase(word)} Basket`,
+        desc: `${look.lead} — ${topics}.`, size: qs.length
+    });
+});
+
+/* Cây chỉ đủ chỗ 9 quả: giỏ đông hơn thì chia thành nhiều cây */
+const basketList = (n) => QUESTIONS_DB.filter(q => q.basket === n);
+const pageSize = (n) => { const len = basketList(n).length; return len > 9 ? Math.ceil(len / Math.ceil(len / 9)) : 9; };
+const pageCount = (n) => Math.max(1, Math.ceil(basketList(n).length / pageSize(n)));
+const pageOf = (q) => Math.floor(basketList(q.basket).indexOf(q) / pageSize(q.basket));
+const isDone = (q) => state.harvestedIds.has(q.id) || state.failedIds.has(q.id);
+
+/* Lựa chọn của mỗi câu (đã trộn nếu đề cho phép), giữ nguyên thứ tự khi mở lại */
+function optionsOf(q) {
+    const store = prog || lastProg;
+    if (!store.opts[q.id]) {
+        const all = q.src.options.map((_, i) => i);
+        store.opts[q.id] = (META.shuffleOptions && !q.src.noShuffle) ? shuffle(all) : all;
+    }
+    return store.opts[q.id].map(i => ({ orig: i, text: q.src.options[i], correct: i === q.src.correct }));
+}
+const answerText = (q) => { const o = optionsOf(q), k = o.findIndex(x => x.correct); return `${LETTERS[k]}. ${o[k].text}`; };
+const stripTags = (s) => { const d = document.createElement('div'); d.innerHTML = String(s || ''); return d.textContent.trim(); };
+function hintOf(q) {
+    if (q.src.hint) return q.src.hint;
+    const wrong = optionsOf(q).map((o, i) => ({ o, i })).filter(x => !x.o.correct);
+    const drop = wrong.slice(0, Math.max(1, wrong.length - 1));
+    return 'It is NOT ' + drop.map(x => `<strong>${LETTERS[x.i]}</strong>`).join(' or ') + '.';
+}
+let prog = null;
+let lastProg = null;   // bài vừa nộp, để còn mở lại câu từ màn tổng kết
+
+const FRUIT_POSITIONS = [
+    { top: 56, left: 20 },
+    { top: 56, left: 68 },
+    { top: 40, left: 10 },
+    { top: 40, left: 44 },
+    { top: 40, left: 78 },
+    { top: 23, left: 22 },
+    { top: 23, left: 66 },
+    { top: 10, left: 44 },
+    { top: 58, left: 44 }
+];
+
+/**
+ * ============================================================================
+ * 3. GAME STATE MANAGER
+ * ============================================================================
+ */
+const state = {
+    currentBasket: 1,
+    picks: {},
+    lastId: 0,
+            page: 0,
+    pendingNextBasket: 2,
+    score: 0,
+    combo: 0,
+    maxCombo: 0,
+    correctCount: 0,
+    wrongCount: 0,
+    harvestedIds: new Set(),
+    failedIds: new Set(),
+    wrongQuestions: new Map(),
+    activeQuestion: null,
+    activeFruitEl: null,
+    userOrderChips: [],
+    items: { hint: 3 },
+    totalSeconds: 0,
+    totalTimerId: null,
+    isPlaying: false
+};
+
+const dom = {
+    startScreen: document.getElementById('start-screen'),
+    levelupScreen: document.getElementById('levelup-screen'),
+    endScreen: document.getElementById('end-screen'),
+    questionModal: document.getElementById('question-modal'),
+    treeCanopy: document.getElementById('tree-canopy'),
+    basket: document.getElementById('basket'),
+    basketPile: document.getElementById('basket-pile'),
+    basketLabelText: document.getElementById('basket-label-text'),
+    missionBanner: document.getElementById('mission-banner'),
+    hudLevel: document.getElementById('hud-level'),
+    hudScore: document.getElementById('hud-score'),
+    hudCombo: document.getElementById('hud-combo'),
+    hudProgressText: document.getElementById('hud-progress-text'),
+    hudProgressFill: document.getElementById('hud-progress-fill'),
+    toastMsg: document.getElementById('toast-msg')
+};
+
+/**
+ * ============================================================================
+ * 4. HELPERS & VISUAL FEEDBACK
+ * ============================================================================
+ */
+function showToast(msg) {
+    dom.toastMsg.textContent = msg;
+    dom.toastMsg.classList.add('show');
+    clearTimeout(dom.toastMsg._tid);
+    dom.toastMsg._tid = setTimeout(() => {
+        dom.toastMsg.classList.remove('show');
+    }, 2500);
+}
+
+function formatTime(sec) {
+    const m = Math.floor(sec / 60).toString().padStart(2, '0');
+    const s = (sec % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+}
+
+function clearAllTimers() {
+    if (state.totalTimerId) {
+        clearInterval(state.totalTimerId);
+        state.totalTimerId = null;
+    }
+}
+
+function updatePowerupsUI() {
+    document.getElementById('count-hint').textContent = state.items.hint;
+    document.getElementById('item-hint').disabled = state.items.hint <= 0;
+    document.getElementById('btn-modal-hint').disabled = state.items.hint <= 0;
+}
+
+function updateHUD() {
+    const totalDone = state.harvestedIds.size + state.failedIds.size;
+    const totalQs = QUESTIONS_DB.length;
+    const cfg = BASKET_CONFIG[state.currentBasket];
+    const basketQuestions = QUESTIONS_DB.filter(q => q.basket === state.currentBasket);
+    const harvestedInBasket = basketQuestions.filter(q => state.harvestedIds.has(q.id));
+
+    dom.hudLevel.textContent = `${cfg.icon} Basket ${state.currentBasket}/${BASKET_COUNT}`;
+    dom.hudScore.textContent = `⭐ ${state.score}`;
+    dom.hudCombo.textContent = `🔥 x${state.combo}`;
+    dom.hudProgressText.textContent = `${totalDone}/${totalQs}`;
+    dom.hudProgressFill.style.width = `${(totalDone / totalQs) * 100}%`;
+
+    // Cập nhật giao diện giỏ trong suốt ở gốc cây & các quả đã rơi vào bên trong giỏ
+    dom.basket.className = cfg.themeClass;
+    dom.basketLabelText.textContent = `${cfg.name} (${harvestedInBasket.length}/${basketQuestions.length})`;
+    dom.basketPile.innerHTML = '';
+    harvestedInBasket.forEach((hq, idx) => {
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'piled-fruit-icon';
+        iconSpan.textContent = cfg.icon;
+        iconSpan.title = `${hq.label} - tap to see it again`;
+        iconSpan.addEventListener('click', () => openReview(hq));
+        iconSpan.style.transform = `rotate(${((idx % 5) - 2) * 8}deg)`;
+        dom.basketPile.appendChild(iconSpan);
+    });
+
+    // Cập nhật tiến độ cho từng nút Basket 1 -> Basket 5 trên thanh chọn
+    for (let b = 1; b <= BASKET_COUNT; b++) {
+        const bQs = QUESTIONS_DB.filter(q => q.basket === b);
+        const bCompleted = bQs.filter(q => state.harvestedIds.has(q.id) || state.failedIds.has(q.id)).length;
+        const progEl = document.getElementById(`bk-prog-${b}`);
+        const tabEl = document.querySelector(`.basket-tab[data-basket="${b}"]`);
+                if (tabEl && b === state.currentBasket && BASKET_COUNT > 5) tabEl.parentNode.scrollLeft = tabEl.offsetLeft - tabEl.parentNode.clientWidth / 2;
+        if (progEl) progEl.textContent = `(${bCompleted}/${bQs.length})`;
+        if (tabEl) {
+            tabEl.classList.toggle('active', b === state.currentBasket);
+            tabEl.classList.toggle('completed', bCompleted === bQs.length);
+        }
+    }
+
+    updatePowerupsUI();
+    renderQuestionToolbar();
+}
+
+function renderQuestionToolbar() {
+    const toolbar = document.getElementById('question-toolbar');
+    if (!toolbar) return;
+    toolbar.innerHTML = '';
+
+    const sortedQs = BY_CLUSTER ? basketList(state.currentBasket) : QUESTIONS_DB;
+    sortedQs.forEach(q => {
+        const btn = document.createElement('button');
+        btn.className = 'q-pill';
+        if (state.harvestedIds.has(q.id)) {
+            btn.classList.add('done');
+        } else if (state.failedIds.has(q.id)) {
+            btn.classList.add('wrong');
+        }
+        if (state.activeQuestion && state.activeQuestion.id === q.id && dom.questionModal.classList.contains('active')) {
+            btn.classList.add('current');
+        }
+        btn.textContent = q.label;
+        btn.dataset.qid = q.id;
+        const cfg = BASKET_CONFIG[q.basket];
+        btn.title = `${q.label} - ${q.category} (${cfg.name})`;
+        btn.addEventListener('click', () => {
+            if (!state.isPlaying) return;
+            if (isDone(q)) { openReview(q); return; }
+            if (state.currentBasket !== q.basket || state.page !== pageOf(q)) loadBasket(q.basket, pageOf(q));
+            const targetFruit = dom.treeCanopy.querySelector(`.fruit-item[data-qid="${q.id}"]`);
+            if (targetFruit) {
+                handleFruitClick(q, targetFruit);
+            }
+        });
+        toolbar.appendChild(btn);
+    });
+    markNext();
+}
+
+/* Quả cần làm tiếp = quả chưa làm ngay sau câu vừa trả lời (trên cây đang mở) */
+function markNext() {
+    const fruits = [...dom.treeCanopy.querySelectorAll('.fruit-item')];
+    fruits.forEach(f => f.classList.remove('fruit-next'));
+    if (!state.isPlaying) return;
+    const open = fruits.filter(f => !state.harvestedIds.has(Number(f.dataset.qid)) && !state.failedIds.has(Number(f.dataset.qid)));
+    const next = open.find(f => Number(f.dataset.qid) > state.lastId) || open[0];
+    if (!next) return;
+    next.classList.add('fruit-next');
+    const pill = document.querySelector(`.q-pill[data-qid="${next.dataset.qid}"]`);
+    if (pill) {
+        pill.classList.add('next');
+        pill.parentNode.scrollLeft = pill.offsetLeft - pill.parentNode.clientWidth / 2;
+    }
+}
+
+/**
+ * ============================================================================
+ * 5. BASKET STAGE LOADING & JUICY FRUIT RENDERING
+ * ============================================================================
+ */
+function loadBasket(basketNum, page) {
+    if (page === undefined) {
+                const open = basketList(basketNum).find(q => !isDone(q));
+                page = open ? pageOf(open) : 0;
+            }
+            state.currentBasket = basketNum;
+            state.page = page;
+    dom.treeCanopy.querySelectorAll('.fruit-item').forEach(el => el.remove());
+
+    const cfg = BASKET_CONFIG[basketNum];
+    const basketQuestions = basketList(basketNum).slice(page * pageSize(basketNum), (page + 1) * pageSize(basketNum));
+    dom.missionBanner.textContent = `${cfg.icon} Basket ${basketNum}/${BASKET_COUNT}: ${cfg.desc}` + (pageCount(basketNum) > 1 ? `  🌳 Tree ${page + 1}/${pageCount(basketNum)} — tap here for more fruit ➡️` : '');
+            dom.missionBanner.classList.toggle('paged', pageCount(basketNum) > 1);
+
+    basketQuestions.forEach((q, idx) => {
+        if (state.harvestedIds.has(q.id)) return;
+        const pos = FRUIT_POSITIONS[idx % FRUIT_POSITIONS.length];
+        const isFailed = state.failedIds.has(q.id);
+        const fruit = document.createElement('button');
+        fruit.className = `fruit-item${isFailed ? ' fruit-wrong-locked' : ''}`;
+        fruit.style.top = `${pos.top}%`;
+        fruit.style.left = `${pos.left}%`;
+        fruit.style.animationDelay = `${idx * 0.22}s`;
+        fruit.dataset.qid = q.id;
+
+        const svgHtml = JUICY_FRUIT_SVGS[cfg.fruitType] || JUICY_FRUIT_SVGS.apple;
+        fruit.innerHTML = isFailed
+            ? `${svgHtml}<span class="fruit-tag">✕ ${q.label}</span>`
+            : `${svgHtml}<span class="fruit-tag">${q.label}</span>`;
+
+        fruit.title = isFailed
+            ? `${q.label} - Answered incorrectly (Locked)`
+            : `${q.label} - ${q.category}`;
+        fruit.addEventListener('click', () => handleFruitClick(q, fruit));
+        dom.treeCanopy.appendChild(fruit);
+    });
+
+    updateHUD();
+}
+
+/**
+ * ============================================================================
+ * 6. FRUIT CLICK HANDLER & QUESTION MODAL RENDERING
+ * ============================================================================
+ */
+function handleFruitClick(q, fruitEl) {
+    if (!state.isPlaying) return;
+    if (state.harvestedIds.has(q.id)) return;
+    if (state.failedIds.has(q.id)) { openReview(q); return; }
+
+    state.activeQuestion = q;
+    state.activeFruitEl = fruitEl;
+    openQuestionModal(q);
+}
+
+function buildContext(q) {
+            return passageHtml(q.src, 'blank-highlight')
+                .replace(/class="tgt-word"/g, 'class="query-keyword"')
+                .replace(/(<mark class="blank-highlight">)?(\(\d+\)\s*_+)/g, (m, marked, blank) => marked ? m : `<span class="other-blank-muted">${blank}</span>`);
+        }
+
+        function openQuestionModal(q, review) {
+            const cfg = BASKET_CONFIG[q.basket];
+            const s = q.src;
+            document.getElementById('q-category-tag').textContent = `${q.label} • ${q.category} → ${cfg.name}`;
+
+            const contextEl = document.getElementById('q-context-area');
+            if (s.passage) {
+                contextEl.innerHTML = buildContext(q);
+                contextEl.style.display = 'block';
+            } else {
+                contextEl.style.display = 'none';
+            }
+
+            const signEl = document.getElementById('q-sign-area');
+            if (s.notice) {
+                signEl.innerHTML = s.notice;
+                signEl.style.display = 'flex';
+            } else {
+                signEl.style.display = 'none';
+            }
+
+            document.getElementById('q-prompt-text').innerHTML = (s.instruction ? `<span class="q-instruction">${s.instruction}</span>` : '') + s.question;
+            if (!review) QTime.show(q.id - 1);
+            dom.questionModal.style.zIndex = dom.endScreen.classList.contains('hidden') ? '' : '240';
+            document.getElementById('btn-modal-continue').style.display = 'none';
+            document.getElementById('btn-modal-hint').style.display = '';
+            document.getElementById('btn-modal-other').style.display = '';
+            setTimeout(() => {
+                const hl = contextEl.querySelector('.blank-highlight, .query-keyword');
+                contextEl.scrollTop = hl ? Math.max(0, hl.offsetTop - contextEl.offsetTop - contextEl.clientHeight / 3) : 0;
+                document.querySelector('#question-modal .modal-card').scrollTop = 0;
+            }, 0);
+
+            const fb = document.getElementById('feedback-box');
+    fb.className = '';
+    fb.style.display = 'none';
+    fb.innerHTML = '';
+
+    const interactiveArea = document.getElementById('q-interactive-area');
+    interactiveArea.innerHTML = '';
+
+    renderChoiceOptions(q, interactiveArea);
+
+    updatePowerupsUI();
+    renderQuestionToolbar();
+    dom.questionModal.classList.add('active');
+}
+
+/* Xem lại câu đã làm: hiện đề, đáp án đúng, đáp án em chọn và lời giải */
+function openReview(q) {
+    state.activeQuestion = q;
+    state.activeFruitEl = null;
+    openQuestionModal(q, true);
+    showResult(q, state.picks[q.id], '✖ Close');
+}
+
+/* Tô đáp án đúng/sai, hiện lời giải và giữ nguyên tới khi học sinh bấm nút */
+function showResult(q, picked, buttonText, gained) {
+    const ok = state.harvestedIds.has(q.id);
+    const opts = optionsOf(q);
+    const chosen = opts.findIndex(o => o.orig === picked);
+    document.querySelectorAll('#q-interactive-area .option-tile').forEach((b, i) => {
+        b.disabled = true;
+        const mark = opts[i].correct ? '✓' : (i === chosen ? '✗' : '');
+        if (!mark) return;
+        b.classList.add(opts[i].correct ? 'is-correct' : 'is-wrong');
+        b.insertAdjacentHTML('beforeend', `<span class="pick-mark">${mark}${i === chosen ? ' Your answer' : ''}</span>`);
+    });
+    if (q.src.passage) showEvidence(q.src, document.getElementById('q-context-area'));
+    const why = q.src.explanation ? `<br>🔑 <em>Why:</em> ${q.src.explanation}` : '';
+    const fb = document.getElementById('feedback-box');
+    fb.className = ok ? 'success' : 'error';
+    fb.style.display = 'block';
+    fb.innerHTML = ok
+        ? `🎉 <strong>Correct!</strong>${gained ? ` +${gained} points (Combo x${state.combo}).` : ''}${why}`
+        : `❌ <strong>Incorrect!</strong> ${chosen >= 0 ? `Your answer: <strong>${LETTERS[chosen]}. ${opts[chosen].text}</strong><br>` : ''}✅ Correct answer: <strong>${answerText(q)}</strong>${why}`;
+    document.getElementById('btn-modal-hint').style.display = 'none';
+    document.getElementById('btn-modal-other').style.display = 'none';
+    const go = document.getElementById('btn-modal-continue');
+    go.textContent = buttonText;
+    go.style.display = '';
+    setTimeout(() => go.scrollIntoView({ block: 'nearest' }), 60);
+}
+
+/* Đóng cửa sổ: nếu vừa trả lời xong thì lúc này mới cho quả rơi vào giỏ */
+let pendingAfter = null;
+function closeQuestion() {
+    QTime.show(-1);
+    dom.questionModal.classList.remove('active');
+    const after = pendingAfter;
+    pendingAfter = null;
+    if (after) after(); else renderQuestionToolbar();
+}
+
+function renderChoiceOptions(q, container) {
+            const opts = optionsOf(q);
+            const grid = document.createElement('div');
+            grid.className = 'options-grid' + (opts.every(o => stripTags(o.text).length < 25) ? ' two-cols' : '');
+            opts.forEach((o, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-tile';
+                btn.innerHTML = `<span class="option-key">${LETTERS[index]}</span><span>${o.text}</span>`;
+                btn.addEventListener('click', () => verifyAnswer(o.correct, o.orig));
+                grid.appendChild(btn);
+            });
+            container.appendChild(grid);
+        }
+
+        function verifyAnswer(isCorrect, picked) {
+    const q = state.activeQuestion;
+    const fruitEl = state.activeFruitEl;
+    if (!q || !fruitEl) return;
+    if (state.harvestedIds.has(q.id) || state.failedIds.has(q.id)) return;
+
+    const interactiveArea = document.getElementById('q-interactive-area');
+    interactiveArea.querySelectorAll('button').forEach(b => b.disabled = true);
+
+    state.picks[q.id] = picked;
+    state.lastId = q.id;
+            QTime.answered(q.id - 1);
+
+    if (isCorrect) {
+        sound.playCorrect();
+        state.correctCount++;
+        state.combo++;
+        if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+
+        const bonus = (state.combo - 1) * 5;
+        const gained = 10 + bonus;
+        state.score += gained;
+        state.harvestedIds.add(q.id);
+                saveProgress();
+
+        pendingAfter = () => animateFruitFallToBasket(fruitEl, () => {
+            updateHUD();
+            checkBasketCompletion();
+        });
+        showResult(q, picked, 'Continue ➡️', gained);
+
+    } else {
+        sound.playWrong();
+        state.wrongCount++;
+        state.failedIds.add(q.id);
+        state.wrongQuestions.set(q.id, `${q.label}. ${stripTags(q.src.question)} — ✗ ${stripTags(q.src.options[picked])} → ✓ ${stripTags(answerText(q))}` + (q.src.explanation ? ` (${stripTags(q.src.explanation)})` : ''));
+        state.combo = 0;
+
+        saveProgress();
+                fruitEl.classList.remove('fruit-shake');
+        void fruitEl.offsetWidth;
+        fruitEl.classList.add('fruit-shake');
+        fruitEl.classList.add('fruit-wrong-locked');
+        const tagEl = fruitEl.querySelector('.fruit-tag');
+        if (tagEl) tagEl.textContent = `✕ ${q.label}`;
+        fruitEl.title = `${q.label} - Answered incorrectly (Locked)`;
+
+        updateHUD();
+
+        pendingAfter = checkBasketCompletion;
+        showResult(q, picked, 'Continue ➡️');
+    }
+}
+
+function animateFruitFallToBasket(fruitEl, onComplete) {
+    const fruitRect = fruitEl.getBoundingClientRect();
+    const basketRect = dom.basket.getBoundingClientRect();
+
+    const clone = fruitEl.cloneNode(true);
+    clone.classList.add('falling-fruit');
+    clone.style.top = `${fruitRect.top}px`;
+    clone.style.left = `${fruitRect.left}px`;
+    clone.style.margin = '0';
+    document.body.appendChild(clone);
+
+    fruitEl.remove();
+
+    requestAnimationFrame(() => {
+        const targetX = basketRect.left + basketRect.width / 2 - fruitRect.width / 2;
+        const targetY = basketRect.top + 10;
+        clone.style.top = `${targetY}px`;
+        clone.style.left = `${targetX}px`;
+        clone.style.transform = 'scale(0.62) rotate(360deg)';
+    });
+
+    setTimeout(() => {
+        clone.remove();
+        dom.basket.classList.remove('catch-bounce');
+        void dom.basket.offsetWidth;
+        dom.basket.classList.add('catch-bounce');
+        if (onComplete) onComplete();
+    }, 660);
+}
+
+function checkBasketCompletion() {
+    const allTotalDone = QUESTIONS_DB.every(q => state.harvestedIds.has(q.id) || state.failedIds.has(q.id));
+    if (allTotalDone) {
+        finishGame(true);
+        return;
+    }
+
+    const basketQuestions = QUESTIONS_DB.filter(q => q.basket === state.currentBasket);
+    const allDone = basketQuestions.every(q => state.harvestedIds.has(q.id) || state.failedIds.has(q.id));
+
+    if (!allDone) {
+                const pageQs = basketQuestions.slice(state.page * pageSize(state.currentBasket), (state.page + 1) * pageSize(state.currentBasket));
+                if (pageQs.every(isDone)) loadBasket(state.currentBasket);
+                return;
+            }
+
+    let nextBasket = null;
+    for (let b = state.currentBasket + 1; b <= BASKET_COUNT; b++) {
+        const bQs = QUESTIONS_DB.filter(q => q.basket === b);
+        if (!bQs.every(q => state.harvestedIds.has(q.id) || state.failedIds.has(q.id))) {
+            nextBasket = b;
+            break;
+        }
+    }
+    if (!nextBasket) {
+        for (let b = 1; b <= BASKET_COUNT; b++) {
+            const bQs = QUESTIONS_DB.filter(q => q.basket === b);
+            if (!bQs.every(q => state.harvestedIds.has(q.id) || state.failedIds.has(q.id))) {
+                nextBasket = b;
+                break;
+            }
+        }
+    }
+
+    if (nextBasket) {
+        sound.playLevelUp();
+        state.pendingNextBasket = nextBasket;
+        const currCfg = BASKET_CONFIG[state.currentBasket];
+        const nextCfg = BASKET_CONFIG[nextBasket];
+        document.getElementById('levelup-icon').textContent = `${currCfg.icon} ➡️ ${nextCfg.icon}`;
+        document.getElementById('levelup-title').textContent = `${currCfg.name} COMPLETED!`;
+        document.getElementById('levelup-desc').textContent = `Great job! Next up is ${nextCfg.name}: ${nextCfg.desc}`;
+        dom.levelupScreen.classList.remove('hidden');
+    } else {
+        finishGame(true);
+    }
+}
+
+/**
+ * ============================================================================
+ * 8. END GAME, CLEAN RESET & NAVIGATION
+ * ============================================================================
+ */
+function finishGame(isVictory) {
+    state.isPlaying = false;
+    clearAllTimers();
+    sound.stopBGM();
+            reportResult();
+
+    if (isVictory) {
+        sound.playVictory();
+        document.getElementById('end-icon').textContent = '🏆🧺🎉';
+        document.getElementById('end-title').textContent = `ALL ${BASKET_COUNT} BASKETS COMPLETED!`;
+        document.getElementById('end-subtitle').textContent = `You completed the ${META.reportName || META.title || 'English'} Fruit Harvest!`;
+    }
+
+    document.getElementById('stat-score').textContent = state.score;
+    document.getElementById('stat-combo').textContent = `x${state.maxCombo}`;
+    document.getElementById('stat-accuracy').textContent = `${state.correctCount} / ${state.wrongCount}`;
+    document.getElementById('stat-time').textContent = formatTime(state.totalSeconds);
+
+    const reviewList = document.getElementById('review-list');
+    reviewList.innerHTML = '';
+    if (state.wrongQuestions.size === 0) {
+        reviewList.innerHTML = '<div class="review-item">🌟 Flawless! You answered every question without a single mistake!</div>';
+    } else {
+        state.wrongQuestions.forEach((text, id) => {
+            const div = document.createElement('div');
+            div.className = 'review-item can-open';
+            div.textContent = `👆 ${text}`;
+            div.addEventListener('click', () => openReview(QUESTIONS_DB[id - 1]));
+            reviewList.appendChild(div);
+        });
+    }
+
+    dom.endScreen.classList.remove('hidden');
+}
+
+function resetGameState() {
+    clearAllTimers();
+    dom.questionModal.classList.remove('active');
+    dom.levelupScreen.classList.add('hidden');
+    dom.endScreen.classList.add('hidden');
+    document.querySelectorAll('.falling-fruit').forEach(el => el.remove());
+
+    state.currentBasket = 1;
+    state.score = 0;
+    state.combo = 0;
+    state.maxCombo = 0;
+    state.correctCount = 0;
+    state.wrongCount = 0;
+    state.harvestedIds = new Set();
+    state.failedIds = new Set();
+    state.wrongQuestions = new Map();
+    state.activeQuestion = null;
+    state.activeFruitEl = null;
+    state.userOrderChips = [];
+    state.picks = {};
+    state.lastId = 0;
+    pendingAfter = null;
+    state.items = { hint: 3 };
+    state.totalSeconds = 0;
+    state.isPlaying = false;
+}
+
+function saveProgress() {
+            if (!prog) return;
+            Object.assign(prog, {
+                t: 1, basket: state.currentBasket, score: state.score, combo: state.combo, maxCombo: state.maxCombo, hint: state.items.hint,
+                wrongText: [...state.wrongQuestions], picks: state.picks, ans: {}
+            });
+            state.harvestedIds.forEach(id => prog.ans[id] = 1);
+            state.failedIds.forEach(id => prog.ans[id] = 2);
+            Draft.save(prog);
+        }
+
+        function startNewGame() {
+            resetGameState();
+            QTime.reset();
+            Guard.begin();
+            /* chưa nộp thì làm tiếp bài đang dở (kể cả khi đã bấm Home); đề cương còn lưu cả khi đóng trang */
+            if (!prog) {
+                prog = { ans: {}, skipped: new Set(), opts: {}, t: 1, t0: Date.now() };
+                Draft.load(prog);
+            }
+            Object.entries(prog.ans).forEach(([id, v]) => (v === 1 ? state.harvestedIds : state.failedIds).add(Number(id)));
+            Object.keys(prog.ans).forEach(id => QTime.done[id - 1] = true);
+            Object.assign(state, {
+                score: prog.score || 0, combo: prog.combo || 0, maxCombo: prog.maxCombo || 0,
+                correctCount: state.harvestedIds.size, wrongCount: state.failedIds.size,
+                wrongQuestions: new Map(prog.wrongText || []), items: { hint: prog.hint === undefined ? 3 : prog.hint },
+                totalSeconds: Math.round((Date.now() - prog.t0) / 1000), picks: Object.assign({}, prog.picks)
+            });
+
+            dom.startScreen.classList.add('hidden');
+            state.isPlaying = true;
+
+            sound.init();
+            sound.startBGM();
+
+            state.totalTimerId = setInterval(() => {
+                if (!state.isPlaying) return;
+                state.totalSeconds = Math.round((Date.now() - prog.t0) / 1000);
+                if (state.totalSeconds % 5 === 0) saveProgress();
+            }, 1000);
+
+            const open = QUESTIONS_DB.find(q => !isDone(q));
+            if (!open) { finishGame(true); return; }
+            const had = Object.keys(prog.ans).length;
+            loadBasket(had ? open.basket : 1, had ? pageOf(open) : 0);
+            if (had) showToast(`💾 Welcome back! ${had}/${QUESTIONS_DB.length} questions already done.`);
+        }
+
+        function reportResult() {
+            const wrongList = QUESTIONS_DB.filter(q => !state.harvestedIds.has(q.id)).map(q => q.label);
+            QTime.stop();
+            Report.send({
+                right: state.harvestedIds.size, wrong: state.failedIds.size, un: 0, N: QUESTIONS_DB.length, score: state.score, maxCombo: state.maxCombo,
+                secs: state.totalSeconds, wrongList, qt: QTime.list(QUESTIONS_DB.length, prog.ans && Object.fromEntries(Object.keys(prog.ans).map(id => [id - 1, 1]))), guard: Guard.end()
+            });
+            Draft.clear();
+            lastProg = prog;
+            prog = null;
+        }
+
+        function goHome() {
+    resetGameState();
+    sound.stopBGM();
+    dom.startScreen.classList.remove('hidden');
+}
+
+function getUnharvestedSummary() {
+    const remaining = QUESTIONS_DB.filter(q => !state.harvestedIds.has(q.id) && !state.failedIds.has(q.id));
+    if (remaining.length === 0) return null;
+
+    const basketLines = [];
+    for (let b = 1; b <= BASKET_COUNT; b++) {
+        const leftInBasket = remaining.filter(q => q.basket === b);
+        if (leftInBasket.length > 0) {
+            const cfg = BASKET_CONFIG[b];
+            const labels = leftInBasket.map(q => q.label).join(', ');
+            basketLines.push(`• ${cfg.name}: ${leftInBasket.length} left (${labels})`);
+        }
+    }
+    return {
+        totalLeft: remaining.length,
+        detailsHtml: basketLines.join('<br>')
+    };
+}
+
+function requestLeaveGame() {
+    const summary = getUnharvestedSummary();
+    if (!state.isPlaying || !summary) {
+        goHome();
+        return;
+    }
+
+    document.getElementById('leave-warning-text').textContent =
+        `You still have ${summary.totalLeft} unharvested fruit(s) remaining! Do you want to stay and finish them?`;
+    document.getElementById('leave-warning-stages').innerHTML = summary.detailsHtml;
+    document.getElementById('leave-warning-modal').classList.add('active');
+}
+
+function requestSubmitExam() {
+    if (!state.isPlaying) return;
+    const summary = getUnharvestedSummary();
+    if (summary) {
+        sound.playWrong();
+        document.getElementById('submit-warning-text').textContent =
+            `You cannot submit yet because ${summary.totalLeft} question(s) are still unfinished! Please complete them first:`;
+        document.getElementById('submit-warning-list').innerHTML = summary.detailsHtml;
+        document.getElementById('submit-warning-modal').classList.add('active');
+        return;
+    }
+    finishGame(true);
+}
+
+/**
+ * ============================================================================
+ * 9. EVENT LISTENERS
+ * ============================================================================
+ */
+document.getElementById('btn-start-game').addEventListener('click', startNewGame);
+document.getElementById('btn-end-restart').addEventListener('click', startNewGame);
+document.getElementById('btn-hud-submit').addEventListener('click', requestSubmitExam);
+
+const selector = document.getElementById('basket-selector');
+        selector.classList.toggle('many', BASKET_COUNT > 5);
+        selector.innerHTML = BASKET_NUMS.map(b => `<button class="basket-tab" data-basket="${b}">${BASKET_CONFIG[b].tab} <span id="bk-prog-${b}">(0/${BASKET_CONFIG[b].size})</span></button>`).join('');
+        selector.querySelectorAll('.basket-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                if (!state.isPlaying) return;
+                const targetBasket = Number(tab.dataset.basket);
+                if (targetBasket !== state.currentBasket) {
+                    closeQuestion();
+                    loadBasket(targetBasket);
+                    showToast(`${BASKET_CONFIG[targetBasket].icon} Switched to ${BASKET_CONFIG[targetBasket].name}!`);
+                }
+            });
+        });
+        dom.missionBanner.addEventListener('click', () => {
+            const b = state.currentBasket;
+            if (state.isPlaying && pageCount(b) > 1) loadBasket(b, (state.page + 1) % pageCount(b));
+        });
+        document.getElementById('start-subtitle').textContent = `English ${META.grade || ''} - ${META.reportName || META.title || ''}`;
+        document.getElementById('hud-progress-text').textContent = `0/${QUESTIONS_DB.length}`;
+        document.getElementById('rules-list').innerHTML =
+            `<li>🎯 <strong>How to Play:</strong> Tap any juicy fruit on the big tree (or select any question from the Q1–Q${QUESTIONS_DB.length} toolbar above) in any order you prefer!</li>` +
+            `<li>🧺 <strong>Translucent Fruit Baskets:</strong> Answer correctly to drop each juicy fruit right inside its transparent basket and build your <strong>Combo</strong>!</li>` +
+            `<li>🌳 <strong>${BASKET_COUNT} Fruit Basket Rounds:</strong>` +
+            BASKET_NUMS.map(b => { const c = BASKET_CONFIG[b]; return `<br>• ${c.icon} <em>${titleCase(c.name.slice(c.name.indexOf(' ') + 1))} (${c.size} fruits):</em> ${c.desc.split(' — ')[1]}`; }).join('') +
+            `</li><li>👀 Read the answer, then press <strong>Continue</strong>. Tap a green or red number to see that question again.</li>` + (Draft.on ? '<li>💾 <strong>Auto-save:</strong> you can leave and come back later on the same device.</li>' : '');
+
+        document.getElementById('btn-hud-home').addEventListener('click', requestLeaveGame);
+document.getElementById('btn-end-home').addEventListener('click', goHome);
+
+document.getElementById('btn-stay-harvest').addEventListener('click', () => {
+    document.getElementById('leave-warning-modal').classList.remove('active');
+});
+document.getElementById('btn-confirm-leave').addEventListener('click', () => {
+    document.getElementById('leave-warning-modal').classList.remove('active');
+    goHome();
+});
+document.getElementById('btn-back-to-finish').addEventListener('click', () => {
+    document.getElementById('submit-warning-modal').classList.remove('active');
+});
+
+window.addEventListener('beforeunload', (e) => {
+    if (state.isPlaying && getUnharvestedSummary()) {
+        e.preventDefault();
+        e.returnValue = '';
+    }
+});
+
+document.getElementById('btn-next-level').addEventListener('click', () => {
+    dom.levelupScreen.classList.add('hidden');
+    loadBasket(state.pendingNextBasket || (state.currentBasket + 1));
+});
+
+['btn-close-modal', 'btn-modal-other', 'btn-modal-continue'].forEach(id => document.getElementById(id).addEventListener('click', closeQuestion));
+
+document.getElementById('btn-toggle-audio').addEventListener('click', (e) => {
+    const isOn = sound.toggle();
+    e.currentTarget.textContent = isOn ? '🔊 Sound' : '🔇 Muted';
+});
+
+function useHintPowerup() {
+    if (state.items.hint <= 0 || (state.activeQuestion && isDone(state.activeQuestion))) return;
+    if (!dom.questionModal.classList.contains('active') || !state.activeQuestion) {
+        showToast('💡 Open a fruit question first to use a Hint!');
+        return;
+    }
+    state.items.hint--;
+            saveProgress();
+    updatePowerupsUI();
+    const fb = document.getElementById('feedback-box');
+    fb.className = 'success';
+    fb.style.display = 'block';
+    fb.innerHTML = `💡 <strong>Helpful Hint:</strong> ${hintOf(state.activeQuestion)}`;
+}
+document.getElementById('item-hint').addEventListener('click', useHintPowerup);
+document.getElementById('btn-modal-hint').addEventListener('click', useHintPowerup);
+
+/* ===== PBC-dethi: móc chung cho ui.js (trò hái quả: không có "câu hiện tại" nên không đổi nút Next) ===== */
+window.PBC_HOOK = {
+  n: () => QUESTIONS_DB.length,
+  done: i => state.harvestedIds.has(QUESTIONS_DB[i].id) || state.failedIds.has(QUESTIONS_DB[i].id),
+  cur: () => -1,
+  go: null,
+  finish: () => finishGame(true),
+  next: "", submit: "#btn-hud-submit"
+};
+  </script>
+</body>
+</html>

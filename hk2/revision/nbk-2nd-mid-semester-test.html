@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NBK - 2nd Mid-Semester Test – Grade 9</title>
+  <style>
+    :root {
+      /* Vibrant Quilted Mosaic Studio Palette */
+      --bg-studio-deep: #0d1026;
+      --bg-studio-surface: #171a3b;
+      --bg-studio-elevated: #241d4e;
+      --bg-studio-card: #1d224b;
+      --border-turquoise: #00a8cc;
+      --border-cerulean: #0088a9;
+      --panel-cerulean: #0b2545;
+      --accent-sun-gold: #ffbe0b;
+      --accent-tangerine: #fb5607;
+      --accent-crimson: #e63946;
+      --accent-emerald: #06d6a0;
+      --text-main: #fffdf7;
+      --text-muted: #d6e4f0;
+      --shadow-studio: 0 18px 40px -6px rgba(5, 7, 20, 0.85), 0 6px 16px -4px rgba(5, 7, 20, 0.65);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at top center, #113b5c 0%, #241d4e 48%, #0d1026 100%);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Ambient Studio Backdrop */
+    .garden-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sun-orb {
+      position: absolute;
+      top: -90px;
+      right: -70px;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(255, 190, 11, 0.24) 0%, rgba(251, 86, 7, 0.12) 45%, rgba(0, 168, 204, 0.06) 70%, transparent 80%);
+      border-radius: 50%;
+    }
+
+    /* Full-Screen Studio Workspace */
+    .app-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 98.5vw;
+      max-width: 1840px;
+      margin: 0 auto;
+      padding: 12px 16px 36px;
+    }
+
+    /* Studio Top Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(23, 26, 59, 0.96);
+      border: 2.5px solid var(--border-turquoise);
+      border-radius: var(--radius-lg);
+      padding: 12px 22px;
+      box-shadow: var(--shadow-studio);
+      margin-bottom: 14px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 58px;
+      height: 58px;
+      background: linear-gradient(135deg, #ffbe0b, #fb5607);
+      border: 2px solid #fff3b0;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 32px;
+      box-shadow: 0 4px 16px rgba(251, 86, 7, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: clamp(28px, 3.2vw, 44px);
+      color: var(--accent-sun-gold);
+      text-shadow: 0 2px 12px rgba(251, 86, 7, 0.55);
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      line-height: 1.1;
+    }
+
+    .brand-title p {
+      font-size: clamp(17px, 1.5vw, 22px);
+      color: #72efdd;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      min-width: 52px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: clamp(17px, 1.3vw, 20px);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-home {
+      background: var(--bg-studio-elevated);
+      color: var(--text-main);
+      border: 2px solid #8338ec;
+    }
+    .btn-home:hover { background: #33296e; }
+
+    .btn-sfx {
+      background: var(--panel-cerulean);
+      color: #72efdd;
+      border: 2px solid var(--border-turquoise);
+    }
+    .btn-sfx.muted {
+      background: #1d224b;
+      color: #8c96b8;
+      border-color: #3a4275;
+    }
+
+    .btn-finish {
+      background: linear-gradient(135deg, var(--accent-tangerine), var(--accent-crimson));
+      border: 2px solid var(--accent-sun-gold);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(230, 57, 70, 0.45);
+    }
+    .btn-finish:hover {
+      background: linear-gradient(135deg, #ff6b24, #f24b59);
+    }
+
+    /* Screens */
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* START SCREEN */
+    .start-card {
+      background: var(--bg-studio-surface);
+      border-radius: 28px;
+      border: 2.5px solid var(--border-turquoise);
+      padding: clamp(26px, 4vw, 46px);
+      max-width: 1220px;
+      margin: 18px auto;
+      text-align: center;
+      box-shadow: var(--shadow-studio);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 190, 11, 0.18);
+      color: var(--accent-sun-gold);
+      font-weight: 900;
+      font-size: 18px;
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 2px solid var(--accent-sun-gold);
+      margin-bottom: 16px;
+    }
+
+    .start-card h2 {
+      font-size: clamp(34px, 4.6vw, 56px);
+      color: var(--accent-sun-gold);
+      text-shadow: 0 3px 14px rgba(251, 86, 7, 0.45);
+      font-weight: 900;
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    .start-subtitle {
+      font-size: clamp(19px, 1.7vw, 24px);
+      color: #e0fbfc;
+      max-width: 900px;
+      margin: 0 auto 26px;
+      line-height: 1.6;
+    }
+
+    .stage-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stage-preview-item {
+      background: var(--bg-studio-card);
+      border: 2px solid var(--border-turquoise);
+      border-radius: 18px;
+      padding: 18px 14px;
+    }
+    .stage-preview-item:nth-child(2) { border-color: var(--accent-emerald); }
+    .stage-preview-item:nth-child(3) { border-color: var(--accent-sun-gold); }
+    .stage-preview-item:nth-child(4) { border-color: var(--accent-tangerine); }
+    .stage-preview-item.boss-item {
+      background: rgba(230, 57, 70, 0.22);
+      border-color: var(--accent-crimson);
+    }
+    .stage-preview-item .emoji { font-size: 38px; display: block; margin-bottom: 8px; }
+    .stage-preview-item h3 { font-size: 20px; color: var(--text-main); margin-bottom: 6px; }
+    .stage-preview-item p { font-size: 16px; color: var(--text-muted); line-height: 1.4; }
+
+    .rules-box {
+      background: var(--bg-studio-elevated);
+      border: 2px solid var(--border-cerulean);
+      border-radius: 18px;
+      padding: 20px 26px;
+      text-align: left;
+      font-size: clamp(18px, 1.45vw, 21px);
+      line-height: 1.65;
+      color: #f0f4f8;
+      margin-bottom: 28px;
+    }
+    .rules-box strong { color: var(--accent-sun-gold); }
+    .rules-box ul { margin-top: 8px; padding-left: 24px; }
+    .rules-box li { margin-bottom: 6px; }
+
+    .btn-start-main {
+      background: linear-gradient(135deg, var(--accent-sun-gold), var(--accent-tangerine));
+      border: 2.5px solid #fff3b0;
+      color: #0d1026;
+      font-weight: 900;
+      font-size: clamp(22px, 2.1vw, 28px);
+      padding: 18px 46px;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(251, 86, 7, 0.5);
+    }
+    .btn-start-main:hover {
+      background: linear-gradient(135deg, #ffd166, #ff6b24);
+      transform: translateY(-2px);
+    }
+
+    /* STAGE CONTROL BAR & FRUIT NODES */
+    .stage-control-card {
+      background: var(--bg-studio-surface);
+      border: 2px solid var(--border-turquoise);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-studio);
+      margin-bottom: 16px;
+    }
+
+    .stage-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stage-tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stage-tab-btn {
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 2px solid #3a4275;
+      background: var(--bg-studio-card);
+      color: var(--text-muted);
+      font-size: clamp(16px, 1.3vw, 19px);
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .stage-tab-btn:hover { background: #2a3269; border-color: var(--border-turquoise); }
+    .stage-tab-btn.active {
+      background: linear-gradient(135deg, var(--border-turquoise), var(--border-cerulean));
+      border-color: var(--accent-sun-gold);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 168, 204, 0.45);
+    }
+    .stage-tab-btn.boss-tab.active {
+      background: linear-gradient(135deg, var(--accent-crimson), #7209b7);
+      border-color: var(--accent-sun-gold);
+      color: #ffffff;
+    }
+
+    .score-progress-badge {
+      background: var(--bg-studio-elevated);
+      border: 2px solid var(--accent-sun-gold);
+      color: var(--accent-sun-gold);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: clamp(16px, 1.35vw, 19px);
+      font-weight: 900;
+    }
+
+    .stage-fruits-row {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .stage-fruits-row {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .fruit-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 62px;
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--bg-studio-card);
+      border: 2px solid #3f4985;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .fruit-node .f-num { font-size: 16px; font-weight: 900; }
+    .fruit-node .f-icon { font-size: 24px; line-height: 1.2; }
+
+    .fruit-node.active {
+      outline: 3.5px solid var(--accent-sun-gold);
+      outline-offset: 1px;
+      transform: translateY(-2px);
+      background: #2b346e;
+    }
+
+    .fruit-node.answered-correct {
+      background: rgba(6, 214, 160, 0.22);
+      border-color: var(--accent-emerald);
+    }
+    .fruit-node.answered-correct .f-num { color: #72efdd; }
+
+    .fruit-node.answered-wrong {
+      background: rgba(230, 57, 70, 0.25);
+      border-color: var(--accent-crimson);
+    }
+    .fruit-node.answered-wrong .f-num { color: #ffb3c1; }
+
+    .fruit-node.skipped {
+      background: rgba(251, 86, 7, 0.24);
+      border-color: var(--accent-tangerine);
+    }
+
+    /* TWO-COLUMN WORKSPACE (NATURAL FIXED-HEIGHT PASSAGE + QUESTION PANEL) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .workspace-grid.has-passage {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
+
+    @media (max-width: 1024px) {
+      .workspace-grid.has-passage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* READING / SIGN PANEL (ELECTRIC CERULEAN & DEEP NAVY) */
+    .passage-panel {
+      background: var(--panel-cerulean);
+      border: 2.5px solid var(--border-turquoise);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-studio);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .passage-header {
+      background: #081c36;
+      border-bottom: 2px solid var(--border-turquoise);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .passage-label {
+      font-size: clamp(19px, 1.5vw, 22px);
+      font-weight: 900;
+      color: #72efdd;
+    }
+
+    .mobile-passage-controls {
+      display: none;
+      gap: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .mobile-passage-controls { display: flex; }
+    }
+
+    .btn-mini {
+      min-height: 46px;
+      padding: 8px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      border-radius: 10px;
+      border: 2px solid var(--border-turquoise);
+      background: var(--bg-studio-card);
+      color: #e0fbfc;
+      cursor: pointer;
+    }
+
+    /* Natural Fixed-Height Scrollable Reading Box with 12px High-Contrast Scrollbar */
+    .passage-scroll-box {
+      padding: 24px 28px;
+      height: 560px;
+      overflow-y: scroll;
+      scrollbar-width: thick;
+      scrollbar-color: var(--border-turquoise) #08152b;
+      font-size: clamp(20px, 1.65vw, 22px);
+      line-height: 1.85;
+      color: var(--text-main);
+      background: var(--panel-cerulean);
+    }
+
+    @media (max-width: 1024px) {
+      .passage-scroll-box {
+        height: 330px;
+      }
+      .passage-scroll-box.expanded {
+        height: 70vh;
+      }
+    }
+
+    .passage-scroll-box::-webkit-scrollbar {
+      width: 12px;
+    }
+    .passage-scroll-box::-webkit-scrollbar-track {
+      background: #08152b;
+      border-radius: 8px;
+    }
+    .passage-scroll-box::-webkit-scrollbar-thumb {
+      background: var(--border-turquoise);
+      border-radius: 8px;
+      border: 2px solid #08152b;
+    }
+
+    .passage-title {
+      font-weight: 900;
+      font-size: 1.2em;
+      color: var(--accent-sun-gold);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .passage-scroll-box p {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    /* Synchronized Blank Badge */
+    .blank-sync-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 14px;
+      margin: 0 4px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.95em;
+      border: 3px solid transparent;
+      vertical-align: baseline;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .blank-sync-badge.is-active-blank {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 4px rgba(255, 190, 11, 0.5);
+    }
+
+    /* Clean placeholder for non-active blanks */
+    .blank-clean-placeholder {
+      display: inline-block;
+      color: #93c5fd;
+      font-weight: 700;
+      border-bottom: 3px dashed var(--border-turquoise);
+      padding: 0 8px;
+      margin: 0 2px;
+    }
+
+    /* Synchronized Target Keyword Highlight in Reading & Question */
+    .sync-keyword {
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 8px;
+      background: var(--accent-sun-gold);
+      color: #0d1026;
+      border-bottom: 4px solid var(--accent-tangerine);
+    }
+
+    /* Evidence Highlight in Passage */
+    .evidence-span {
+      border-radius: 8px;
+      padding: 2px 6px;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .evidence-span.lit {
+      background: var(--accent-sun-gold);
+      color: #0d1026;
+      font-weight: 900;
+      box-shadow: 0 0 0 4px var(--accent-tangerine);
+    }
+
+    .sign-svg-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      background: #081c36;
+      border-radius: 16px;
+      border: 2px dashed var(--border-turquoise);
+      min-height: 440px;
+    }
+
+    /* QUESTION PANEL */
+    .question-panel {
+      background: var(--bg-studio-surface);
+      border: 2.5px solid var(--accent-tangerine);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 2.8vw, 34px);
+      box-shadow: var(--shadow-studio);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .instruction-banner {
+      background: var(--bg-studio-elevated);
+      border-left: 6px solid var(--accent-sun-gold);
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-size: clamp(17px, 1.45vw, 20px);
+      line-height: 1.5;
+      color: #e0fbfc;
+      margin-bottom: 18px;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .q-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .q-number-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent-tangerine), var(--accent-crimson));
+      border: 2px solid var(--accent-sun-gold);
+      color: #ffffff;
+      font-size: clamp(20px, 1.75vw, 25px);
+      font-weight: 900;
+      padding: 9px 20px;
+      border-radius: 14px;
+    }
+
+    .btn-skip {
+      background: var(--bg-studio-elevated);
+      border: 2px solid #b5179e;
+      color: #f8adff;
+      min-height: 50px;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-size: clamp(16px, 1.35vw, 19px);
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-skip:hover { background: #362870; }
+
+    /* QUESTION PROMPT TYPOGRAPHY */
+    .question-text {
+      font-size: clamp(22px, 2.1vw, 28px);
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--text-main);
+      margin-bottom: 22px;
+    }
+
+    /* Thick, High-Contrast Phonetic Underline */
+    .question-text u, .option-text u {
+      text-decoration: underline;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+      text-decoration-color: var(--accent-tangerine);
+      color: var(--accent-sun-gold);
+      font-weight: 900;
+    }
+
+    /* Ordering Clues Highlight */
+    .clue-word {
+      font-weight: 900;
+      color: #0d1026;
+      background: var(--accent-sun-gold);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border-bottom: 3px solid var(--accent-tangerine);
+    }
+
+    .ordered-sentences-box {
+      background: var(--bg-studio-card);
+      border: 2px solid #3f4985;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 14px;
+      font-size: clamp(20px, 1.75vw, 24px);
+      font-weight: 600;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+    .ordered-sentences-box p { margin-bottom: 10px; }
+    .ordered-sentences-box p:last-child { margin-bottom: 0; }
+
+    /* ANSWER OPTION CARDS (A / B / C / D) */
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .options-list.grid-2x2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 680px) {
+      .options-list.grid-2x2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      min-height: 66px;
+      padding: 14px 20px;
+      background: var(--bg-studio-card);
+      border: 2.5px solid #3f4985;
+      border-radius: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .option-card:hover:not(:disabled) {
+      background: #283066;
+      border-color: var(--accent-sun-gold);
+      transform: translateY(-1px);
+    }
+
+    .option-letter {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #2f3875;
+      color: var(--accent-sun-gold);
+      font-weight: 900;
+      font-size: clamp(20px, 1.65vw, 24px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      font-size: clamp(20px, 1.75vw, 23px);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .option-card.opt-correct {
+      background: rgba(6, 214, 160, 0.22) !important;
+      border-color: var(--accent-emerald) !important;
+      box-shadow: 0 4px 18px rgba(6, 214, 160, 0.35);
+    }
+    .option-card.opt-correct .option-letter {
+      background: var(--accent-emerald) !important;
+      color: #0d1026 !important;
+    }
+
+    .option-card.opt-wrong {
+      background: rgba(230, 57, 70, 0.25) !important;
+      border-color: var(--accent-crimson) !important;
+    }
+    .option-card.opt-wrong .option-letter {
+      background: var(--accent-crimson) !important;
+      color: #ffffff !important;
+    }
+
+    /* Immediate Evidence & Reason Box */
+    .feedback-box {
+      margin-top: 20px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      font-size: clamp(19px, 1.55vw, 22px);
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
+    .feedback-box.is-correct {
+      background: rgba(6, 214, 160, 0.18);
+      border: 2.5px solid var(--accent-emerald);
+    }
+
+    .feedback-box.is-wrong {
+      background: rgba(230, 57, 70, 0.18);
+      border: 2.5px solid var(--accent-crimson);
+    }
+
+    .feedback-title {
+      font-weight: 900;
+      font-size: clamp(20px, 1.7vw, 24px);
+      margin-bottom: 6px;
+    }
+
+    /* Bottom Navigation Controls */
+    .q-nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 2px solid #323a75;
+    }
+
+    .btn-nav {
+      background: var(--bg-studio-card);
+      border: 2px solid #485499;
+      color: var(--text-main);
+      padding: 12px 22px;
+      font-size: clamp(18px, 1.4vw, 21px);
+    }
+    .btn-nav:hover:not(:disabled) { background: #2b346e; }
+    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-nav-next {
+      background: linear-gradient(135deg, var(--border-turquoise), var(--border-cerulean));
+      border-color: #72efdd;
+      color: #ffffff;
+    }
+    .btn-nav-next:hover:not(:disabled) { background: linear-gradient(135deg, #00c4ee, #0091b8); }
+
+    /* SUMMARY SCREEN */
+    .summary-card {
+      background: var(--bg-studio-surface);
+      border: 2.5px solid var(--border-turquoise);
+      border-radius: 26px;
+      padding: clamp(26px, 4vw, 44px);
+      max-width: 1120px;
+      margin: 20px auto;
+      text-align: center;
+      box-shadow: var(--shadow-studio);
+    }
+
+    .summary-card h2 {
+      font-size: clamp(30px, 3.6vw, 44px);
+      color: var(--accent-sun-gold);
+      margin-bottom: 10px;
+    }
+
+    .summary-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .stat-box {
+      background: rgba(0, 168, 204, 0.16);
+      border: 2px solid var(--border-turquoise);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .stat-box.gold {
+      background: rgba(255, 190, 11, 0.18);
+      border-color: var(--accent-sun-gold);
+    }
+    .stat-box .s-label {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .stat-box .s-value {
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 900;
+      color: var(--accent-emerald);
+    }
+    .stat-box.gold .s-value { color: var(--accent-sun-gold); }
+
+    .topics-review-banner {
+      background: rgba(251, 86, 7, 0.16);
+      border: 2px solid var(--accent-tangerine);
+      border-radius: 16px;
+      padding: 16px 22px;
+      margin-bottom: 20px;
+      text-align: left;
+      font-size: 19px;
+      color: var(--text-main);
+    }
+
+    .review-list-box {
+      text-align: left;
+      background: var(--bg-studio-deep);
+      border: 2px solid #323a75;
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin-bottom: 26px;
+      max-height: 440px;
+      overflow-y: auto;
+      font-size: 19px;
+    }
+
+    /* CUSTOM MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 26, 0.85);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-studio-surface);
+      border-radius: 24px;
+      max-width: 580px;
+      width: 100%;
+      padding: 30px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85);
+      border: 2.5px solid var(--accent-tangerine);
+      text-align: center;
+    }
+
+    .modal-box h3 {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent-sun-gold);
+      margin-bottom: 14px;
+    }
+
+    .modal-box p {
+      font-size: 21px;
+      line-height: 1.6;
+      color: var(--text-main);
+      margin-bottom: 24px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .q-notice { background:#fff; color:#111; border-radius:14px; padding:10px; margin:0 auto 12px; max-width:420px; text-align:center; }
+    .q-notice > * { max-width:100%; }
+  </style>
+</head>
+<body>
+
+  <div class="garden-backdrop" aria-hidden="true">
+    <div class="sun-orb"></div>
+  </div>
+
+  <div class="app-wrapper">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-area">
+        <div class="brand-icon" aria-hidden="true">🌻</div>
+        <div class="brand-title">
+          <h1>KNOWLEDGE GARDEN</h1>
+          <p><span class="feed-title"></span></p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" id="btnHome" class="btn btn-home">🏡 HOME</button>
+        <button type="button" id="btnToggleSfx" class="btn btn-sfx">🔊 SFX: ON</button>
+        <button type="button" id="btnFinishGame" class="btn btn-finish" style="display:none;">🌻 Finish & View Results</button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: HOME SCREEN -->
+    <main id="screenStart" class="screen active">
+      <div class="start-card">
+        <span class="hero-badge">INTERACTIVE ENGLISH STUDIO • <span class="feed-n"></span> QUESTIONS</span>
+        <h2>KNOWLEDGE GARDEN</h2>
+        <p class="start-subtitle">
+          Grow <span class="feed-n"></span> knowledge plants stage by stage and bloom your final flower using the complete <strong><span class="feed-title"></span></strong>.
+        </p>
+
+        <div class="stage-preview-grid" id="stagePreview"></div>
+
+        <div class="rules-box">
+          <strong>🌻 Garden Studio Guide:</strong>
+          <ul>
+            <li><strong>Free Stage Switcher:</strong> Jump freely between all the stages at any moment.</li>
+            <li><strong>Do Later / Pick Another:</strong> Skip any question and come back whenever you are ready.</li>
+            <li><strong>Instant Evidence Highlight:</strong> Selecting an answer automatically scrolls to and highlights the exact proof in the reading text with a clear <em>Why:</em> explanation.</li>
+          </ul>
+        </div>
+
+        <button type="button" id="btnStartGame" class="btn btn-start-main">
+          🚀 START PLANTING
+        </button>
+      </div>
+    </main>
+
+    <!-- SCREEN 2: GAMEPLAY WORKSPACE -->
+    <main id="screenGame" class="screen">
+      <!-- Free Stage Switcher & Botanical Nodes -->
+      <section class="stage-control-card" aria-label="Stage Selector and Question Map">
+        <div class="stage-bar-top">
+          <div class="stage-tabs-row" id="stageTabsRow"></div>
+          <div class="score-progress-badge" id="scoreProgressBadge">
+            Answered: 0 / 40 • Correct: 0
+          </div>
+        </div>
+
+        <div class="stage-fruits-row" id="stageFruitsRow"></div>
+      </section>
+
+      <!-- Two-Column Workspace -->
+      <div class="workspace-grid" id="workspaceGrid">
+        <!-- Left Panel: Fixed-Height Scrollable Reading Passage / SVG Sign -->
+        <aside class="passage-panel" id="passagePanel" style="display:none;">
+          <div class="passage-header">
+            <span class="passage-label" id="passageLabel">📖 Reading Passage</span>
+            <div class="mobile-passage-controls">
+              <button type="button" id="btnToggleExpand" class="btn-mini">⤢ Expand</button>
+              <button type="button" id="btnScrollToQ" class="btn-mini">To Question ↓</button>
+            </div>
+          </div>
+          <div class="passage-scroll-box" id="passageScrollBox" tabindex="0"></div>
+        </aside>
+
+        <!-- Right Panel: Question & Option Cards -->
+        <section class="question-panel" id="questionPanel">
+          <div>
+            <div class="instruction-banner" id="qInstruction"></div>
+
+            <div class="q-header-row">
+              <span class="q-number-badge" id="qNumberBadge">Question 1</span>
+              <button type="button" id="btnDoLater" class="btn-skip">⏭ Do Later / Pick Another</button>
+            </div>
+
+            <div class="question-text" id="qText"></div>
+
+            <div class="options-list" id="optionsList"></div>
+
+            <!-- Immediate Evidence & Reason Box -->
+            <div class="feedback-box" id="feedbackBox" style="display:none;"></div>
+          </div>
+
+          <div class="q-nav-footer">
+            <button type="button" id="btnPrevQ" class="btn btn-nav">← Previous</button>
+            <button type="button" id="btnNextQ" class="btn btn-nav btn-nav-next">Next Question →</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- SCREEN 3: FINAL SUMMARY SCREEN -->
+    <main id="screenSummary" class="screen">
+      <div class="summary-card">
+        <span class="hero-badge">HARVEST COMPLETE</span>
+        <h2>🌻 Knowledge Garden Results</h2>
+        <p class="start-subtitle">Complete performance report for <strong><span class="feed-title"></span></strong>.</p>
+
+        <div class="summary-stats-grid">
+          <div class="stat-box">
+            <span class="s-label">CORRECT ANSWERS</span>
+            <span class="s-value" id="sumCorrect">0 / 40</span>
+          </div>
+          <div class="stat-box">
+            <span class="s-label">WRONG / UNANSWERED</span>
+            <span class="s-value" id="sumWrong" style="color:var(--accent-crimson);">0</span>
+          </div>
+          <div class="stat-box gold">
+            <span class="s-label">SCORE (10-POINT SCALE)</span>
+            <span class="s-value" id="sumGrade">0.00</span>
+          </div>
+          <div class="stat-box">
+            <span class="s-label">TIME ELAPSED</span>
+            <span class="s-value" id="sumTime" style="color:#72efdd;">00:00</span>
+          </div>
+        </div>
+
+        <div class="topics-review-banner" id="topicsReviewBanner"></div>
+
+        <div class="review-list-box" id="summaryReviewList"></div>
+
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+          <button type="button" id="btnBackToStart" class="btn btn-nav">🏡 Back to Start</button>
+          <button type="button" id="btnPlayAgainEnd" class="btn btn-finish">🔄 Play Again</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Custom Confirmation Modal -->
+  <div class="modal-overlay" id="customModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="modalTitle">Warning</h3>
+      <p id="modalMessage">Are you sure?</p>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script id="game-data" type="application/json">{"meta": {"title": "NBK - 2nd Mid-Semester Test – Grade 9", "school": "NBK", "schoolCode": "NBK", "grade": 9, "gradeLabel": "Grade 9", "term": "GKII", "totalMinutes": 45, "askStudentInfo": false, "lead": "NBK - 2nd Mid-Semester Test – 40 questions in 45 minutes. Do the questions in any order, skip and come back!", "levels": [{"id": 1, "name": "Level 1: Sounds, Words & Grammar", "desc": "Questions 1-12"}, {"id": 2, "name": "Level 2: Notices, Texts & Cloze", "desc": "Questions 13-24"}, {"id": 3, "name": "Level 3: Meaning, Cues & Signs", "desc": "Questions 25-30"}, {"id": 4, "name": "Level 4: BOSS – Reading", "desc": "Questions 31-40", "boss": true}], "pageTitle": "NBK - 2nd Mid-Semester Test – Grade 9", "subtitle": "NBK - 2nd Mid-Semester Test • Grade 9", "badge": "NBK - 2ND MID-SEMESTER TEST • GRADE 9", "reportName": "NBK - 2nd Mid-Semester Test", "revision": false, "shuffleOptions": true}, "questions": [{"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "options": ["r<u>u<\/u>inous", "s<u>u<\/u>ggest", "s<u>u<\/u>stainable", "s<u>u<\/u>pport"], "correct": 0, "explanation": "'u' in ruinous is /uː/; in the others it is /ə/.", "tag": "PRONUNCIATION", "question": "Question 1."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "options": ["holiday<u>s<\/u>", "ticket<u>s<\/u>", "tour<u>s<\/u>", "model<u>s<\/u>"], "correct": 1, "explanation": "-s in tickets is /s/; in the others it is /z/.", "tag": "PRONUNCIATION", "question": "Question 2."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "options": ["permission", "delicious", "domestic", "fabulous"], "correct": 3, "explanation": "fabulous is stressed on syllable 1; the others on syllable 2.", "tag": "WORD STRESS", "question": "Question 3."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "options": ["classic", "ideal", "ruinous", "curious"], "correct": 1, "explanation": "ideal is stressed on syllable 2; the others on syllable 1.", "tag": "WORD STRESS", "question": "Question 4."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["self-guided tour", "package holiday", "ruinous site", "trip itinerary"], "correct": 1, "explanation": "A package holiday saves time on planning.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 5. Many tourists choose a ______ for convenience and to save time on planning."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["know", "would know", "knew", "will know"], "correct": 2, "explanation": "Reported question: know → knew.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 6. Minh asked me if I ______ Mount Fansipan."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["No, you may not. I need it.", "No, you can’t. It’s difficult for me to answer.", "Sure, go ahead! Feel free to capture the moment.", "Certainly. Here you are."], "correct": 2, "explanation": "The guard gives permission: \"Sure, go ahead!\"", "tag": "COMMUNICATION", "question": "Question 7. A tourist is asking a security guard at a historical monument.<br>Tourist: Excuse me, can I take a photo of this monument?<br>Guard: “____________________”"}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["picked out", "picked up", "picked on", "picked off"], "correct": 1, "explanation": "pick up a language = learn it naturally.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 8. She ______ Italian when she was living in Rome."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["who", "which", "what", "whose"], "correct": 0, "explanation": "who: for a person (the man).", "tag": "VOCABULARY & GRAMMAR", "question": "Question 9. The man ______ you met this morning is bilingual in English and French."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["protect", "explore", "possess", "locate"], "correct": 2, "explanation": "possess = have, own.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 10. In the past, the root of this plant was thought to ______ magical powers."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["accessable", "supportive", "attractive", "significant"], "correct": 3, "explanation": "a significant increase = a big increase.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 11. There has been a/an ______ increase in the number of foreign tourists to Ha Long Bay, Viet Nam."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["has fluency at", "has fluent in", "is fluent in", "is fluent at"], "correct": 2, "explanation": "be fluent in a language.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 12. Although he was born in Britain, he ______ Vietnamese."}, {"level": 2, "instruction": "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 1", "options": ["about", "for", "to", "in"], "correct": 0, "explanation": "care about something.", "tag": "CLOZE", "question": "Question 13. Choose the best option for blank (13).", "passage": "HELPING HANDS FOR THE ENVIRONMENT Do you care (13) ____________ protecting our planet? The Green Earth Initiative is looking for volunteers to join our environmental conservation projects. Volunteers will have the chance to: Participate in organizing (14) ____________ clean-up campaigns. Gain valuable experience in environmental science and sustainability. Make a lasting difference in our ecosystem with (15) ____________ positive mindset. No special skills are required, just a desire to help nature thrive! Contact us to become (16) ____________ our eco-friendly team. Email: [info@greenearthinitiative.org](mailto:info@greenearthinitiative.org) Address: 456 Nature Lane, Greenfield", "highlight": "(13)"}, {"level": 2, "instruction": "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 1", "options": ["environmental", "environment", "environments", "environmentally"], "correct": 0, "explanation": "environmental clean-up campaigns (adjective before a noun).", "tag": "CLOZE", "question": "Question 14. Choose the best option for blank (14).", "passage": "HELPING HANDS FOR THE ENVIRONMENT Do you care (13) ____________ protecting our planet? The Green Earth Initiative is looking for volunteers to join our environmental conservation projects. Volunteers will have the chance to: Participate in organizing (14) ____________ clean-up campaigns. Gain valuable experience in environmental science and sustainability. Make a lasting difference in our ecosystem with (15) ____________ positive mindset. No special skills are required, just a desire to help nature thrive! Contact us to become (16) ____________ our eco-friendly team. Email: [info@greenearthinitiative.org](mailto:info@greenearthinitiative.org) Address: 456 Nature Lane, Greenfield", "highlight": "(14)"}, {"level": 2, "instruction": "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 1", "options": ["the", "a", "an", "Ø (no article)"], "correct": 1, "explanation": "a positive mindset.", "tag": "CLOZE", "question": "Question 15. Choose the best option for blank (15).", "passage": "HELPING HANDS FOR THE ENVIRONMENT Do you care (13) ____________ protecting our planet? The Green Earth Initiative is looking for volunteers to join our environmental conservation projects. Volunteers will have the chance to: Participate in organizing (14) ____________ clean-up campaigns. Gain valuable experience in environmental science and sustainability. Make a lasting difference in our ecosystem with (15) ____________ positive mindset. No special skills are required, just a desire to help nature thrive! Contact us to become (16) ____________ our eco-friendly team. Email: [info@greenearthinitiative.org](mailto:info@greenearthinitiative.org) Address: 456 Nature Lane, Greenfield", "highlight": "(15)"}, {"level": 2, "instruction": "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 1", "options": ["the part in", "half part of", "part of", "take part in"], "correct": 2, "explanation": "become part of our team.", "tag": "CLOZE", "question": "Question 16. Choose the best option for blank (16).", "passage": "HELPING HANDS FOR THE ENVIRONMENT Do you care (13) ____________ protecting our planet? The Green Earth Initiative is looking for volunteers to join our environmental conservation projects. Volunteers will have the chance to: Participate in organizing (14) ____________ clean-up campaigns. Gain valuable experience in environmental science and sustainability. Make a lasting difference in our ecosystem with (15) ____________ positive mindset. No special skills are required, just a desire to help nature thrive! Contact us to become (16) ____________ our eco-friendly team. Email: [info@greenearthinitiative.org](mailto:info@greenearthinitiative.org) Address: 456 Nature Lane, Greenfield", "highlight": "(16)"}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.", "options": ["a-b-c", "a-c-b", "b-a-c", "b-c-a"], "correct": 3, "explanation": "Excited (b) → forgot the map (c) → reached the village but it was closed (a).", "tag": "TEXT ORDER", "question": "Question 17. Put the sentences (a-c) in the correct order, then fill in the blank to make a logical text.<br><br>I had an interesting experience during my trip to Japan last month. Everything seemed to be going well until I decided to explore the countryside.<br>[ ___ ]<br>a. After a long journey, I finally reached the village, but to my surprise, everything was closed due to a local festival.<br>b. I was excited to see the traditional houses and beautiful landscapes.<br>c. The moment I left the city, I realized that I had forgotten my map at the hotel.", "passage": "I had an interesting experience during my trip to Japan last month. Everything seemed to be going well until I decided to explore the countryside. ______.\na. After a long journey, I finally reached the village, but to my surprise, everything was closed due to a local festival.\nb. I was excited to see the traditional houses and beautiful landscapes.\nc. The moment I left the city, I realized that I had forgotten my map at the hotel.", "evidence": ["I was excited to see the traditional houses and beautiful landscapes.", "The moment I left the city, I realized that I had forgotten my map at the hotel.", "After a long journey, I finally reached the village, but to my surprise, everything was closed due to a local festival."]}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.", "options": ["Eventually, I found a small café where I could relax and enjoy the view.", "Luckily, I was able to ask for directions from a passerby.", "Despite the setbacks, I managed to explore some parts of the countryside.", "Fortunately, all the shops were open, so I bought many gifts."], "correct": 2, "explanation": "Even with problems, the writer still explored some places.", "tag": "TEXT ENDING", "question": "Question 18. Choose the sentence that can end the text (in Question 17) most appropriately.", "passage": "I had an interesting experience during my trip to Japan last month. Everything seemed to be going well until I decided to explore the countryside. ______.\na. After a long journey, I finally reached the village, but to my surprise, everything was closed due to a local festival.\nb. I was excited to see the traditional houses and beautiful landscapes.\nc. The moment I left the city, I realized that I had forgotten my map at the hotel.", "evidence": ["After a long journey, I finally reached the village, but to my surprise, everything was closed due to a local festival."]}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "options": ["Another", "Many", "Others", "Any"], "correct": 1, "explanation": "Many places (plural) remain untouched.", "tag": "CLOZE", "question": "Question 19. Choose the best option for blank (19).", "passage": "Moc Chau has recently become a popular tourist attraction that draws travellers throughout the year. People are attracted to this lovely town to admire its endless hills. The picturesque scenery here is unlike anything else in Viet Nam. (19) ___________ places remain untouched by people. Apart from its fabulous scenery, Moc Chau is also famous for its local dishes, which are new to outsiders. People usually (20) ___________ them out of curiosity and end up falling in love with their amazing taste. The town is known for having (21) ___________ beauty to captivate anyone who visits. (22) __________, another attraction of this small town is its honest and friendly people. Visiting small villages in Moc Chau, tourists are welcomed into the local homes and treated with (23) ___________. The warm and open hospitality of the people here has made it a delightful experience for domestic as well as (24) ___________ visitors.", "highlight": "(19)"}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "options": ["try", "are trying", "tried", "is trying"], "correct": 0, "explanation": "Present simple for a habit: people usually try them.", "tag": "CLOZE", "question": "Question 20. Choose the best option for blank (20).", "passage": "Moc Chau has recently become a popular tourist attraction that draws travellers throughout the year. People are attracted to this lovely town to admire its endless hills. The picturesque scenery here is unlike anything else in Viet Nam. (19) ___________ places remain untouched by people. Apart from its fabulous scenery, Moc Chau is also famous for its local dishes, which are new to outsiders. People usually (20) ___________ them out of curiosity and end up falling in love with their amazing taste. The town is known for having (21) ___________ beauty to captivate anyone who visits. (22) __________, another attraction of this small town is its honest and friendly people. Visiting small villages in Moc Chau, tourists are welcomed into the local homes and treated with (23) ___________. The warm and open hospitality of the people here has made it a delightful experience for domestic as well as (24) ___________ visitors.", "highlight": "(20)"}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "options": ["not enough natural", "enough natural", "natural enough", "not natural enough"], "correct": 1, "explanation": "enough + noun: enough natural beauty.", "tag": "CLOZE", "question": "Question 21. Choose the best option for blank (21).", "passage": "Moc Chau has recently become a popular tourist attraction that draws travellers throughout the year. People are attracted to this lovely town to admire its endless hills. The picturesque scenery here is unlike anything else in Viet Nam. (19) ___________ places remain untouched by people. Apart from its fabulous scenery, Moc Chau is also famous for its local dishes, which are new to outsiders. People usually (20) ___________ them out of curiosity and end up falling in love with their amazing taste. The town is known for having (21) ___________ beauty to captivate anyone who visits. (22) __________, another attraction of this small town is its honest and friendly people. Visiting small villages in Moc Chau, tourists are welcomed into the local homes and treated with (23) ___________. The warm and open hospitality of the people here has made it a delightful experience for domestic as well as (24) ___________ visitors.", "highlight": "(21)"}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "options": ["Because", "Moreover", "Although", "Since"], "correct": 1, "explanation": "Moreover = adding another attraction.", "tag": "CLOZE", "question": "Question 22. Choose the best option for blank (22).", "passage": "Moc Chau has recently become a popular tourist attraction that draws travellers throughout the year. People are attracted to this lovely town to admire its endless hills. The picturesque scenery here is unlike anything else in Viet Nam. (19) ___________ places remain untouched by people. Apart from its fabulous scenery, Moc Chau is also famous for its local dishes, which are new to outsiders. People usually (20) ___________ them out of curiosity and end up falling in love with their amazing taste. The town is known for having (21) ___________ beauty to captivate anyone who visits. (22) __________, another attraction of this small town is its honest and friendly people. Visiting small villages in Moc Chau, tourists are welcomed into the local homes and treated with (23) ___________. The warm and open hospitality of the people here has made it a delightful experience for domestic as well as (24) ___________ visitors.", "highlight": "(22)"}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "options": ["corn wine handmade", "homemade corn wine", "homemade wine corn", "wine handmade corn"], "correct": 1, "explanation": "homemade corn wine (adjective + noun + noun).", "tag": "CLOZE", "question": "Question 23. Choose the best option for blank (23).", "passage": "Moc Chau has recently become a popular tourist attraction that draws travellers throughout the year. People are attracted to this lovely town to admire its endless hills. The picturesque scenery here is unlike anything else in Viet Nam. (19) ___________ places remain untouched by people. Apart from its fabulous scenery, Moc Chau is also famous for its local dishes, which are new to outsiders. People usually (20) ___________ them out of curiosity and end up falling in love with their amazing taste. The town is known for having (21) ___________ beauty to captivate anyone who visits. (22) __________, another attraction of this small town is its honest and friendly people. Visiting small villages in Moc Chau, tourists are welcomed into the local homes and treated with (23) ___________. The warm and open hospitality of the people here has made it a delightful experience for domestic as well as (24) ___________ visitors.", "highlight": "(23)"}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "options": ["internal", "internation", "international", "internationally"], "correct": 2, "explanation": "international visitors.", "tag": "CLOZE", "question": "Question 24. Choose the best option for blank (24).", "passage": "Moc Chau has recently become a popular tourist attraction that draws travellers throughout the year. People are attracted to this lovely town to admire its endless hills. The picturesque scenery here is unlike anything else in Viet Nam. (19) ___________ places remain untouched by people. Apart from its fabulous scenery, Moc Chau is also famous for its local dishes, which are new to outsiders. People usually (20) ___________ them out of curiosity and end up falling in love with their amazing taste. The town is known for having (21) ___________ beauty to captivate anyone who visits. (22) __________, another attraction of this small town is its honest and friendly people. Visiting small villages in Moc Chau, tourists are welcomed into the local homes and treated with (23) ___________. The warm and open hospitality of the people here has made it a delightful experience for domestic as well as (24) ___________ visitors.", "highlight": "(24)"}, {"level": 3, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following question.", "options": ["Kathy wondered her mum how much we needed to go a cruise.", "Kathy asked her mum how much do they need to go on a cruise.", "Kathy asked her mum how much they needed to go on a cruise.", "Kathy asked her mum how much we had needed to go on a cruise."], "correct": 2, "explanation": "Reported question: how much they needed.", "tag": "CLOSEST MEANING", "question": "Question 25. “How much do we need to go on a cruise, Mum?” Kathy asked her mum"}, {"level": 3, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following question.", "options": ["The market is a great place which sell fresh produce and local crafts.", "It is a great place to explore which sell fresh produce and local crafts.", "The market is a great place to explore which sell fresh produce and local crafts.", "The market which sells fresh produce and local crafts is a great place to explore."], "correct": 3, "explanation": "which joins the two sentences about the market.", "tag": "CLOSEST MEANING", "question": "Question 26. The market sells fresh produce and local crafts. It is a great place to explore."}, {"level": 3, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "options": ["The guard will not permit you to enter the cave without a tour guide.", "The guard does not permit you to enter the cave without tour guide.", "The guard does not permit you enter the cave without tour guide.", "The guard did not permit you entering the cave without tour guide."], "correct": 0, "explanation": "permit somebody to do something; without a tour guide.", "tag": "SENTENCE BUILDING", "question": "Question 27. Guard / not permit/ enter/ cave/ without/ tour guide/."}, {"level": 3, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "options": ["She told to me that she was at Cuc Phuong National Park the previous week.", "She told me that she had been Cuc Phuong National Park previous week.", "She told me that she had been to Cuc Phuong National Park the previous week.", "She told to me that she had been to Cuc Phuong National Park previous week."], "correct": 2, "explanation": "Reported speech: had been to … the previous week.", "tag": "SENTENCE BUILDING", "question": "Question 28. She/ told/ me/ she/be/ Cuc Phuong National Park/ previous week."}, {"level": 3, "instruction": "Read the following sign or notice and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["You must wear gloves in this place.", "You must wear a hard hat in this place.", "You can walk here without any safety things.", "You need to wear safety glasses in this place."], "correct": 1, "explanation": "The sign means you must wear a hard hat.", "tag": "SIGNS & NOTICES", "question": "Question 29. What does the sign say?", "notice": "<div style='background:#fff;color:#111;border:4px solid #1d4ed8;border-radius:16px;padding:14px 18px;text-align:center;max-width:320px;margin:0 auto'><div style='width:140px;height:140px;margin:0 auto 8px;border-radius:50%;background:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:66px'>⛑️<\/div><div style='font-weight:900;font-size:1.25rem;letter-spacing:1px;color:#1d4ed8'>HARD HATS MUST BE WORN<\/div><\/div>"}, {"level": 3, "instruction": "Read the following sign or notice and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["Visitors need to meet the receptionist to enter the building.", "You can enter the building at any time.", "You cannot enter the building without signing in at the front desk.", "Visitors can sign in after entering the building."], "correct": 2, "explanation": "You must sign in at the front desk first.", "tag": "SIGNS & NOTICES", "question": "Question 30. What does the notice say?", "notice": "<div style='background:#fff;color:#111;border:4px solid #0c4a6e;border-radius:16px;padding:14px 18px;text-align:center;max-width:320px;margin:0 auto'><div style='font-weight:900;font-size:1.25rem;letter-spacing:1px;color:#0c4a6e'>\"All visitors must sign in at the front desk before entering the building.\"<\/div><\/div>"}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["Australian and Canadian English are the same as British English.", "English is spoken differently around the world but is easy to understand.", "Canadian English is the same as American English.", "Australian English is hard to understand for most people."], "correct": 1, "explanation": "English differs in each country but is easy to understand.", "tag": "READING", "passage": "English is a language spoken by millions of people all over the world, but it is spoken differently in each country. Two well-known types of English are Australian English and Canadian English. They are very similar to British English and American English, but with some special differences.\nFor example, in Australian English, people often make words shorter. They say \"arvo\" instead of \"afternoon\" and \"brekkie\" instead of \"breakfast.\" Canadian English is more like American English in the way people speak and the words they use. But one difference is how they spell words like \"colour\" and \"favour.\" Canadians spell these words with \"ou,\" like in British English, but Americans use just \"o.\"\nThe grammar is also a little different. Canadians sometimes use the British form of words like \"learnt\" instead of the American \"learned.\" Australians often speak in a more relaxed way, leaving out some words when they speak casually. Even though there are differences, Australian and Canadian English are still easy to understand for people who speak other types of English.", "question": "Question 31. What is the main idea of the passage?", "evidence": ["Even though there are differences, Australian and Canadian English are still easy to understand for people who speak other types of English."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["usual", "different", "same", "normal"], "correct": 1, "explanation": "special = different, particular.", "tag": "READING", "passage": "English is a language spoken by millions of people all over the world, but it is spoken differently in each country. Two well-known types of English are Australian English and Canadian English. They are very similar to British English and American English, but with some special differences.\nFor example, in Australian English, people often make words shorter. They say \"arvo\" instead of \"afternoon\" and \"brekkie\" instead of \"breakfast.\" Canadian English is more like American English in the way people speak and the words they use. But one difference is how they spell words like \"colour\" and \"favour.\" Canadians spell these words with \"ou,\" like in British English, but Americans use just \"o.\"\nThe grammar is also a little different. Canadians sometimes use the British form of words like \"learnt\" instead of the American \"learned.\" Australians often speak in a more relaxed way, leaving out some words when they speak casually. Even though there are differences, Australian and Canadian English are still easy to understand for people who speak other types of English.", "target": "special", "question": "Question 32. The word <span class=\"tgt-word\">“special”<\/span> in paragraph 1 is CLOSEST in meaning to ____________.", "evidence": ["They are very similar to British English and American English, but with some special differences."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["examples", "numbers", "pictures", "quotes"], "correct": 0, "explanation": "The writer gives examples like \"arvo\" and \"colour\".", "tag": "READING", "passage": "English is a language spoken by millions of people all over the world, but it is spoken differently in each country. Two well-known types of English are Australian English and Canadian English. They are very similar to British English and American English, but with some special differences.\nFor example, in Australian English, people often make words shorter. They say \"arvo\" instead of \"afternoon\" and \"brekkie\" instead of \"breakfast.\" Canadian English is more like American English in the way people speak and the words they use. But one difference is how they spell words like \"colour\" and \"favour.\" Canadians spell these words with \"ou,\" like in British English, but Americans use just \"o.\"\nThe grammar is also a little different. Canadians sometimes use the British form of words like \"learnt\" instead of the American \"learned.\" Australians often speak in a more relaxed way, leaving out some words when they speak casually. Even though there are differences, Australian and Canadian English are still easy to understand for people who speak other types of English.", "question": "Question 33. What does the writer use to explain the differences between Australian and Canadian English?", "evidence": ["For example, in Australian English, people often make words shorter."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["grammar", "pronunciation", "spelling", "short words"], "correct": 1, "explanation": "Pronunciation is not mentioned.", "tag": "READING", "passage": "English is a language spoken by millions of people all over the world, but it is spoken differently in each country. Two well-known types of English are Australian English and Canadian English. They are very similar to British English and American English, but with some special differences.\nFor example, in Australian English, people often make words shorter. They say \"arvo\" instead of \"afternoon\" and \"brekkie\" instead of \"breakfast.\" Canadian English is more like American English in the way people speak and the words they use. But one difference is how they spell words like \"colour\" and \"favour.\" Canadians spell these words with \"ou,\" like in British English, but Americans use just \"o.\"\nThe grammar is also a little different. Canadians sometimes use the British form of words like \"learnt\" instead of the American \"learned.\" Australians often speak in a more relaxed way, leaving out some words when they speak casually. Even though there are differences, Australian and Canadian English are still easy to understand for people who speak other types of English.", "question": "Question 34. Which difference is NOT mentioned in the passage?", "evidence": ["The grammar is also a little different", "Canadians spell these words with", "people often make words shorter"]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["They are very different from British and American English.", "People who speak British or American English cannot understand them.", "It is still easy for people to understand these types of English.", "They are spoken in the same way as British English."], "correct": 2, "explanation": "They are still easy to understand.", "tag": "READING", "passage": "English is a language spoken by millions of people all over the world, but it is spoken differently in each country. Two well-known types of English are Australian English and Canadian English. They are very similar to British English and American English, but with some special differences.\nFor example, in Australian English, people often make words shorter. They say \"arvo\" instead of \"afternoon\" and \"brekkie\" instead of \"breakfast.\" Canadian English is more like American English in the way people speak and the words they use. But one difference is how they spell words like \"colour\" and \"favour.\" Canadians spell these words with \"ou,\" like in British English, but Americans use just \"o.\"\nThe grammar is also a little different. Canadians sometimes use the British form of words like \"learnt\" instead of the American \"learned.\" Australians often speak in a more relaxed way, leaving out some words when they speak casually. Even though there are differences, Australian and Canadian English are still easy to understand for people who speak other types of English.", "question": "Question 35. What does the writer say about Australian and Canadian English?", "evidence": ["Even though there are differences, Australian and Canadian English are still easy to understand for people who speak other types of English."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["formally", "easily", "slowly", "friendly"], "correct": 0, "explanation": "casually ≠ formally.", "tag": "READING", "passage": "English is a language spoken by millions of people all over the world, but it is spoken differently in each country. Two well-known types of English are Australian English and Canadian English. They are very similar to British English and American English, but with some special differences.\nFor example, in Australian English, people often make words shorter. They say \"arvo\" instead of \"afternoon\" and \"brekkie\" instead of \"breakfast.\" Canadian English is more like American English in the way people speak and the words they use. But one difference is how they spell words like \"colour\" and \"favour.\" Canadians spell these words with \"ou,\" like in British English, but Americans use just \"o.\"\nThe grammar is also a little different. Canadians sometimes use the British form of words like \"learnt\" instead of the American \"learned.\" Australians often speak in a more relaxed way, leaving out some words when they speak casually. Even though there are differences, Australian and Canadian English are still easy to understand for people who speak other types of English.", "target": "casually", "question": "Question 36. The word <span class=\"tgt-word\">“casually”<\/span> in paragraph 3 is OPPOSITE in meaning to ____________.", "evidence": ["Australians often speak in a more relaxed way, leaving out some words when they speak casually."]}, {"level": 4, "instruction": "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "options": ["protect the environment while enjoying their trips", "ways to reduce this negative impact", "use a lot of fuel and damage the environment", "harm the environment"], "correct": 3, "explanation": "Tourism can harm the environment (negative impact).", "tag": "MISSING SENTENCES", "question": "Question 37. Choose the sentence or phrase that best fits blank (37).", "passage": "The number of tourists has grown a lot over the years. In 1950, there were only 25 million international tourists. By 2020, this number rose to about 1.4 billion tourists each year. While tourism is important for the economy, it can also (37) _____________. Tourism can have a big negative impact on local areas. Sometimes, this impact is direct. For example, tourists may litter or use up natural resources like clean water and energy. Other times, the impact is less obvious but still serious. Many tourists travel by planes or cars, which (38) _____________. In both cases, tourists may not realize they are harming the environment. However, there are (39) _____________. Travelers can choose to travel more responsibly and use eco-friendly options. This includes using public transport, staying in green hotels, and respecting local resources. By being more careful, tourists can help (40) _____________. It is important to find a balance between traveling and taking care of our planet. Together, we can make tourism better for everyone.", "highlight": "(37)", "evidence": ["Tourism can have a big negative impact on local areas"]}, {"level": 4, "instruction": "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "options": ["protect the environment while enjoying their trips", "ways to reduce this negative impact", "use a lot of fuel and damage the environment", "harm the environment"], "correct": 2, "explanation": "Planes and cars use a lot of fuel.", "tag": "MISSING SENTENCES", "question": "Question 38. Choose the sentence or phrase that best fits blank (38).", "passage": "The number of tourists has grown a lot over the years. In 1950, there were only 25 million international tourists. By 2020, this number rose to about 1.4 billion tourists each year. While tourism is important for the economy, it can also (37) _____________. Tourism can have a big negative impact on local areas. Sometimes, this impact is direct. For example, tourists may litter or use up natural resources like clean water and energy. Other times, the impact is less obvious but still serious. Many tourists travel by planes or cars, which (38) _____________. In both cases, tourists may not realize they are harming the environment. However, there are (39) _____________. Travelers can choose to travel more responsibly and use eco-friendly options. This includes using public transport, staying in green hotels, and respecting local resources. By being more careful, tourists can help (40) _____________. It is important to find a balance between traveling and taking care of our planet. Together, we can make tourism better for everyone.", "highlight": "(38)", "evidence": ["Many tourists travel by planes or cars"]}, {"level": 4, "instruction": "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "options": ["protect the environment while enjoying their trips", "ways to reduce this negative impact", "use a lot of fuel and damage the environment", "harm the environment"], "correct": 1, "explanation": "Ways to reduce the impact: travel responsibly.", "tag": "MISSING SENTENCES", "question": "Question 39. Choose the sentence or phrase that best fits blank (39).", "passage": "The number of tourists has grown a lot over the years. In 1950, there were only 25 million international tourists. By 2020, this number rose to about 1.4 billion tourists each year. While tourism is important for the economy, it can also (37) _____________. Tourism can have a big negative impact on local areas. Sometimes, this impact is direct. For example, tourists may litter or use up natural resources like clean water and energy. Other times, the impact is less obvious but still serious. Many tourists travel by planes or cars, which (38) _____________. In both cases, tourists may not realize they are harming the environment. However, there are (39) _____________. Travelers can choose to travel more responsibly and use eco-friendly options. This includes using public transport, staying in green hotels, and respecting local resources. By being more careful, tourists can help (40) _____________. It is important to find a balance between traveling and taking care of our planet. Together, we can make tourism better for everyone.", "highlight": "(39)", "evidence": ["Travelers can choose to travel more responsibly"]}, {"level": 4, "instruction": "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "options": ["protect the environment while enjoying their trips", "ways to reduce this negative impact", "use a lot of fuel and damage the environment", "harm the environment"], "correct": 0, "explanation": "Careful tourists protect the environment while travelling.", "tag": "MISSING SENTENCES", "question": "Question 40. Choose the sentence or phrase that best fits blank (40).", "passage": "The number of tourists has grown a lot over the years. In 1950, there were only 25 million international tourists. By 2020, this number rose to about 1.4 billion tourists each year. While tourism is important for the economy, it can also (37) _____________. Tourism can have a big negative impact on local areas. Sometimes, this impact is direct. For example, tourists may litter or use up natural resources like clean water and energy. Other times, the impact is less obvious but still serious. Many tourists travel by planes or cars, which (38) _____________. In both cases, tourists may not realize they are harming the environment. However, there are (39) _____________. Travelers can choose to travel more responsibly and use eco-friendly options. This includes using public transport, staying in green hotels, and respecting local resources. By being more careful, tourists can help (40) _____________. It is important to find a balance between traveling and taking care of our planet. Together, we can make tourism better for everyone.", "highlight": "(40)", "evidence": ["It is important to find a balance between traveling and taking care of our planet"]}]}</script>
+<script>
+/* ===== CORE ENGINE (shared by all 4 themes) — inlined by scripts/build_game.py ===== */
+const DATA = JSON.parse(document.getElementById('game-data').textContent);
+const META = DATA.meta || {};
+const QUESTIONS = DATA.questions || [];
+
+/* ---------- helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const fmtTime = (sec) => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+const shuffle = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+/* Levels: derived from meta.levels or from the "level" values in the questions */
+function getLevels() {
+  if (META.levels && META.levels.length) return META.levels;
+  const ids = [...new Set(QUESTIONS.map(q => q.level))].sort((a, b) => a - b);
+  return ids.map(id => ({ id, name: 'Level ' + id, desc: '' }));
+}
+const LEVELS = getLevels();
+const levelInfo = (id) => LEVELS.find(l => l.id === id) || { id, name: 'Level ' + id, desc: '' };
+const questionsOfLevel = (id) => QUESTIONS.filter(q => q.level === id);
+const isBossLevel = (id) => { const l = levelInfo(id); return !!l.boss || (id === LEVELS[LEVELS.length - 1].id && LEVELS.length > 1 && META.lastLevelIsBoss !== false); };
+
+/* A question's options, optionally shuffled while remembering the correct one */
+function buildOptions(q) {
+  const items = q.options.map((t, i) => ({ text: t, correct: i === q.correct }));
+  return (META.shuffleOptions && !q.noShuffle) ? shuffle(items) : items; // q.noShuffle: options referenced by letter in the passage (missing-phrase blocks)
+}
+
+/* Marks the target token (e.g. "(3)") inside a reading passage */
+function passageHtml(q, markClass) {
+  if (!q.passage) return '';
+  let html = escapeHtml(q.passage).replace(/\n/g, '<br>');
+  if (q.highlight) {
+    const re = new RegExp('(' + escapeHtml(q.highlight).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'g');
+    html = html.replace(re, '<mark class="' + (markClass || 'hl') + '">$1</mark>');
+  }
+  if (q.target) { // word under question: bold + coloured in the passage; q.targetIn = exact context sentence (e.g. "in paragraph 2")
+    const re = new RegExp('\\b(' + escapeHtml(q.target).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'g');
+    const wrap = (t) => t.replace(re, '<b class="tgt-word">$1</b>');
+    if (q.targetIn) { const ctx = escapeHtml(q.targetIn).replace(/\n/g, '<br>'), k = html.indexOf(ctx); if (k > -1) html = html.slice(0, k) + wrap(ctx) + html.slice(k + ctx.length); }
+    else html = wrap(html);
+  }
+  return html;
+}
+
+/* After an answer is revealed: highlight the evidence sentence(s) in the passage in yellow (q.evidence = string | string[]) */
+function showEvidence(q, el) {
+  if (!q.evidence || !el) return;
+  const list = Array.isArray(q.evidence) ? q.evidence : [q.evidence];
+  let first = null;
+  list.forEach(e => {
+    const re = new RegExp([...escapeHtml(e)].map(ch => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:<[^>]*>)*'));
+    el.innerHTML = el.innerHTML.replace(re, m => '<mark class="evd">' + m + '</mark>');
+  });
+  first = el.querySelector('mark.evd');
+  if (first) setTimeout(() => first.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+}
+
+/* Rank by accuracy; ranks = [[min, label], ...] sorted descending */
+function rankFor(acc, ranks) { for (const [min, label] of ranks) if (acc >= min) return label; return ranks[ranks.length - 1][1]; }
+
+/* Knowledge-review list (shared markup; each theme styles .rv-*) */
+function renderReview(container, items, perfectText) {
+  container.innerHTML = '';
+  if (!items.length) { container.innerHTML = '<div class="rv-perfect">' + perfectText + '</div>'; return; }
+  items.forEach((it, i) => {
+    const d = document.createElement('div');
+    d.className = 'rv-item';
+    d.innerHTML = '<div class="rv-q"><b>' + (i + 1) + '.</b> ' + it.q + '</div>' +
+      (it.yours ? '<div class="rv-yours">✗ Your answer: <s>' + it.yours + '</s></div>' : '') +
+      '<div class="rv-correct">✓ Correct answer: ' + it.correct + '</div>' +
+      '<div class="rv-note">💡 ' + (it.note || '') + '</div>';
+    container.appendChild(d);
+  });
+}
+
+/* ---------- sound (Web Audio, no files needed) ---------- */
+const Sound = {
+  ctx: null, muted: false, timer: null, step: 0,
+  init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); },
+  tone(f, type, dur, vol) {
+    if (this.muted) return; this.init();
+    try {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain(), t = this.ctx.currentTime;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(vol || 0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.15));
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + (dur || 0.15));
+    } catch (e) { }
+  },
+  seq(notes, gap, type, dur, vol) { notes.forEach((f, i) => setTimeout(() => this.tone(f, type, dur, vol), i * gap)); },
+  correct() { this.seq([523.25, 659.25, 783.99], 85, 'sine', 0.2, 0.16); },
+  wrong() { this.seq([220, 165], 130, 'triangle', 0.28, 0.14); },
+  levelUp() { this.seq([440, 554.37, 659.25, 880], 100, 'triangle', 0.22, 0.14); },
+  win() { this.seq([523.25, 659.25, 783.99, 1046.5], 150, 'sine', 0.35, 0.16); },
+  click() { this.tone(700, 'sine', 0.06, 0.08); },
+  /* gentle looping background (kind: 'beat' | 'calm') – kept quiet on purpose */
+  startBgm(kind) {
+    if (this.timer || this.muted) return; this.init(); this.step = 0;
+    const calm = [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 392.0, 349.23];
+    const bass = [130.81, 130.81, 164.81, 146.83];
+    if (kind === 'beat') {
+      this.timer = setInterval(() => {
+        if (this.muted) return;
+        if (this.step % 2 === 0) this.tone(85, 'sine', 0.08, 0.1);
+        this.tone(1300, 'square', 0.03, 0.012);
+        if (this.step % 4 === 0) this.tone(bass[Math.floor(this.step / 4) % 4], 'triangle', 0.2, 0.08);
+        this.step = (this.step + 1) % 16;
+      }, 240);
+    } else {
+      this.timer = setInterval(() => { if (!this.muted) this.tone(calm[this.step++ % calm.length], 'sine', 0.3, 0.03); }, 450);
+    }
+  },
+  stopBgm() { if (this.timer) { clearInterval(this.timer); this.timer = null; } },
+  toggle(kind) { this.muted = !this.muted; if (this.muted) this.stopBgm(); else this.startBgm(kind); return this.muted; }
+};
+
+
+/* ---------- Time spent per question (until the answer is chosen; time away from the page is not counted) ---------- */
+const QTime = (() => {
+  const T = { t: {}, done: {}, cur: -1, since: 0 };
+  const flush = () => { if (T.cur >= 0 && T.since && !T.done[T.cur]) T.t[T.cur] = (T.t[T.cur] || 0) + (Date.now() - T.since) / 1000; T.since = 0; };
+  T.reset = () => { T.t = {}; T.done = {}; T.cur = -1; T.since = 0; };
+  T.show = (i) => { flush(); T.cur = i; T.since = document.visibilityState === 'hidden' ? 0 : Date.now(); };
+  T.answered = (i) => { if (i === T.cur) flush(); T.done[i] = true; };
+  T.stop = () => flush();
+  T.list = (n, ans) => Array.from({ length: n }, (_, i) => ans[i] ? Math.round((T.t[i] || 0) * 10) / 10 : -1); // -1 = not answered
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); else if (T.cur >= 0 && !T.done[T.cur]) T.since = Date.now(); });
+  return T;
+})();
+
+/* ---------- Anti-cheating guard (exam mode): detects leaving the page, blocks copy/paste/right-click, reports to the Sheet ---------- */
+const Guard = (() => {
+  const G = { quietUntil: 0, active: false, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: null };
+  let toastEl = null, hideT = null;
+  const say = (txt) => {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99998;padding:10px 18px;border-radius:14px;background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;font:700 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center'; document.body.appendChild(toastEl); }
+    toastEl.textContent = txt; toastEl.style.display = 'block'; clearTimeout(hideT); hideT = setTimeout(() => toastEl.style.display = 'none', 5000);
+  };
+  const leave = () => { if (!G.active || G.since || Date.now() < G.quietUntil) return; G.since = Date.now(); G.leaves++; };
+  const back = () => {
+    if (!G.active || !G.since || document.visibilityState !== 'visible' || !document.hasFocus()) return;
+    G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0;
+    say('⚠️ Hệ thống đã ghi nhận bạn rời khỏi bài làm (lần ' + G.leaves + ', ' + fmtTime(G.away) + '). Việc này được báo cho giáo viên.');
+    if (META.maxLeaves && G.leaves >= META.maxLeaves && G.onLimit) { const f = G.onLimit; G.onLimit = null; say('⛔ Bạn đã rời khỏi bài làm quá ' + META.maxLeaves + ' lần – bài được nộp tự động.'); setTimeout(f, 1200); }
+  };
+  const block = (e, why) => { if (!G.active) return; const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return; e.preventDefault(); G.blocked++; say('🚫 Không được sao chép / dùng chuột phải trong khi làm bài (' + why + ').'); };
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? leave() : back());
+  window.addEventListener('blur', leave); window.addEventListener('focus', () => setTimeout(back, 50));
+  ['copy', 'cut', 'paste', 'dragstart'].forEach(ev => document.addEventListener(ev, e => block(e, ev)));
+  document.addEventListener('contextmenu', e => block(e, 'chuột phải'));
+  document.addEventListener('keydown', e => {
+    if (!G.active) return; const k = e.key.toLowerCase(), m = e.ctrlKey || e.metaKey;
+    if ((m && ['c', 'x', 'v', 'a', 'p', 's', 'u'].includes(k)) || k === 'f12' || (m && e.shiftKey && ['i', 'j', 'c'].includes(k))) block(e, 'phím tắt');
+  });
+  G.mute = (ms) => { G.quietUntil = Date.now() + (ms || 1000); G.since = 0; }; // ignore blur/focus noise caused by our own confirm() dialogs
+  G.begin = (onLimit) => {
+    Object.assign(G, { active: true, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: onLimit || null });
+    document.body.classList.add('guard-on');
+    if (!document.getElementById('guard-css')) { const st = document.createElement('style'); st.id = 'guard-css'; st.textContent = 'body.guard-on,body.guard-on *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}body.guard-on input,body.guard-on textarea{-webkit-user-select:text!important;user-select:text!important}'; document.head.appendChild(st); }
+    say('🔒 Chế độ làm bài nghiêm túc: mỗi lần chuyển tab/cửa sổ hoặc sao chép đều được ghi lại và báo cho giáo viên.');
+  };
+  G.end = () => {
+    if (G.last) return G.last;
+    if (G.active && G.since) { G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0; }
+    G.active = false; document.body.classList.remove('guard-on');
+    return G.last = { leaves: G.leaves, away: G.away, blocked: G.blocked };
+  };
+  return G;
+})();
+
+/* ---------- Nối với web "Tiếng Anh cùng cô Thủy" (giao thức v1) ----------
+   Web mở bài trong khung kèm ?po=<địa chỉ web>. Trò nhận tên, lớp từ web và gửi điểm về.
+   Điểm thang 10, tính LẦN NỘP ĐẦU (taskId "CK"), làm lại chỉ để luyện. */
+const Web = (() => {
+  const PO = new URLSearchParams(location.search).get('po') || '';
+  const on = window.parent !== window && /^https?:\/\//.test(PO);
+  const W = { on, aid: '' }; let wait = null;
+  const post = (m) => { if (on) window.parent.postMessage(Object.assign({ v: 1 }, m), PO); };
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.value = v || ''; };
+  window.addEventListener('message', (e) => {
+    if (!on || e.source !== window.parent || e.origin !== PO) return;
+    const m = e.data; if (!m || m.v !== 1) return;
+    if (m.type === 'GAME_INIT') { W.aid = String(m.attemptId || ''); const st = m.student || {}; set('stName', st.displayName); set('stClass', st.className); }
+    if (m.type === 'GAME_ACK' && wait && m.submitId === wait.id) {
+      if (m.ok) { wait.say('✅ Đã gửi điểm cho cô giáo' + (m.late ? ' (nộp muộn)' : ''), 'ok'); wait = null; }
+      else if (m.retry) wait.say('📶 Chưa có mạng – giữ trang này, điểm sẽ tự gửi.', 'wait');
+      else { wait.say('⚠️ ' + (m.message || 'Web chưa nhận điểm'), 'bad'); wait = null; }
+    }
+  });
+  let n = 0; const hello = () => { if (!W.aid && n++ < 12) { post({ type: 'GAME_READY' }); setTimeout(hello, 800); } };
+  if (on) hello();
+  W.home = () => post({ type: 'GAME_HOME' });
+  W.send = (r, say) => {
+    if (!on) { say('⚠️ Đang mở ngoài web: điểm KHÔNG gửi về cô.', 'bad'); return; }
+    const sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const payload = { taskId: 'CK', level: 'L1', score: r.score10 != null ? r.score10 : Math.round(r.right / r.N * 1000) / 100, max: 10, seconds: r.secs, answers: ('Đúng ' + r.right + '/' + r.N + ((r.wrongList || []).length ? '. Sai/chưa làm: ' + r.wrongList.join(', ') : '') + (r.extra ? '. Bài gõ tay: ' + r.extra : '')).slice(0, 1800) };
+    let tries = 0; wait = { id: sid, say }; say('⏳ Đang gửi điểm cho cô giáo…', 'wait');
+    (function go() {
+      if (!wait || wait.id !== sid) return;
+      if (++tries > 8) { say('⚠️ Chưa gửi được điểm. Kiểm tra mạng và báo cô.', 'bad'); return; }
+      if (W.aid) post({ type: 'GAME_SUBMIT', attemptId: W.aid, submitId: sid, payload }); else post({ type: 'GAME_READY' });
+      setTimeout(go, W.aid ? 3000 * tries : 1000);
+    })();
+  };
+  return W;
+})();
+
+/* ---------- Lưu bài làm dở: chỉ cho đề cương (META.revision). Lưu trên chính máy đang làm, xoá khi nộp ---------- */
+const Draft = (() => {
+  const D = { on: !!META.revision }; let key = '', last = null;
+  const sig = () => { let h = 7; for (const c of JSON.stringify(QUESTIONS)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
+  const val = (id) => (document.getElementById(id) || {}).value || '';
+  D.save = (S) => {
+    if (!D.on || !key || !S.ans) return; last = S;
+    try { localStorage.setItem(key, JSON.stringify({ S: Object.assign({}, S, { skipped: [...S.skipped], opts: undefined, used: Math.round((Date.now() - S.t0) / 1000) }), q: { t: QTime.t, done: QTime.done }, g: { leaves: Guard.leaves, away: Guard.away, blocked: Guard.blocked } })); } catch (e) { }
+  };
+  /* gọi ngay sau khi tạo trạng thái mới: chép bài cũ (nếu có) vào S, trả về số câu đã làm */
+  D.load = (S) => {
+    if (!D.on) return 0;
+    key = 'gs-draft:' + sig() + ':' + val('stName') + ':' + val('stClass'); last = null;
+    let d = null; try { d = JSON.parse(localStorage.getItem(key)); } catch (e) { }
+    if (!d || !d.S || !(d.S.t > 0)) return 0;
+    const used = d.S.used || 0; delete d.S.used;
+    Object.assign(S, d.S, { skipped: new Set(d.S.skipped), t0: Date.now() - used * 1000 });
+    Object.assign(QTime.t, d.q.t); Object.assign(QTime.done, d.q.done); Object.assign(Guard, d.g);
+    return Object.keys(S.ans).length;
+  };
+  D.clear = () => { if (key) try { localStorage.removeItem(key); } catch (e) { } key = ''; last = null; };
+  window.addEventListener('pagehide', () => { if (last) D.save(last); });
+  return D;
+})();
+const draftRule = () => Draft.on ? ' 💾 Bài được tự lưu: có thể thoát ra, lần sau mở lại trên cùng máy để làm tiếp.' : '';
+
+/* Đề dài: trên điện thoại bảng số câu cuộn trong khung thấp để không đẩy câu hỏi xuống xa */
+if (QUESTIONS.length > 40) { const st = document.createElement('style'); st.textContent = '@media(max-width:900px){.nvbox{max-height:176px!important;overflow-y:auto!important;overscroll-behavior:contain;padding:3px!important;align-content:start}}'; document.head.appendChild(st); }
+function showCurrent(el) { const b = el.querySelector('.nv.cur'); el.classList.add('nvbox'); if (!b) return; const r = b.getBoundingClientRect(), p = el.getBoundingClientRect(); if (r.top < p.top || r.bottom > p.bottom) el.scrollTop += r.top - p.top - (p.height - r.height) / 2; }
+
+/* Điện thoại: chọn câu xong thì đưa thẳng tới câu hỏi */
+function toQuestion() { if (innerWidth > 900) return; const e = ['qn', 'qTag', 'exb', 'hz'].map(i => document.getElementById(i)).find(Boolean); if (e) e.scrollIntoView({ block: 'start' }); }
+
+/* ---------- Đề cương: bảng số chia theo cụm kiến thức (q.group), bấm cụm nào chỉ hiện số câu của cụm đó ---------- */
+const groupOf = (q) => q.group || levelInfo(q.level).name.replace(/^Level \d+\s*:?\s*/i, '').replace(/^BOSS\s*[–—:-]\s*/i, '');
+function groupTabs(el, order, ans, cur, go) {
+  if (!META.revision) return;
+  const names = [...new Set(order.map(groupOf))]; if (names.length < 2) return;
+  let bar = el.parentNode.querySelector('.grpbar');
+  if (!bar) { bar = document.createElement('div'); bar.className = 'grpbar'; bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px'; el.parentNode.insertBefore(bar, el); }
+  const active = groupOf(order[cur]);
+  [...el.children].forEach((b, i) => b.style.display = groupOf(order[i]) === active ? '' : 'none');
+  bar.innerHTML = '';
+  names.forEach(n => {
+    const ids = order.map((q, i) => i).filter(i => groupOf(order[i]) === n), done = ids.filter(i => ans[i]).length;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'grp' + (n === active ? ' on' : '');
+    b.style.cssText = 'font:700 13px/1.3 system-ui,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;border:2px solid ' + (n === active ? '#fbbf24;background:#fbbf24;color:#1c1917' : 'rgba(148,163,184,.6);background:rgba(148,163,184,.14);color:inherit');
+    b.textContent = n + ' · ' + done + '/' + ids.length + (done === ids.length ? ' ✓' : '');
+    b.onclick = () => { const to = ids.find(i => !ans[i]); go(to === undefined ? ids[0] : to); if (innerWidth <= 900) setTimeout(() => el.parentNode.querySelector('.grpbar').scrollIntoView({ block: 'start' }), 450); };
+    bar.appendChild(b);
+  });
+}
+
+/* Hộp hỏi trong trang: khung của web chặn confirm()/alert() của trình duyệt */
+function askBox(text, yes) {
+  const o = document.createElement('div');
+  o.id = 'ask-box'; o.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML = '<div style="background:#fff;color:#111;border-radius:18px;padding:22px;max-width:420px;width:100%;text-align:center;font:700 18px/1.5 system-ui,sans-serif"><p style="white-space:pre-line;margin:0 0 16px"></p><button data-a="no" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #94a3b8;background:#fff;color:#111;cursor:pointer">Làm tiếp</button><button data-a="yes" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #15803d;background:#15803d;color:#fff;cursor:pointer">Nộp bài</button></div>';
+  o.querySelector('p').textContent = text;
+  o.onclick = (e) => { const a = e.target.dataset.a; if (!a) return; o.remove(); if (a === 'yes') yes(); };
+  const old = document.getElementById('ask-box'); if (old) old.remove();
+  document.body.appendChild(o);
+}
+
+/* ---------- Report to Google Sheet (optional: only when META.sheetUrl is set by build_game.py) ---------- */
+const Report = (() => {
+  const KEY = 'gs-queue-' + (META.sheetUrl || '').slice(-12), R = {};
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
+  const save = (q) => { try { localStorage.setItem(KEY, JSON.stringify(q)); } catch (e) { } };
+  const badge = (txt, cls) => {
+    let b = document.getElementById('rpt-badge');
+    if (!b) { b = document.createElement('div'); b.id = 'rpt-badge'; b.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;padding:9px 18px;border-radius:999px;font:700 15px/1.3 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:92vw;text-align:center'; document.body.appendChild(b); }
+    b.textContent = txt; b.style.background = cls === 'ok' ? '#dcfce7' : cls === 'wait' ? '#fef3c7' : '#fee2e2'; b.style.color = cls === 'ok' ? '#166534' : cls === 'wait' ? '#92400e' : '#991b1b'; b.style.display = 'block';
+    clearTimeout(b._h); if (cls === 'ok') b._h = setTimeout(() => b.style.display = 'none', 6000);
+  };
+  const post = (rec) => fetch(META.sheetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec) });
+  R.flush = async (quiet) => {
+    if (!META.sheetUrl) return;
+    let q = load(); if (!q.length) return;
+    const left = [];
+    for (const rec of q) { try { await post(rec); } catch (e) { left.push(rec); } }
+    save(left);
+    if (!quiet) left.length ? badge('📶 Chưa có mạng – bài làm đã được lưu, sẽ tự gửi cho cô khi có mạng.', 'wait') : badge('✅ Đã gửi kết quả cho cô giáo!', 'ok');
+  };
+  /* r = result from the game; name/class are read from the start screen inputs (#stName, #stClass) */
+  R.send = (r) => {
+    const ask = document.getElementById('ask-box'); if (ask) ask.remove();
+    if (Web.on || !META.sheetUrl) Web.send(r, badge);
+    if (!META.sheetUrl) return;
+    const v = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+    const rec = { token: META.sheetToken || '', id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      school: META.school || '', grade: META.grade ? 'Khối ' + META.grade : (META.gradeLabel || ''), term: META.term || '', test: META.reportName || META.title || document.title,
+      name: v('stName') || 'Không tên', cls: v('stClass'), score: r.score, combo: r.maxCombo, right: r.right, N: r.N, un: r.un, secs: r.secs, wrong: r.wrongList || [], qt: r.qt || [], leaves: (r.guard || {}).leaves || 0, awaySecs: (r.guard || {}).away || 0, blocked: (r.guard || {}).blocked || 0 };
+    const q = load(); q.push(rec); save(q); badge('⏳ Đang gửi kết quả cho cô giáo…', 'wait'); R.flush();
+  };
+  window.addEventListener('online', () => R.flush(true)); setTimeout(() => R.flush(true), 1500);
+  return R;
+})();
+
+// Cover title: line 1 = school / game name, line 2 = "Grade n" (never wrap "Grade 9" alone), everything centred.
+function coverTitle(el, title, upper) {
+  const t = String(title || ''), m = t.match(/^(.*?)\s*[–—-]\s*(Grade\s*\d+)\s*$/i);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), f = s => upper ? s.toUpperCase() : s;
+  el.style.textAlign = 'center';
+  el.innerHTML = m ? '<span style="display:block">' + esc(f(m[1])) + '</span><span style="display:block;font-size:.8em;margin-top:.15em">' + esc(f(m[2])) + '</span>' : esc(f(t));
+}
+
+/* ===== Đổ đề vào các khuôn dựng từ file gốc của cô (Khu vườn, Tháp, Thành phố mơ ước, Tô màu, Ấp trứng) ===== */
+const FEED = (() => {
+  const F = {};
+  const ORDER = LEVELS.flatMap(l => questionsOfLevel(l.id));
+  const plainText = (s) => { const d = document.createElement('div'); d.innerHTML = String(s || ''); return d.textContent.trim(); };
+  const titleCase = (s) => String(s).toLowerCase().replace(/(^|[\s&/-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+  let h = 7; for (const c of JSON.stringify(QUESTIONS)) h = (h * 31 + c.charCodeAt(0)) | 0;
+  F.sig = (h >>> 0).toString(36);
+  F.title = ('English ' + (META.grade || '') + ' - ' + (META.reportName || META.title || '')).replace('  ', ' ');
+  F.name = META.reportName || META.title || '';
+  F.plain = plainText;
+
+  /* Thứ tự lựa chọn: trộn theo từng máy, mở lại vẫn như cũ */
+  let seed = 0;
+  try { seed = +localStorage.getItem('gs-seed:' + F.sig) || 0; if (!seed) { seed = 1 + Math.floor(Math.random() * 1e9); localStorage.setItem('gs-seed:' + F.sig, seed); } } catch (e) { seed = 12345; }
+  const order = (q, i) => {
+    const a = q.options.map((_, k) => k);
+    if (!META.shuffleOptions || q.noShuffle) return a;
+    let x = (seed + i * 7919) % 2147483647 || 1;
+    for (let k = a.length - 1; k > 0; k--) { x = (x * 48271) % 2147483647; const j = x % (k + 1); [a[k], a[j]] = [a[j], a[k]]; }
+    return a;
+  };
+
+  /* Chặng: đề cương = mỗi cụm kiến thức một chặng; đề thi = tối đa 5 chặng chia đều, chặng cuối là BOSS */
+  const clusters = META.revision ? [...new Set(ORDER.map(groupOf))] : [];
+  const byCluster = clusters.length > 1;
+  const K = byCluster ? clusters.length : Math.min(5, Math.max(1, Math.ceil(ORDER.length / 8)));
+  const stageOf = (q, i) => byCluster ? clusters.indexOf(groupOf(q)) : Math.floor(i * K / ORDER.length);
+
+  const passIds = new Map();
+  F.questions = ORDER.map((q, i) => {
+    const perm = order(q, i);
+    let pid = null;
+    if (q.passage) { if (!passIds.has(q.passage)) passIds.set(q.passage, 'P' + (passIds.size + 1)); pid = passIds.get(q.passage); }
+    const m = q.passage && q.highlight && String(q.highlight).match(/^\((\d+)\)/);
+    return {
+      n: i + 1, src: q, stage: stageOf(q, i), tag: titleCase(q.tag || groupOf(q)),
+      instruction: plainText(q.instruction), stem: q.question, notice: q.notice || '',
+      options: perm.map(k => q.options[k]), answer: perm.indexOf(q.correct),
+      why: q.explanation || '', passageId: pid, blankNo: m ? +m[1] : null,
+      evidenceText: [].concat(q.evidence || []).join(' … ')
+    };
+  });
+
+  F.stages = Array.from({ length: K }, (_, s) => {
+    const qs = F.questions.filter(q => q.stage === s);
+    const boss = !byCluster && K >= 3 && s === K - 1;
+    const topics = byCluster ? clusters[s] : [...new Set(qs.map(q => q.tag))].slice(0, 4).join(', ');
+    const range = qs.length ? qs[0].n + '–' + qs[qs.length - 1].n : '';
+    return { i: s, boss, qs, topics, range, size: qs.length, name: byCluster ? clusters[s] : (boss ? 'BOSS' : 'Stage ' + (s + 1)) };
+  });
+
+  /* Bài đọc: trả về HTML, mỗi trò tự bọc chỗ trống / dẫn chứng / từ khoá bằng class của mình */
+  const rawPass = {}; passIds.forEach((id, text) => rawPass[id] = text);
+  F.passageIds = Object.keys(rawPass);
+  F.passage = (pid, wrap) => {
+    let raw = rawPass[pid];
+    const qs = F.questions.filter(q => q.passageId === pid);
+    let title = '';
+    const nl = raw.indexOf('\n'), first = raw.slice(0, nl).trim();
+    if (nl > 0 && first.length <= 70 && !/[.,:;_]$/.test(first) && !/\(\d+\)/.test(first)) { title = first; raw = raw.slice(nl + 1).replace(/^\n+/, ''); }
+    const blanks = [], marks = [];
+    const spots = (needle, from, to) => { const out = []; if (!needle) return out; for (let k = raw.indexOf(needle, from || 0); k > -1 && k < (to === undefined ? raw.length : to); k = raw.indexOf(needle, k + needle.length)) out.push(k); return out; };
+    qs.forEach(q => {
+      const s = q.src;
+      if (q.blankNo !== null) spots(s.highlight).forEach(k => { const tail = raw.slice(k + s.highlight.length).match(/^\s*_+/); blanks.push({ a: k, b: k + s.highlight.length + (tail ? tail[0].length : 0), n: q.n, no: q.blankNo }); });
+      else spots(s.highlight).forEach(k => marks.push({ a: k, b: k + s.highlight.length, n: q.n, type: 'kw' }));
+      if (s.target) {
+        const c = s.targetIn ? raw.indexOf(s.targetIn) : -1;
+        spots(s.target, c > -1 ? c : 0, c > -1 ? c + s.targetIn.length : undefined).forEach(k => marks.push({ a: k, b: k + s.target.length, n: q.n, type: 'kw' }));
+      }
+      [].concat(s.evidence || []).forEach(e => { const k = raw.indexOf(e); if (k > -1) marks.push({ a: k, b: k + e.length, n: q.n, type: 'ev' }); });
+    });
+    const cuts = new Set([0, raw.length]);
+    marks.concat(blanks).forEach(r => { cuts.add(r.a); cuts.add(r.b); });
+    blanks.forEach(r => [...cuts].forEach(c => { if (c > r.a && c < r.b) cuts.delete(c); }));
+    const pts = [...cuts].sort((a, b) => a - b);
+    let html = '';
+    for (let p = 0; p < pts.length - 1; p++) {
+      const a = pts[p], b = pts[p + 1];
+      const blank = blanks.find(r => r.a === a);
+      let piece = blank ? wrap.blank(blank.n, blank.no, escapeHtml(raw.slice(a, b))) : escapeHtml(raw.slice(a, b)).replace(/\n/g, '<br>');
+      const ids = (type) => [...new Set(marks.filter(r => r.type === type && r.a < b && r.b > a).map(r => r.n))];
+      const kw = ids('kw'), ev = ids('ev');
+      if (kw.length) piece = wrap.kw(kw, piece);
+      if (ev.length) piece = wrap.ev(ev, piece);
+      html += piece;
+    }
+    const nums = qs.map(q => q.n);
+    return { title, html, range: nums.length > 1 ? nums[0] + ' – ' + nums[nums.length - 1] : String(nums[0] || '') };
+  };
+
+  /* Bắt đầu làm bài / nộp bài: ghi nhận rời trang và gửi điểm cho cô (mỗi lượt gửi một lần) */
+  let t0 = Date.now(), sent = false, on = false;
+  F.begin = () => { t0 = Date.now(); sent = false; on = true; Guard.begin(); };
+  F.resume = () => { if (!on) F.begin(); };
+  F.report = (isRight, seconds) => {
+    if (sent) return;
+    sent = true; on = false;
+    const wrongList = F.questions.filter(q => !isRight(q.n)).map(q => 'Q' + q.n);
+    const right = F.questions.length - wrongList.length;
+    Report.send({ right, wrong: wrongList.length, un: 0, N: F.questions.length, score: right * 10, maxCombo: 0, secs: seconds || Math.round((Date.now() - t0) / 1000), wrongList, guard: Guard.end() });
+  };
+  return F;
+})();
+
+</script>
+<script>
+    /**
+     * =========================================================================
+     * Dữ liệu đề (đổ từ file nội dung)
+     * =========================================================================
+     */
+    const BLANK_COLORS = {
+      13: { bg: "#dbeafe", border: "#1d4ed8", text: "#1e3a8a" },
+      14: { bg: "#fce7f3", border: "#be185d", text: "#831843" },
+      15: { bg: "#fef3c7", border: "#b45309", text: "#78350f" },
+      16: { bg: "#dcfce7", border: "#15803d", text: "#14532d" },
+      19: { bg: "#e0e7ff", border: "#4338ca", text: "#312e81" },
+      20: { bg: "#ffedd5", border: "#c2410c", text: "#7c2d12" },
+      21: { bg: "#fae8ff", border: "#a21caf", text: "#701a75" },
+      22: { bg: "#ccfbf1", border: "#0f766e", text: "#134e4a" },
+      23: { bg: "#fee2e2", border: "#b91c1c", text: "#7f1d1d" },
+      24: { bg: "#fef9c3", border: "#a16207", text: "#713f12" },
+      37: { bg: "#dbeafe", border: "#1d4ed8", text: "#1e3a8a" },
+      38: { bg: "#fce7f3", border: "#be185d", text: "#831843" },
+      39: { bg: "#dcfce7", border: "#15803d", text: "#14532d" },
+      40: { bg: "#ffedd5", border: "#c2410c", text: "#7c2d12" }
+    };
+
+    const EXAM_DATA = { passages: {}, questions: [] };
+  FEED.passageIds.forEach(pid => {
+    const x = FEED.passage(pid, {
+      blank: (n, no) => `<span class="blank-sync-badge" data-blank="${n}" data-no="${no}">(${no}) ______</span>`,
+      ev: (ns, s) => `<span class="evidence-span" data-ev="${ns.join(',')}">${s}</span>`,
+      kw: (ns, s) => `<span class="sync-keyword" data-kw="${ns[0]}">${s}</span>`
+    });
+    EXAM_DATA.passages[pid] = { label: `📖 Reading Passage (Question ${x.range})`, title: x.title, html: `<p>${x.html}</p>` };
+  });
+  EXAM_DATA.questions = FEED.questions.map(q => ({
+    id: q.n, stage: q.stage, topic: q.tag, passageId: q.passageId, blankNum: q.blankNo === null ? null : q.n,
+    instruction: q.instruction,
+    text: (q.notice ? `<div class="q-notice">${q.notice}</div>` : '') +
+      (q.blankNo === null ? q.stem : q.stem.split(`(${q.blankNo})`).join(`<span class="q-blank-pill" data-blank="${q.n}">(${q.blankNo})</span>`)),
+    options: q.options, answer: q.answer, isGrid2x2: q.options.every(o => FEED.plain(o).length < 25),
+    reason: q.why ? `<strong>Why:</strong> ${q.why}` : ''
+  }));
+
+  /**
+     * =========================================================================
+     * WEB AUDIO API SFX ENGINE (Synthesized SFX Only - No Background Music Loop)
+     * =========================================================================
+     */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      }
+
+      function tone(freq, type, dur, gainVal = 0.08, delay = 0) {
+        if (!enabled) return;
+        try {
+          ensureCtx();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+          g.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + dur);
+        } catch (e) {}
+      }
+
+      return {
+        toggle: () => { enabled = !enabled; return enabled; },
+        click: () => tone(520, 'sine', 0.07, 0.06),
+        correct: () => {
+          tone(523.25, 'triangle', 0.12, 0.08, 0);
+          tone(659.25, 'triangle', 0.14, 0.08, 0.08);
+          tone(783.99, 'triangle', 0.2, 0.08, 0.16);
+        },
+        wrong: () => {
+          tone(280, 'sawtooth', 0.14, 0.06, 0);
+          tone(220, 'sawtooth', 0.2, 0.06, 0.12);
+        },
+        stageClear: () => {
+          tone(587.33, 'triangle', 0.12, 0.08, 0);
+          tone(739.99, 'triangle', 0.12, 0.08, 0.09);
+          tone(880.00, 'triangle', 0.14, 0.08, 0.18);
+          tone(1174.66, 'triangle', 0.25, 0.09, 0.27);
+        },
+        victory: () => {
+          [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, idx) => {
+            tone(f, 'triangle', 0.22, 0.09, idx * 0.1);
+          });
+        }
+      };
+    })();
+
+    /**
+     * =========================================================================
+     * STATE & NAVIGATION
+     * =========================================================================
+     */
+    
+    let state = {
+      screen: "start",
+      currentIndex: 0,
+      answers: {},
+      skipped: {},
+      startTime: null
+    };
+
+    const elScreenStart = document.getElementById("screenStart");
+    const elScreenGame = document.getElementById("screenGame");
+    const elScreenSummary = document.getElementById("screenSummary");
+    const elBtnHome = document.getElementById("btnHome");
+    const elBtnToggleSfx = document.getElementById("btnToggleSfx");
+    const elBtnFinishGame = document.getElementById("btnFinishGame");
+
+    const elStageTabsRow = document.getElementById("stageTabsRow");
+    const elScoreProgressBadge = document.getElementById("scoreProgressBadge");
+    const elStageFruitsRow = document.getElementById("stageFruitsRow");
+
+    const elWorkspaceGrid = document.getElementById("workspaceGrid");
+    const elPassagePanel = document.getElementById("passagePanel");
+    const elPassageLabel = document.getElementById("passageLabel");
+    const elPassageScrollBox = document.getElementById("passageScrollBox");
+    const elBtnToggleExpand = document.getElementById("btnToggleExpand");
+    const elBtnScrollToQ = document.getElementById("btnScrollToQ");
+
+    const elQuestionPanel = document.getElementById("questionPanel");
+    const elQInstruction = document.getElementById("qInstruction");
+    const elQNumberBadge = document.getElementById("qNumberBadge");
+    const elBtnDoLater = document.getElementById("btnDoLater");
+    const elQText = document.getElementById("qText");
+    const elOptionsList = document.getElementById("optionsList");
+    const elFeedbackBox = document.getElementById("feedbackBox");
+    const elBtnPrevQ = document.getElementById("btnPrevQ");
+    const elBtnNextQ = document.getElementById("btnNextQ");
+
+    const elModal = document.getElementById("customModal");
+    const elModalTitle = document.getElementById("modalTitle");
+    const elModalMessage = document.getElementById("modalMessage");
+    const elModalActions = document.getElementById("modalActions");
+
+    function openModal({ title, message, buttons }) {
+      elModalTitle.textContent = title;
+      elModalMessage.textContent = message;
+      elModalActions.innerHTML = "";
+      buttons.forEach(cfg => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn " + (cfg.className || "btn-nav");
+        b.textContent = cfg.label;
+        b.addEventListener("click", () => {
+          elModal.classList.remove("open");
+          if (cfg.onClick) cfg.onClick();
+        });
+        elModalActions.appendChild(b);
+      });
+      elModal.classList.add("open");
+    }
+
+    function setScreen(name) {
+      state.screen = name;
+      elScreenStart.classList.toggle("active", name === "start");
+      elScreenGame.classList.toggle("active", name === "game");
+      elScreenSummary.classList.toggle("active", name === "summary");
+      elBtnFinishGame.style.display = (name === "game") ? "inline-flex" : "none";
+      if (name === "game") renderGame();
+      if (name === "summary") renderSummary();
+    }
+
+    function getStats() {
+      let answered = 0;
+      let correct = 0;
+      EXAM_DATA.questions.forEach(q => {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.answer) correct++;
+        }
+      });
+      return { answered, correct, total: EXAM_DATA.questions.length };
+    }
+
+    function renderStageAndFruits() {
+      const currentQ = EXAM_DATA.questions[state.currentIndex];
+      const currentStage = currentQ.stage;
+      const stats = getStats();
+
+      elScoreProgressBadge.textContent = `Answered: ${stats.answered} / ${stats.total} • Correct: ${stats.correct}`;
+
+      document.querySelectorAll(".stage-tab-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.stage) === currentStage);
+      });
+
+      const stageQuestions = EXAM_DATA.questions.filter(q => q.stage === currentStage);
+      elStageFruitsRow.innerHTML = "";
+
+      // Botanical growth progression per stage
+      const stageGrowthIcons = {
+        0: { idle: "🌰", done: "🌱" },
+        1: { idle: "🌱", done: "🌿" },
+        2: { idle: "🌿", done: "🌷" },
+        3: { idle: "🌷", done: "🍎" },
+        4: { idle: "👑", done: "🌺" }
+      };
+      const stageIconSet = stageGrowthIcons[FEED.stages[currentStage].boss ? 4 : currentStage % 4] || { idle: "🌰", done: "🌱" };
+
+      stageQuestions.forEach(q => {
+        const qIdx = EXAM_DATA.questions.findIndex(item => item.id === q.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "fruit-node";
+
+        const userAns = state.answers[q.id];
+        let icon = stageIconSet.idle;
+
+        if (userAns !== undefined) {
+          if (userAns === q.answer) {
+            btn.classList.add("answered-correct");
+            icon = stageIconSet.done;
+          } else {
+            btn.classList.add("answered-wrong");
+            icon = "🍂";
+          }
+        } else if (state.skipped[q.id]) {
+          btn.classList.add("skipped");
+          icon = "⏭";
+        }
+
+        if (qIdx === state.currentIndex) btn.classList.add("active");
+
+        btn.innerHTML = `<span class="f-num">Q${q.id}</span><span class="f-icon">${icon}</span>`;
+        btn.addEventListener("click", () => {
+          SoundFX.click();
+          state.currentIndex = qIdx;
+          renderGame();
+        });
+        elStageFruitsRow.appendChild(btn);
+      });
+    }
+
+    function applyBlankColorStyling(el, blankId, isActiveTarget) {
+      const palette = Object.values(BLANK_COLORS)[blankId % Object.keys(BLANK_COLORS).length] || { bg: "#fef3c7", border: "#d97706", text: "#92400e" };
+      el.style.backgroundColor = palette.bg;
+      el.style.borderColor = palette.border;
+      el.style.color = palette.text;
+      el.classList.toggle("is-active-blank", Boolean(isActiveTarget));
+    }
+
+    function renderPassage(question) {
+      if (!question.passageId || !EXAM_DATA.passages[question.passageId]) {
+        elWorkspaceGrid.classList.remove("has-passage");
+        elPassagePanel.style.display = "none";
+        return;
+      }
+
+      const passage = EXAM_DATA.passages[question.passageId];
+      elWorkspaceGrid.classList.add("has-passage");
+      elPassagePanel.style.display = "flex";
+      elPassageLabel.textContent = passage.label;
+      elPassageScrollBox.innerHTML = `<div class="passage-title">${passage.title}</div>` + passage.html;
+
+      // Show ONLY the active question's blank number as a bright color-matched badge
+      elPassageScrollBox.querySelectorAll(".blank-sync-badge").forEach(badge => {
+        const bId = Number(badge.dataset.blank);
+        const isCurrent = bId === question.id;
+
+        if (isCurrent) {
+          applyBlankColorStyling(badge, bId, true);
+          const ansIdx = state.answers[bId];
+          if (ansIdx !== undefined) {
+            const qObj = EXAM_DATA.questions.find(item => item.id === bId);
+            const cleanWord = qObj ? qObj.options[ansIdx].replace(/<[^>]+>/g, "") : "";
+            badge.textContent = `(${badge.dataset.no}) ${LETTERS[ansIdx]}. ${cleanWord}`;
+          } else {
+            badge.textContent = `(${badge.dataset.no}) ______`;
+          }
+        } else {
+          badge.className = "blank-clean-placeholder";
+          badge.removeAttribute("style");
+          const ansIdx = state.answers[bId];
+          if (ansIdx !== undefined) {
+            const qObj = EXAM_DATA.questions.find(item => item.id === bId);
+            const cleanWord = qObj ? qObj.options[ansIdx].replace(/<[^>]+>/g, "") : "";
+            badge.textContent = cleanWord;
+          } else {
+            badge.textContent = "______";
+          }
+        }
+      });
+
+      const isAnswered = state.answers[question.id] !== undefined;
+
+      // Immediately highlight evidence keyword/sentence when answered and auto-scroll to it
+      if (isAnswered) {
+        let targetEl = null;
+        elPassageScrollBox.querySelectorAll(".evidence-span").forEach(span => {
+          const evIds = (span.dataset.ev || "").split(",").map(Number);
+          if (evIds.includes(question.id)) {
+            span.classList.add("lit");
+            if (!targetEl) targetEl = span;
+          }
+        });
+        if (targetEl) {
+          setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 60);
+        }
+      } else if (question.blankNum) {
+        const activeBlank = elPassageScrollBox.querySelector(`.blank-sync-badge[data-blank="${question.blankNum}"]`);
+        if (activeBlank) {
+          setTimeout(() => {
+            activeBlank.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 60);
+        }
+      } else {
+        // Scroll to synchronized keyword if present (e.g., Q31 famous, Q35 delicious)
+        const activeKw = elPassageScrollBox.querySelector(`.sync-keyword[data-kw="${question.id}"]`);
+        if (activeKw) {
+          setTimeout(() => {
+            activeKw.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 60);
+        }
+      }
+    }
+
+    function renderQuestion(question) {
+      elQInstruction.textContent = question.instruction;
+      const stageInfo = FEED.stages[question.stage];
+    elQNumberBadge.textContent = stageInfo.boss ? `👑 BOSS • Question ${question.id}` : `${stageInfo.name} • Question ${question.id}`;
+
+      elQText.innerHTML = question.text;
+
+      // Match blank badge color in question stem to the reading panel blank
+      elQText.querySelectorAll(".q-blank-pill").forEach(pill => {
+        const bId = Number(pill.dataset.blank);
+        pill.style.display = "inline-block";
+        pill.style.padding = "2px 12px";
+        pill.style.borderRadius = "10px";
+        pill.style.border = "3px solid transparent";
+        pill.style.fontWeight = "900";
+        applyBlankColorStyling(pill, bId, false);
+      });
+
+      const userAns = state.answers[question.id];
+      const isAnswered = userAns !== undefined;
+
+      // Q17: Highlight time-order clues ONLY after answering
+      elQText.querySelectorAll(".q17-clue").forEach(el => {
+        el.classList.toggle("clue-word", isAnswered);
+      });
+
+      elBtnDoLater.style.display = isAnswered ? "none" : "inline-flex";
+
+      elOptionsList.innerHTML = "";
+      elOptionsList.classList.toggle("grid-2x2", Boolean(question.isGrid2x2));
+
+      question.options.forEach((optHtml, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-card";
+
+        if (isAnswered) {
+          if (idx === question.answer) btn.classList.add("opt-correct");
+          else if (idx === userAns) btn.classList.add("opt-wrong");
+        }
+
+        btn.innerHTML = `
+          <span class="option-letter">${LETTERS[idx]}</span>
+          <span class="option-text">${optHtml}</span>
+        `;
+
+        btn.addEventListener("click", () => {
+          const prevStageDone = EXAM_DATA.questions
+            .filter(item => item.stage === question.stage)
+            .every(item => state.answers[item.id] !== undefined);
+
+          state.answers[question.id] = idx;
+          delete state.skipped[question.id];
+
+          const nowStageDone = EXAM_DATA.questions
+            .filter(item => item.stage === question.stage)
+            .every(item => state.answers[item.id] !== undefined);
+
+          if (idx === question.answer) {
+            if (!prevStageDone && nowStageDone) SoundFX.stageClear();
+            else SoundFX.correct();
+          } else {
+            SoundFX.wrong();
+          }
+          renderGame();
+        });
+
+        elOptionsList.appendChild(btn);
+      });
+
+      if (isAnswered) {
+        const isRight = userAns === question.answer;
+        elFeedbackBox.style.display = "block";
+        elFeedbackBox.className = "feedback-box " + (isRight ? "is-correct" : "is-wrong");
+        elFeedbackBox.innerHTML = `
+          <div class="feedback-title">
+            ${isRight
+              ? `✅ Correct! (${LETTERS[question.answer]})`
+              : `❌ Incorrect — You chose ${LETTERS[userAns]}. Correct answer: ${LETTERS[question.answer]}`}
+          </div>
+          <div>${question.reason}</div>
+        `;
+      } else {
+        elFeedbackBox.style.display = "none";
+      }
+
+      elBtnPrevQ.disabled = state.currentIndex === 0;
+      elBtnNextQ.disabled = state.currentIndex === EXAM_DATA.questions.length - 1;
+    }
+
+    const SAVE_KEY = 'gs-garden:' + FEED.sig;
+  let handedIn = false;
+  function keep() {
+    if (!META.revision || handedIn) return;
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ answers: state.answers, skipped: state.skipped, currentIndex: state.currentIndex, used: Date.now() - state.startTime })); } catch (e) {}
+  }
+  function resumeOrStart() {
+    if (handedIn) return startFreshSession();
+    if (state.startTime && Object.keys(state.answers).length) { FEED.resume(); return setScreen("game"); }
+    let d = null;
+    if (META.revision) try { d = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) {}
+    startFreshSession();
+    if (d) { Object.assign(state, { answers: d.answers, skipped: d.skipped, currentIndex: d.currentIndex, startTime: Date.now() - d.used }); renderGame(); }
+  }
+
+  function renderGame() {
+    keep();
+      const currentQ = EXAM_DATA.questions[state.currentIndex];
+      renderStageAndFruits();
+      renderPassage(currentQ);
+      renderQuestion(currentQ);
+    }
+
+    function formatElapsed(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const mins = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const secs = String(totalSec % 60).padStart(2, "0");
+      return `${mins}:${secs}`;
+    }
+
+    function renderSummary() {
+    handedIn = true;
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+    FEED.report(n => state.answers[n] === EXAM_DATA.questions[n - 1].answer, Math.round((Date.now() - state.startTime) / 1000));
+      SoundFX.victory();
+      const stats = getStats();
+      const wrongOrEmpty = stats.total - stats.correct;
+      const grade10 = ((stats.correct / stats.total) * 10).toFixed(2);
+      const elapsed = state.startTime ? formatElapsed(Date.now() - state.startTime) : "00:00";
+
+      document.getElementById("sumCorrect").textContent = `${stats.correct} / ${stats.total}`;
+      document.getElementById("sumWrong").textContent = `${wrongOrEmpty}`;
+      document.getElementById("sumGrade").textContent = grade10;
+      document.getElementById("sumTime").textContent = elapsed;
+
+      // Topics to Review summary
+      const weakTopics = new Set();
+      EXAM_DATA.questions.forEach(q => {
+        if (state.answers[q.id] !== q.answer) {
+          weakTopics.add(q.topic);
+        }
+      });
+
+      const bannerEl = document.getElementById("topicsReviewBanner");
+      if (weakTopics.size === 0) {
+        bannerEl.innerHTML = `<strong>🌟 Topics to Review:</strong> None! Perfect score across all grammar, vocabulary, and reading skills!`;
+      } else {
+        bannerEl.innerHTML = `<strong>📚 Topics to Review (${weakTopics.size}):</strong> ${Array.from(weakTopics).join(" • ")}`;
+      }
+
+      const listEl = document.getElementById("summaryReviewList");
+      listEl.innerHTML = "<h3 style='font-size:22px; margin-bottom:14px; color:var(--accent-sun-gold);'>📋 Question-by-Question Review (Click any item to inspect):</h3>";
+
+      EXAM_DATA.questions.forEach((q, idx) => {
+        const uAns = state.answers[q.id];
+        const isRight = uAns === q.answer;
+        const row = document.createElement("div");
+        row.style.padding = "12px 16px";
+        row.style.marginBottom = "10px";
+        row.style.borderRadius = "12px";
+        row.style.background = isRight ? "rgba(6, 214, 160, 0.16)" : "rgba(230, 57, 70, 0.16)";
+        row.style.border = `1.5px solid ${isRight ? "var(--accent-emerald)" : "var(--accent-crimson)"}`;
+        row.style.color = "var(--text-main)";
+        row.style.cursor = "pointer";
+        row.innerHTML = `
+          <strong style="font-size:20px;">Q${q.id} (${q.topic}):</strong> ${isRight ? "✅ Correct" : `❌ Wrong (Your choice: ${uAns !== undefined ? LETTERS[uAns] : "Unanswered"} • Correct: ${LETTERS[q.answer]})`}
+          <div style="font-size:18px; margin-top:6px; color:var(--text-muted);">${q.reason}</div>
+        `;
+        row.addEventListener("click", () => {
+          state.currentIndex = idx;
+          setScreen("game");
+        });
+        listEl.appendChild(row);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * EVENT LISTENERS & LEAVE WARNINGS
+     * =========================================================================
+     */
+    function startFreshSession() {
+    handedIn = false;
+    FEED.begin();
+      state = {
+        screen: "game",
+        currentIndex: 0,
+        answers: {},
+        skipped: {},
+        startTime: Date.now()
+      };
+      setScreen("game");
+    }
+
+    document.getElementById("btnStartGame").addEventListener("click", () => {
+      SoundFX.correct();
+      resumeOrStart();
+    });
+
+    // Free Stage Switcher
+    const STAGE_ICONS = ['🌱', '🌿', '🌷', '🍎'], STAGE_GROW = ['🌰 → 🌱', '🌱 → 🌿', '🌿 → 🌷', '🌷 → 🍎'];
+  const stageIcon = (s) => s.boss ? '👑' : STAGE_ICONS[s.i % 4];
+  elStageTabsRow.innerHTML = FEED.stages.map(s => `<button type="button" class="stage-tab-btn${s.boss ? ' boss-tab' : ''}" data-stage="${s.i}">${stageIcon(s)} ${s.name} (${META.revision ? s.size : s.range})</button>`).join('');
+  document.getElementById('stagePreview').innerHTML = FEED.stages.map(s => `<div class="stage-preview-item${s.boss ? ' boss-item' : ''}"><span class="emoji">${s.boss ? '👑 → 🌺' : STAGE_GROW[s.i % 4]}</span><h3>${s.name} (${META.revision ? s.size + ' questions' : 'Q' + s.range})</h3><p>${s.topics}</p></div>`).join('');
+  document.querySelectorAll('.feed-title').forEach(e => e.textContent = FEED.title);
+  document.querySelectorAll('.feed-n').forEach(e => e.textContent = EXAM_DATA.questions.length);
+  document.getElementById('scoreProgressBadge').textContent = `Answered: 0 / ${EXAM_DATA.questions.length} • Correct: 0`;
+
+  elStageTabsRow.addEventListener("click", (e) => {
+      const btn = e.target.closest(".stage-tab-btn");
+      if (!btn) return;
+      SoundFX.click();
+      const targetStage = Number(btn.dataset.stage);
+      const firstInStage = EXAM_DATA.questions.findIndex(q => q.stage === targetStage);
+      if (firstInStage !== -1) {
+        state.currentIndex = firstInStage;
+        renderGame();
+      }
+    });
+
+    // Do Later / Pick Another
+    elBtnDoLater.addEventListener("click", () => {
+      SoundFX.click();
+      const currentQ = EXAM_DATA.questions[state.currentIndex];
+      state.skipped[currentQ.id] = true;
+
+      const total = EXAM_DATA.questions.length;
+      for (let offset = 1; offset <= total; offset++) {
+        const candidateIdx = (state.currentIndex + offset) % total;
+        const candidateQ = EXAM_DATA.questions[candidateIdx];
+        if (state.answers[candidateQ.id] === undefined) {
+          state.currentIndex = candidateIdx;
+          renderGame();
+          return;
+        }
+      }
+      renderGame();
+    });
+
+    elBtnPrevQ.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        SoundFX.click();
+        state.currentIndex--;
+        renderGame();
+      }
+    });
+
+    elBtnNextQ.addEventListener("click", () => {
+      if (state.currentIndex < EXAM_DATA.questions.length - 1) {
+        SoundFX.click();
+        state.currentIndex++;
+        renderGame();
+      }
+    });
+
+    elBtnToggleSfx.addEventListener("click", () => {
+      const on = SoundFX.toggle();
+      elBtnToggleSfx.textContent = on ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+      elBtnToggleSfx.classList.toggle("muted", !on);
+      if (on) SoundFX.click();
+    });
+
+    // Leave warning when clicking HOME
+    elBtnHome.addEventListener("click", () => {
+      SoundFX.click();
+      if (state.screen === "start") return;
+      if (state.screen === "game") {
+        openModal({
+          title: "⚠️ Leave Knowledge Garden?",
+          message: "Are you sure you want to return to the Start screen? Your answers are kept until you finish.",
+          buttons: [
+            { label: "Stay in Garden", className: "btn-nav" },
+            {
+              label: "Leave to Start",
+              className: "btn-home",
+              onClick: () => setScreen("start")
+            }
+          ]
+        });
+      } else {
+        setScreen("start");
+      }
+    });
+
+    // Finish & View Results confirmation
+    elBtnFinishGame.addEventListener("click", () => {
+      SoundFX.click();
+      const stats = getStats();
+      const remaining = stats.total - stats.answered;
+      openModal({
+        title: "🌻 Finish & View Results?",
+        message: remaining > 0
+          ? `You have answered ${stats.answered} of ${stats.total} questions (${remaining} unanswered). Do you want to finish now?`
+          : `Wonderful! You have answered all ${stats.total} questions. View your final harvest results?`,
+        buttons: [
+          { label: "Keep Playing", className: "btn-nav" },
+          {
+            label: "View Results",
+            className: "btn-finish",
+            onClick: () => setScreen("summary")
+          }
+        ]
+      });
+    });
+
+    document.getElementById("btnBackToStart").addEventListener("click", () => {
+      SoundFX.click();
+      setScreen("start");
+    });
+
+    document.getElementById("btnPlayAgainEnd").addEventListener("click", () => {
+      SoundFX.correct();
+      startFreshSession();
+    });
+
+    // Mobile Passage Controls
+    elBtnToggleExpand.addEventListener("click", () => {
+      const expanded = elPassageScrollBox.classList.toggle("expanded");
+      elBtnToggleExpand.textContent = expanded ? "⤡ Collapse" : "⤢ Expand";
+    });
+
+    elBtnScrollToQ.addEventListener("click", () => {
+      elQuestionPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Browser Tab Close / Reload Warning while playing
+    window.addEventListener("beforeunload", (e) => {
+      if (state.screen === "game" && Object.keys(state.answers).length > 0) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+  
+    /* ===== PBC-dethi: móc chung để module giao diện đề thi (ui.js) điều khiển trò này ===== */
+    window.PBC_HOOK = {
+      n: () => EXAM_DATA.questions.length,
+      done: i => state.answers[EXAM_DATA.questions[i].id] !== undefined,
+      cur: () => state.currentIndex,
+      go: i => { state.currentIndex = i; setScreen("game"); },
+      finish: () => setScreen("summary"),
+      next: "#btnNextQ", submit: "#btnFinishGame"
+    };
+  </script>
+</body>
+</html>

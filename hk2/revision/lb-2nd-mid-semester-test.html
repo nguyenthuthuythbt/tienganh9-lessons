@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LB - 2nd Mid-Semester Test – Grade 9</title>
+<style>
+:root{
+  --bg:#070b1f; --card:#101a3e; --deck:#173560;
+  --cyan:#45c8c8; --magenta:#f08a24; --gold:#ffc233; --green:#4cc98a; --red:#e8564a; --purple:#8a6bbf;
+  --text:#ffffff; --dim:#c3d3e6;
+  --pad-a:#c24e36; --pad-b:#1c7fa6; --pad-c:#8a6bbf; --pad-d:#c98512;
+  --font:'Segoe UI','Nunito',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:12px;overflow-x:hidden;
+  background-image:radial-gradient(circle at 90% 9%,#ffc233 0 46px,rgba(255,160,30,.45) 60px,transparent 170px),radial-gradient(ellipse at 50% 108%,rgba(240,138,36,.45),transparent 55%),linear-gradient(#070b1f,#14286b 45%,#0f5c78);background-attachment:fixed}
+.app{width:100%;max-width:960px;background:rgba(16,26,62,.95);border:2px solid rgba(69,200,200,.3);border-radius:28px;box-shadow:0 0 36px rgba(69,200,200,.18),0 0 24px rgba(240,138,36,.14);padding:24px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid rgba(255,255,255,.09)}
+.brand{display:flex;align-items:center;gap:14px}
+.vinyl{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,#333 25%,#111 65%,#222 70%);border:3px solid var(--cyan);display:flex;align-items:center;justify-content:center;animation:spin 3s linear infinite paused}
+.vinyl::after{content:'';width:14px;height:14px;border-radius:50%;background:var(--magenta)}
+.vinyl.playing{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.title{font-size:1.8rem;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;background:linear-gradient(90deg,var(--cyan),var(--magenta),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:.85rem;color:var(--dim);font-weight:600}
+.ctrls{display:flex;gap:10px;align-items:center}
+.btn-icon{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;padding:9px 16px;border-radius:14px;cursor:pointer;font-weight:700;font-size:.95rem;display:flex;gap:8px;align-items:center;transition:.2s}
+.btn-icon:hover{background:rgba(69,200,200,.22);border-color:var(--cyan);transform:translateY(-2px)}
+.eq{display:flex;align-items:flex-end;gap:4px;height:26px}
+.eq i{width:5px;height:20%;background:var(--cyan);border-radius:3px}
+.eq.on i{animation:eqb .5s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.3s}.eq i:nth-child(3){animation-delay:.15s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.25s}
+@keyframes eqb{0%{height:15%}100%{height:100%;background:var(--magenta)}}
+.screen{display:none}.screen.active{display:block}
+.start{text-align:center;padding:16px 8px}
+.badge{display:inline-block;background:rgba(69,200,200,.14);color:var(--cyan);padding:8px 20px;border-radius:20px;font-weight:800;font-size:.9rem;margin-bottom:14px;border:1px solid rgba(69,200,200,.4);text-transform:uppercase;letter-spacing:1px}
+.start h2{font-size:2.3rem;font-weight:800;margin-bottom:10px}
+.start p.lead{color:var(--dim);font-size:1.1rem;line-height:1.5;max-width:700px;margin:0 auto 24px}
+.fg{max-width:440px;margin:0 auto 18px;text-align:left}
+.fg label{display:block;margin-bottom:7px;font-weight:700;color:var(--cyan);font-size:.9rem;text-transform:uppercase;letter-spacing:.5px}
+.fg input{width:100%;padding:13px 17px;background:rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.2);border-radius:14px;color:#fff;font-size:1.15rem;outline:none;-webkit-user-select:text;user-select:text}
+.fg input:focus{border-color:var(--cyan);box-shadow:0 0 14px rgba(69,200,200,.35)}
+.lvls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:24px 0;text-align:left}
+.lvl{background:rgba(255,255,255,.04);padding:13px 17px;border-radius:16px;border:1px solid rgba(255,255,255,.1)}
+.lvl:hover{border-color:var(--gold)}
+.lvl h4{color:var(--gold);font-size:1rem;margin-bottom:3px}.lvl p{color:var(--dim);font-size:.85rem}
+.btn-primary{background:linear-gradient(45deg,var(--magenta),#c24e36);color:#fff;border:0;padding:17px 46px;font-size:1.25rem;font-weight:900;border-radius:50px;cursor:pointer;box-shadow:0 0 22px rgba(240,138,36,.5);transition:.2s;text-transform:uppercase;letter-spacing:1.4px}
+.btn-primary:hover{transform:scale(1.05)}
+.btn-secondary{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:16px 36px;font-size:1.15rem;font-weight:800;border-radius:50px;cursor:pointer}
+.btn-secondary:hover{background:rgba(255,255,255,.22)}
+.deck{display:flex;align-items:center;justify-content:space-between;background:var(--deck);border:2px solid rgba(255,255,255,.12);border-radius:20px;padding:12px 20px;margin-bottom:16px;gap:12px}
+.vinyl-lg{width:66px;height:66px;border-radius:50%;background:radial-gradient(circle,#222 20%,#111 60%,#000);border:4px solid var(--cyan);position:relative;animation:spin 2s linear infinite paused;flex-shrink:0}
+.vinyl-lg.playing{animation-play-state:running}
+.vinyl-lg::before{content:'';position:absolute;top:50%;left:50%;width:22px;height:22px;transform:translate(-50%,-50%);border-radius:50%;background:var(--magenta);border:2px solid #fff}
+.hud{display:flex;gap:22px;flex-wrap:wrap;justify-content:space-around;flex-grow:1}
+.hs{display:flex;flex-direction:column;align-items:center}
+.hl{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.hv{font-size:1.35rem;font-weight:900}.hv.c{color:var(--cyan)}.hv.g{color:var(--gold)}
+.combo{background:linear-gradient(45deg,var(--gold),#f59e42);color:#1a1200;padding:3px 14px;border-radius:20px;font-weight:900;font-size:.95rem;display:inline-block}
+.bar{height:10px;background:rgba(255,255,255,.1);border-radius:5px;margin-bottom:16px;overflow:hidden}
+.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--magenta));border-radius:5px;transition:width .3s}
+.pw{display:flex;gap:12px;justify-content:center;margin-bottom:16px}
+.btn-pw{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;padding:9px 18px;border-radius:14px;cursor:pointer;font-size:.95rem;font-weight:700;transition:.2s}
+.btn-pw:hover:not(:disabled){background:rgba(255,194,51,.22);border-color:var(--gold);color:var(--gold)}
+.btn-pw:disabled{opacity:.4;cursor:not-allowed}
+.qcard{background:rgba(255,255,255,.04);border:2px solid rgba(69,200,200,.3);border-radius:22px;padding:24px;margin-bottom:22px}
+.qcard.boss{border-color:var(--gold);background:radial-gradient(circle,rgba(240,138,36,.2),rgba(16,26,62,.95));box-shadow:0 0 24px rgba(255,194,51,.3)}
+.tag{display:inline-block;background:rgba(69,200,200,.18);color:var(--cyan);font-size:.88rem;font-weight:800;padding:6px 14px;border-radius:10px;margin-bottom:12px;text-transform:uppercase;border:1px solid rgba(69,200,200,.4)}
+.ins{font-size:1.12rem;color:var(--dim);background:rgba(69,200,200,.07);border-left:4px solid var(--cyan);padding:10px 14px;border-radius:8px;margin-bottom:14px;line-height:1.45}
+.passage{max-height:210px;overflow-y:auto;background:rgba(0,0,0,.3);border-radius:14px;padding:14px 16px;font-size:1.15rem;line-height:1.6;margin-bottom:14px;color:#e8e6ff;-webkit-user-select:text;user-select:text}
+.passage mark.pmk{background:var(--gold);color:#1a1200;font-weight:800;padding:1px 7px;border-radius:6px}
+.qtext{font-size:2.3rem;font-weight:800;line-height:1.45;word-break:break-word}
+.qtext u,.plabel u{text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:5px}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px}
+@media(max-width:680px){.pads{grid-template-columns:1fr}.qtext{font-size:1.7rem}.title{font-size:1.4rem}}
+.pad{display:flex;align-items:center;gap:16px;text-align:left;background:rgba(255,255,255,.05);border:3px solid rgba(255,255,255,.14);border-radius:20px;padding:16px 20px;color:#fff;cursor:pointer;transition:.15s;min-height:84px}
+.pad:hover:not(.disabled){background:rgba(255,255,255,.11);transform:translateY(-3px)}
+.pad .key{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-weight:900;flex-shrink:0;color:#fff}
+.pad.a .key{background:var(--pad-a)}.pad.b .key{background:var(--pad-b)}.pad.c .key{background:var(--pad-c)}.pad.d .key{background:var(--pad-d)}
+.plabel{font-size:1.55rem;font-weight:700;line-height:1.3}
+.pad.correct{background:rgba(74,222,128,.2)!important;border-color:var(--green)}
+.pad.wrong{background:rgba(251,113,133,.2)!important;border-color:var(--red)}
+.pad.disabled{cursor:default}.pad.eliminated{opacity:.2;pointer-events:none}
+.fb{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-radius:16px;font-size:1.12rem;font-weight:700;line-height:1.45}
+.fb.show{display:flex}.fb.ok{background:rgba(74,222,128,.14);border:2px solid var(--green)}.fb.no{background:rgba(251,113,133,.14);border:2px solid var(--red)}
+.fb small{font-weight:500;font-size:.95rem;display:block;margin-top:4px;color:#e8e6ff}
+.btn-next{background:linear-gradient(45deg,var(--cyan),#1c5f7e);color:#06222c;border:0;padding:12px 26px;border-radius:14px;font-size:1.1rem;font-weight:900;cursor:pointer}
+.summary{text-align:center}
+.rank{display:inline-block;font-size:1.1rem;font-weight:800;padding:8px 22px;border-radius:30px;background:rgba(255,194,51,.18);color:var(--gold);border:1px solid var(--gold);margin-bottom:12px}
+.summary h2{font-size:2.1rem;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.stat{background:rgba(255,255,255,.05);border-radius:16px;padding:14px;border:1px solid rgba(255,255,255,.1)}
+.stat .l{font-size:.8rem;color:var(--dim);text-transform:uppercase;font-weight:700}.stat .v{font-size:1.9rem;font-weight:900;color:var(--cyan)}
+.review{text-align:left;background:rgba(0,0,0,.33);border-radius:18px;padding:18px;margin-bottom:22px;max-height:340px;overflow-y:auto}
+.review h3{color:var(--gold);margin-bottom:12px;font-size:1.2rem}
+.rv-item{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:1.05rem}.rv-item:last-child{border:0}
+.rv-q{font-weight:700;margin-bottom:4px}.rv-yours{color:var(--red);font-size:.95rem}.rv-correct{color:var(--green);font-weight:700;font-size:.98rem}.rv-note{color:var(--dim);font-size:.92rem;font-style:italic;margin-top:2px}.rv-perfect{color:var(--green);font-weight:800;text-align:center;padding:12px}
+.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+u{color:#fcd34d;font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;background:rgba(252,211,77,.16);border-radius:4px;padding:0 2px}
+.evd{background:#fde047;color:#1c1400;font-weight:800;padding:1px 5px;border-radius:6px;box-shadow:0 0 0 3px rgba(253,224,71,.35)}
+.tgt-word{color:#f472b6;font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+:root{--nvb:rgba(255,255,255,.25);--nvbg:rgba(255,255,255,.06);--nvc:#e8e6ff;--nvdone:#1c7fa6;--nvdonec:#06222c;--nvskip:#ffc233;--nvcur:#fff}
+.navbox{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:12px 14px;margin-bottom:16px}
+.navh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;font-size:.85rem;color:var(--dim);margin-bottom:8px;font-weight:700}
+.lg{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin:0 4px 0 10px;border:2px solid var(--nvb);background:var(--nvbg)}.lg.done{background:var(--nvdone);border-color:var(--nvdone)}.lg.skip{border:2px dashed var(--nvskip)}
+.nvg{display:flex;flex-wrap:wrap;gap:6px}
+.nv{min-width:38px;height:38px;border-radius:10px;border:2px solid var(--nvb);background:var(--nvbg);color:var(--nvc);font-weight:800;cursor:pointer;font-family:inherit;font-size:.9rem}
+.nv:hover{border-color:var(--cyan)}.nv.done{background:var(--nvdone);color:var(--nvdonec);border-color:var(--nvdone)}.nv.skip{border-style:dashed;border-color:var(--nvskip);color:var(--nvskip)}.nv.cur{box-shadow:0 0 0 3px var(--nvcur)}
+.ctl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+.notice{display:flex;justify-content:center;background:rgba(0,0,0,.25);border-radius:14px;padding:12px;margin-bottom:12px}
+.rules{background:rgba(0,0,0,.3);border:1px dashed rgba(255,194,51,.6);border-radius:14px;padding:12px 16px;margin:0 auto 18px;max-width:700px;color:#f6e7b4;font-size:.95rem;line-height:1.5;text-align:left}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(16,26,62,.97);border:1px solid var(--gold);color:var(--gold);padding:10px 22px;border-radius:30px;font-weight:700;z-index:99;display:none}
+.btn-pw.sub{border-color:var(--magenta)}.btn-pw.pulse{animation:pulseS 1s infinite alternate}@keyframes pulseS{to{box-shadow:0 0 16px var(--magenta)}}
+.timebox.low .hv{color:var(--red)}
+.pad.locked-pick{outline:3px solid #fff}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="vinyl" id="topVinyl"></div>
+      <div><div class="title" id="gTitle"></div><div class="sub" id="gSub"></div></div></div>
+    <div class="ctrls">
+      <div class="eq" id="eq"><i></i><i></i><i></i><i></i><i></i></div>
+      <button class="btn-icon" id="btnAudio"><span id="aIcon">🔊</span> <span id="aText">SOUND: ON</span></button>
+      <button class="btn-icon" id="btnHome">🏠 HOME</button>
+    </div>
+  </header>
+
+  <div id="screenStart" class="screen active"><div class="start">
+    <span class="badge" id="sBadge"></span>
+    <h2 id="sTitle"></h2>
+    <p class="lead" id="sLead"></p>
+    <form id="form">
+      <input type="hidden" id="stName"><input type="hidden" id="stClass">
+      <div class="lvls" id="lvlCards"></div>
+      <div class="rules" id="rules"></div>
+      <button class="btn-primary" type="button" id="btnStart">▶ START GAME</button>
+    </form>
+  </div></div>
+
+  <div id="screenGame" class="screen">
+    <div class="deck"><div class="vinyl-lg" id="deckVinyl"></div>
+      <div class="hud">
+        <div class="hs"><span class="hl">DJ Player</span><span class="hv c" id="hPlayer"></span></div>
+        <div class="hs"><span class="hl">Level</span><span class="hv g" id="hLevel"></span></div>
+        <div class="hs"><span class="hl">Score</span><span class="hv" id="hScore">0</span></div>
+        <div class="hs"><span class="hl">Combo</span><span class="combo" id="hCombo">x0 COMBO</span></div>
+        <div class="hs"><span class="hl">Answered</span><span class="hv" id="hAns"></span></div>
+        <div class="hs timebox" id="timeBox"><span class="hl">Time left</span><span class="hv" id="hTime"></span></div>
+      </div></div>
+    <div class="bar"><div id="bar"></div></div>
+    <div class="pw">
+      <button class="btn-pw" id="pw5050">🎧 50:50 Scratch (<span id="c5050">1</span>)</button>
+      <button class="btn-pw" id="pwTime">⏳ +2 min (<span id="cTime">1</span>)</button>
+      <button class="btn-pw" id="pw2x">⚡ 2X Boost (<span id="c2x">1</span>)</button>
+      <button class="btn-pw sub" id="btnSubmit">📤 Submit (Nộp bài)</button>
+    </div>
+    <div class="navbox"><div class="navh"><span>🎛 Track list – jump to any question, any time</span><span><i class="lg done"></i>Answered (locked)<i class="lg skip"></i>Skipped<i class="lg"></i>Not done</span></div><div class="nvg" id="nav"></div></div>
+    <div class="qcard" id="qcard">
+      <span class="tag" id="qTag"></span>
+      <div class="ins" id="qIns"></div>
+      <div class="notice" id="qNotice" style="display:none"></div>
+      <div class="passage" id="qPassage" style="display:none"></div>
+      <div class="qtext" id="qText"></div>
+    </div>
+    <div class="pads" id="pads"></div>
+    <div class="fb" id="fb"><span id="fbText"></span></div>
+    <div class="ctl"><button class="btn-secondary" id="btnPrev">◀ Previous</button><button class="btn-next" id="btnSkip">Skip ↷</button></div>
+  </div>
+
+  <div id="screenSummary" class="screen"><div class="summary">
+    <span class="rank" id="rank"></span>
+    <h2 id="sumTitle"></h2>
+    <div class="stats">
+      <div class="stat"><div class="l">Total Score</div><div class="v" id="sScore"></div></div>
+      <div class="stat"><div class="l">Correct</div><div class="v" id="sOk"></div></div>
+      <div class="stat"><div class="l">Not answered</div><div class="v" id="sUn"></div></div>
+      <div class="stat"><div class="l">Accuracy</div><div class="v" id="sAcc"></div></div>
+      <div class="stat"><div class="l">Max Combo</div><div class="v" id="sCombo"></div></div>
+      <div class="stat"><div class="l">Time Spent</div><div class="v" id="sTime"></div></div>
+    </div>
+    <div class="review"><h3>📚 KIẾN THỨC CẦN ÔN LẠI (Knowledge to Review)</h3><div id="reviewList"></div></div>
+    <div class="actions"><button class="btn-primary" id="btnReplay">🔄 REPLAY (CHƠI LẠI)</button><button class="btn-secondary" id="btnHome2">🏠 HOME (TRANG CHỦ)</button></div>
+  </div></div>
+</div>
+
+<script type="application/json" id="game-data">{"meta": {"title": "LB - 2nd Mid-Semester Test – Grade 9", "school": "LB", "schoolCode": "LB", "grade": 9, "gradeLabel": "Grade 9", "term": "GKII", "totalMinutes": 45, "askStudentInfo": false, "lead": "LB - 2nd Mid-Semester Test – 40 questions in 45 minutes. Do the questions in any order, skip and come back!", "levels": [{"id": 1, "name": "Level 1: Sounds, Words & Grammar", "desc": "Questions 1-12"}, {"id": 2, "name": "Level 2: Notices, Texts & Cloze", "desc": "Questions 13-24"}, {"id": 3, "name": "Level 3: Meaning, Cues & Signs", "desc": "Questions 25-30"}, {"id": 4, "name": "Level 4: BOSS – Reading", "desc": "Questions 31-40", "boss": true}], "pageTitle": "LB - 2nd Mid-Semester Test – Grade 9", "subtitle": "LB - 2nd Mid-Semester Test • Grade 9", "badge": "LB - 2ND MID-SEMESTER TEST • GRADE 9", "reportName": "LB - 2nd Mid-Semester Test", "revision": false, "shuffleOptions": true}, "questions": [{"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "options": ["<u>e<\/u>stablish", "<u>e<\/u>xchange", "<u>e<\/u>stimate", "<u>e<\/u>xcursion"], "correct": 2, "explanation": "'e' in estimate is /e/; in the others it is /ɪ/.", "tag": "PRONUNCIATION", "question": "Question 1."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "options": ["<u>s<\/u>mooth", "i<u>s<\/u>land", "<u>s<\/u>etting", "<u>s<\/u>upport"], "correct": 1, "explanation": "'s' in island is silent; in the others it is /s/.", "tag": "PRONUNCIATION", "question": "Question 2."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "options": ["contestant", "personal", "ambitious", "performance"], "correct": 1, "explanation": "personal is stressed on syllable 1; the others on syllable 2.", "tag": "WORD STRESS", "question": "Question 3."}, {"level": 1, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "options": ["photographic", "information", "facility", "unimportant"], "correct": 2, "explanation": "facility is stressed on syllable 2; the others on syllable 3.", "tag": "WORD STRESS", "question": "Question 4."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["awareness", "habitat", "tourism", "species"], "correct": 1, "explanation": "habitat = the natural home of plants and animals.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 5. The national park forms the ________ for many rare plants and animals around the world."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["online programmes", "holidaymakers", "events", "travel apps"], "correct": 3, "explanation": "travel apps help you book tickets and hotels.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 6. Nowadays, going abroad is convenient as visitors have ____________ to book flight tickets and accommodation."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["was meeting/ went", "was meeting/ was going", "met/ was going", "met/ went"], "correct": 2, "explanation": "Past simple (short action) + past continuous (longer action).", "tag": "VOCABULARY & GRAMMAR", "question": "Question 7. She ___________ an old friend while she ________ around the square."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["bilingual", "first", "official", "various"], "correct": 0, "explanation": "bilingual = can speak two languages.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 8. She is the only __________ student in the class, so she’s trying to explain everything to the foreign friends."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["would meet", "will meet", "can see", "met"], "correct": 0, "explanation": "wish + would + V for the future.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 9. Ms. Huong wishes she _________ her college friends next month."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["has seen - has graduated", "saw - graduated", "haven’t seen– graduated", "hasn’t seen – graduated"], "correct": 3, "explanation": "Present perfect + since + past simple.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 10. Mr. Pine _____________ his relatives since he __________."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["No, I couldn’t do it.", "Thank you. I’ll try my best.", "Sure. Welcome to the competition.", "Great! I am the best."], "correct": 1, "explanation": "\"Break a leg!\" = good luck: thank the speaker.", "tag": "COMMUNICATION", "question": "Question 11. Mai and Cuong are in their classroom.<br>- Mai: “I know you are going to compete in National Competition. Break a leg!”<br>- Cuong: “_____________.”"}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["whose", "which", "who", "whom"], "correct": 0, "explanation": "whose paintings = the paintings of the artist.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 12. The artist ____ paintings are displayed in the gallery is very famous."}, {"level": 2, "instruction": "Read the following instructions and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.", "options": ["above", "on", "with", "over"], "correct": 2, "explanation": "keep your valuables with you.", "tag": "CLOZE", "question": "Question 13. Choose the best option for blank (13).", "passage": "TRAVEL TIPS: HOW TO KEEP THINGS SAFE\n1. Always keep your valuables (13) ______ you when using public transportation.\n2. Avoid carrying too much cash. Instead, use (14) ______ credit card or digital payments whenever possible.\n3. Be careful in crowded places, as pickpockets often target (15) ______.\n4. If you lose your passport, contact the local embassy or (16) ______ for help.", "highlight": "(13)"}, {"level": 2, "instruction": "Read the following instructions and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.", "options": ["an", "a", "the", "Ø"], "correct": 1, "explanation": "a credit card (singular, consonant sound).", "tag": "CLOZE", "question": "Question 14. Choose the best option for blank (14).", "passage": "TRAVEL TIPS: HOW TO KEEP THINGS SAFE\n1. Always keep your valuables (13) ______ you when using public transportation.\n2. Avoid carrying too much cash. Instead, use (14) ______ credit card or digital payments whenever possible.\n3. Be careful in crowded places, as pickpockets often target (15) ______.\n4. If you lose your passport, contact the local embassy or (16) ______ for help.", "highlight": "(14)"}, {"level": 2, "instruction": "Read the following instructions and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.", "options": ["tourists", "families", "police", "workers"], "correct": 0, "explanation": "Pickpockets often target tourists.", "tag": "CLOZE", "question": "Question 15. Choose the best option for blank (15).", "passage": "TRAVEL TIPS: HOW TO KEEP THINGS SAFE\n1. Always keep your valuables (13) ______ you when using public transportation.\n2. Avoid carrying too much cash. Instead, use (14) ______ credit card or digital payments whenever possible.\n3. Be careful in crowded places, as pickpockets often target (15) ______.\n4. If you lose your passport, contact the local embassy or (16) ______ for help.", "highlight": "(15)"}, {"level": 2, "instruction": "Read the following instructions and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.", "options": ["airline", "travel agent", "stranger", "bank"], "correct": 1, "explanation": "a travel agent can help travellers.", "tag": "CLOZE", "question": "Question 16. Choose the best option for blank (16).", "passage": "TRAVEL TIPS: HOW TO KEEP THINGS SAFE\n1. Always keep your valuables (13) ______ you when using public transportation.\n2. Avoid carrying too much cash. Instead, use (14) ______ credit card or digital payments whenever possible.\n3. Be careful in crowded places, as pickpockets often target (15) ______.\n4. If you lose your passport, contact the local embassy or (16) ______ for help.", "highlight": "(16)"}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["b – a – c", "c – a – b", "a – c – b", "c – b – a"], "correct": 1, "explanation": "At first, greeting (c) → the waiter spoke fast (a) → asked him to repeat (b).", "tag": "TEXT ORDER", "question": "Question 17. Put the sentences (a-c) in the correct order, then fill in the blank to make a logical text.<br><br>Last weekend, I had my first experience ordering food in English at an international restaurant. I was excited to practice my speaking skills, but things didn’t go as smoothly as I expected.<br>[ ___ ]<br>a. The waiter spoke quickly, and I struggled to understand his accent and the names of the dishes.<br>b. I had to ask him to repeat several times, but I still wasn’t sure what I had ordered.<br>c. At first, I confidently greeted him and tried to say my order in English.", "passage": "Last weekend, I had my first experience ordering food in English at an international restaurant. I was excited to practice my speaking skills, but things didn’t go as smoothly as I expected. ______.\na. The waiter spoke quickly, and I struggled to understand his accent and the names of the dishes.\nb. I had to ask him to repeat several times, but I still wasn’t sure what I had ordered.\nc. At first, I confidently greeted him and tried to say my order in English.", "evidence": ["At first, I confidently greeted him and tried to say my order in English.", "The waiter spoke quickly, and I struggled to understand his accent and the names of the dishes.", "I had to ask him to repeat several times, but I still wasn’t sure what I had ordered."]}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["In the end, I received my food, but it was completely different from what I had expected.", "I decided never to order food in English again and just pointed at the menu next time.", "Frustrated, I left the restaurant without eating anything.", "I quickly switched to my native language and cried for help."], "correct": 0, "explanation": "He wasn't sure what he ordered, so the food was different.", "tag": "TEXT ENDING", "question": "Question 18. Choose the sentence that can end the text (in Question 17) most appropriately.", "passage": "Last weekend, I had my first experience ordering food in English at an international restaurant. I was excited to practice my speaking skills, but things didn’t go as smoothly as I expected. ______.\na. The waiter spoke quickly, and I struggled to understand his accent and the names of the dishes.\nb. I had to ask him to repeat several times, but I still wasn’t sure what I had ordered.\nc. At first, I confidently greeted him and tried to say my order in English.", "evidence": ["I had to ask him to repeat several times, but I still wasn’t sure what I had ordered."]}, {"level": 2, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.", "options": ["offer", "destroy", "harm", "break"], "correct": 0, "explanation": "package tours offer a complete travel experience.", "tag": "CLOZE", "question": "Question 19. Choose the best option for blank (19).", "passage": "Traveling is an exciting experience, but planning a trip can be stressful. That is why many people choose package tours, which (19) _______ a complete travel experience without the hassle of organizing everything on their own. A package tour usually includes transportation, accommodation, meals, and guided activities. This type of travel has several advantages.\nFirst, convenience is one of the biggest benefits. Travelers do not have to worry about booking flights, hotels, or transportation because everything is arranged for them. A tour guide is often included, helping travelers navigate unfamiliar places and learn about local culture. Second, package tours can be cost-effective. Since tour operators book in bulk, they can offer lower prices than individual bookings. (20) _______, there are no unexpected expenses because most costs are included in the package. Travelers can set a budget and enjoy their trip without worrying about extra charges. Finally, package tours provide (21) _______ and security. Traveling in a group reduces (22) _______ or facing difficult situations alone. Tour companies also handle emergencies, making sure that travelers are safe throughout their journey.\nIn conclusion, package tours are a great choice for those who want a stress-free, budget-friendly, and safe travel experience. They (23) _______ on enjoying their trip instead of (24) _______ complicated arrangements.", "highlight": "(19)"}, {"level": 2, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.", "options": ["However", "Nevertheless", "Because", "Additionally"], "correct": 3, "explanation": "Additionally = adding another advantage.", "tag": "CLOZE", "question": "Question 20. Choose the best option for blank (20).", "passage": "Traveling is an exciting experience, but planning a trip can be stressful. That is why many people choose package tours, which (19) _______ a complete travel experience without the hassle of organizing everything on their own. A package tour usually includes transportation, accommodation, meals, and guided activities. This type of travel has several advantages.\nFirst, convenience is one of the biggest benefits. Travelers do not have to worry about booking flights, hotels, or transportation because everything is arranged for them. A tour guide is often included, helping travelers navigate unfamiliar places and learn about local culture. Second, package tours can be cost-effective. Since tour operators book in bulk, they can offer lower prices than individual bookings. (20) _______, there are no unexpected expenses because most costs are included in the package. Travelers can set a budget and enjoy their trip without worrying about extra charges. Finally, package tours provide (21) _______ and security. Traveling in a group reduces (22) _______ or facing difficult situations alone. Tour companies also handle emergencies, making sure that travelers are safe throughout their journey.\nIn conclusion, package tours are a great choice for those who want a stress-free, budget-friendly, and safe travel experience. They (23) _______ on enjoying their trip instead of (24) _______ complicated arrangements.", "highlight": "(20)"}, {"level": 2, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.", "options": ["safe", "safely", "unsafe", "safety"], "correct": 3, "explanation": "safety (noun) and security.", "tag": "CLOZE", "question": "Question 21. Choose the best option for blank (21).", "passage": "Traveling is an exciting experience, but planning a trip can be stressful. That is why many people choose package tours, which (19) _______ a complete travel experience without the hassle of organizing everything on their own. A package tour usually includes transportation, accommodation, meals, and guided activities. This type of travel has several advantages.\nFirst, convenience is one of the biggest benefits. Travelers do not have to worry about booking flights, hotels, or transportation because everything is arranged for them. A tour guide is often included, helping travelers navigate unfamiliar places and learn about local culture. Second, package tours can be cost-effective. Since tour operators book in bulk, they can offer lower prices than individual bookings. (20) _______, there are no unexpected expenses because most costs are included in the package. Travelers can set a budget and enjoy their trip without worrying about extra charges. Finally, package tours provide (21) _______ and security. Traveling in a group reduces (22) _______ or facing difficult situations alone. Tour companies also handle emergencies, making sure that travelers are safe throughout their journey.\nIn conclusion, package tours are a great choice for those who want a stress-free, budget-friendly, and safe travel experience. They (23) _______ on enjoying their trip instead of (24) _______ complicated arrangements.", "highlight": "(21)"}, {"level": 2, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.", "options": ["of getting lost", "the risk of get lost", "lost of getting risk", "the risk of getting lost"], "correct": 3, "explanation": "reduce the risk of getting lost.", "tag": "CLOZE", "question": "Question 22. Choose the best option for blank (22).", "passage": "Traveling is an exciting experience, but planning a trip can be stressful. That is why many people choose package tours, which (19) _______ a complete travel experience without the hassle of organizing everything on their own. A package tour usually includes transportation, accommodation, meals, and guided activities. This type of travel has several advantages.\nFirst, convenience is one of the biggest benefits. Travelers do not have to worry about booking flights, hotels, or transportation because everything is arranged for them. A tour guide is often included, helping travelers navigate unfamiliar places and learn about local culture. Second, package tours can be cost-effective. Since tour operators book in bulk, they can offer lower prices than individual bookings. (20) _______, there are no unexpected expenses because most costs are included in the package. Travelers can set a budget and enjoy their trip without worrying about extra charges. Finally, package tours provide (21) _______ and security. Traveling in a group reduces (22) _______ or facing difficult situations alone. Tour companies also handle emergencies, making sure that travelers are safe throughout their journey.\nIn conclusion, package tours are a great choice for those who want a stress-free, budget-friendly, and safe travel experience. They (23) _______ on enjoying their trip instead of (24) _______ complicated arrangements.", "highlight": "(22)"}, {"level": 2, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.", "options": ["allow travelers to focus", "to focus travelers allow", "to allow travelers focus", "allow travelers focus to"], "correct": 0, "explanation": "allow somebody to do something.", "tag": "CLOZE", "question": "Question 23. Choose the best option for blank (23).", "passage": "Traveling is an exciting experience, but planning a trip can be stressful. That is why many people choose package tours, which (19) _______ a complete travel experience without the hassle of organizing everything on their own. A package tour usually includes transportation, accommodation, meals, and guided activities. This type of travel has several advantages.\nFirst, convenience is one of the biggest benefits. Travelers do not have to worry about booking flights, hotels, or transportation because everything is arranged for them. A tour guide is often included, helping travelers navigate unfamiliar places and learn about local culture. Second, package tours can be cost-effective. Since tour operators book in bulk, they can offer lower prices than individual bookings. (20) _______, there are no unexpected expenses because most costs are included in the package. Travelers can set a budget and enjoy their trip without worrying about extra charges. Finally, package tours provide (21) _______ and security. Traveling in a group reduces (22) _______ or facing difficult situations alone. Tour companies also handle emergencies, making sure that travelers are safe throughout their journey.\nIn conclusion, package tours are a great choice for those who want a stress-free, budget-friendly, and safe travel experience. They (23) _______ on enjoying their trip instead of (24) _______ complicated arrangements.", "highlight": "(23)"}, {"level": 2, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.", "options": ["going down", "dealing with", "taking up", "passing through"], "correct": 1, "explanation": "deal with = handle.", "tag": "CLOZE", "question": "Question 24. Choose the best option for blank (24).", "passage": "Traveling is an exciting experience, but planning a trip can be stressful. That is why many people choose package tours, which (19) _______ a complete travel experience without the hassle of organizing everything on their own. A package tour usually includes transportation, accommodation, meals, and guided activities. This type of travel has several advantages.\nFirst, convenience is one of the biggest benefits. Travelers do not have to worry about booking flights, hotels, or transportation because everything is arranged for them. A tour guide is often included, helping travelers navigate unfamiliar places and learn about local culture. Second, package tours can be cost-effective. Since tour operators book in bulk, they can offer lower prices than individual bookings. (20) _______, there are no unexpected expenses because most costs are included in the package. Travelers can set a budget and enjoy their trip without worrying about extra charges. Finally, package tours provide (21) _______ and security. Traveling in a group reduces (22) _______ or facing difficult situations alone. Tour companies also handle emergencies, making sure that travelers are safe throughout their journey.\nIn conclusion, package tours are a great choice for those who want a stress-free, budget-friendly, and safe travel experience. They (23) _______ on enjoying their trip instead of (24) _______ complicated arrangements.", "highlight": "(24)"}, {"level": 3, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "options": ["Bogota, where is the capital city of Colombia, is a cosmopolitan city.", "Bogota, that is the capital city of Colombia, is a cosmopolitan city.", "Bogota, which is the capital city of Colombia, is a cosmopolitan city.", "Bogota, in which is the capital city of Colombia, is a cosmopolitan city."], "correct": 2, "explanation": "which: non-defining clause about a thing.", "tag": "CLOSEST MEANING", "question": "Question 25. Bogota is a cosmopolitan city. It is the capital city of Colombia."}, {"level": 3, "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "options": ["He didn’t visit his grandparents London three years ago.", "He was with his grandparents in London for three years.", "He has been with his grandparents in London for three years.", "He hasn’t visited his grandparents in London for three years."], "correct": 3, "explanation": "last … three years ago = hasn't … for three years.", "tag": "CLOSEST MEANING", "question": "Question 26. He last visited his grandparents in London three years ago."}, {"level": 3, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "options": ["The group decided keeping the topic so that they could avoid getting into troubles.", "The group decided to keep the topic so that they could avoid to get into troubles.", "The group decided to keep the topic so that they could avoid getting into troubles.", "The group decided to keeping the topic so that they could avoid getting into troubles."], "correct": 2, "explanation": "decide + to-infinitive; avoid + V-ing.", "tag": "SENTENCE BUILDING", "question": "Question 27. The/ group/ decide/ keep/ topic/ so that/ they/ avoid/ get/ troubles."}, {"level": 3, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "options": ["Ms. Henry asked her son if he would be able taking care of his younger brother.", "Ms. Henry asked her son if he would be able to take care of his younger brother.", "Ms. Henry asked her son if would he be able to take care of his younger brother.", "Ms. Henry asked her son if he will be able to take care of his younger brother."], "correct": 1, "explanation": "Reported question: if + would be able to.", "tag": "SENTENCE BUILDING", "question": "Question 28. Ms. Henry/ ask/ son/ if/ he/ able/ take/ care/ younger brother."}, {"level": 3, "instruction": "Read the following sign or notice and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["You mustn’t make noise in this area of the hospital.", "You mustn’t talk in this hospital.", "You can make noise in this area of the hospital.", "You should talk on the phone when you are in this area."], "correct": 0, "explanation": "The sign means: no noise in this part of the hospital.", "tag": "SIGNS & NOTICES", "question": "Question 29. What does the sign say?", "notice": "<div style='background:#fff;color:#111;border:4px solid #d62828;border-radius:16px;padding:14px 18px;text-align:center;max-width:320px;margin:0 auto'><div style='position:relative;width:150px;height:150px;margin:0 auto 8px;border:14px solid #d62828;border-radius:50%;background:#fff;box-sizing:border-box'><div style='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px'>📢<\/div><div style='position:absolute;left:50%;top:-8px;width:14px;height:150px;background:#d62828;transform:translateX(-50%) rotate(45deg)'><\/div><\/div><div style='font-weight:900;font-size:1.25rem;letter-spacing:1px;color:#d62828'>QUIET ZONE<\/div><div style='font-size:1rem;color:#333;margin-top:4px'>Hospital area – no loud noise<\/div><\/div>"}, {"level": 3, "instruction": "Read the following sign or notice and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["The restaurant doesn’t serve people with food allergy.", "Don’t place order here if you have food allergy.", "Ask staff beforehand if you are allergic to any ingredient.", "Staff here can be allergic to your order."], "correct": 2, "explanation": "Tell the staff first if you have a food allergy.", "tag": "SIGNS & NOTICES", "question": "Question 30. What does the notice say?", "notice": "<div style='background:#fffbe6;color:#3b2f00;border:2px solid #e0c060;border-radius:6px;padding:14px 18px;font-family:Georgia,serif;font-size:1.08rem;line-height:1.5;box-shadow:3px 3px 0 #e0c060;text-align:left'>FOOD ALLERGIES?<br>Please tell our staff before you order.<\/div>"}, {"level": 4, "instruction": "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the questions below.", "options": ["Having an accent in English is a disadvantage.", "It is impossible to speak English without an accent.", "Accents are natural and do not prevent good communication.", "People with strong accents cannot be fluent in English."], "correct": 2, "explanation": "Accents are natural and do not stop good communication.", "tag": "READING", "passage": "Many people worry about their accents when speaking English. Some believe that having an accent makes them sound less fluent or professional. However, accents are a natural part of language, and having one is not necessarily a bad thing. In fact, accents show where a person comes from and reflect their cultural identity.\nThere are many types of English accents, such as British, American, Australian, and many others. Even native speakers have different accents depending on their region. The most important thing is clarity - as long as people can understand you, your accent should not be a problem. Many successful people around the world speak English with accents and still communicate effectively.\nInstead of trying to remove their accents, learners should focus on improving their pronunciation, intonation, and word stress. These aspects help make speech clearer without losing one's natural way of speaking. At the same time, listening to different English accents can also improve listening skills and help learners understand a variety of speakers.\nIn conclusion, an accent is not something to be ashamed of. It is a part of your identity and does not stop you from being a good English speaker. Instead of worrying too much about accents, learners should work on communication skills to speak clearly and confidently.", "question": "Question 31. What is the main idea of the reading passage?", "evidence": ["However, accents are a natural part of language, and having one is not necessarily a bad thing."]}, {"level": 4, "instruction": "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the questions below.", "options": ["speed", "accuracy", "clearness", "difficulty"], "correct": 2, "explanation": "clarity = clearness.", "tag": "READING", "passage": "Many people worry about their accents when speaking English. Some believe that having an accent makes them sound less fluent or professional. However, accents are a natural part of language, and having one is not necessarily a bad thing. In fact, accents show where a person comes from and reflect their cultural identity.\nThere are many types of English accents, such as British, American, Australian, and many others. Even native speakers have different accents depending on their region. The most important thing is clarity - as long as people can understand you, your accent should not be a problem. Many successful people around the world speak English with accents and still communicate effectively.\nInstead of trying to remove their accents, learners should focus on improving their pronunciation, intonation, and word stress. These aspects help make speech clearer without losing one's natural way of speaking. At the same time, listening to different English accents can also improve listening skills and help learners understand a variety of speakers.\nIn conclusion, an accent is not something to be ashamed of. It is a part of your identity and does not stop you from being a good English speaker. Instead of worrying too much about accents, learners should work on communication skills to speak clearly and confidently.", "target": "clarity", "question": "Question 32. The word <span class=\"tgt-word\">“clarity”<\/span> in paragraph 2 is CLOSEST in meaning to ______.", "evidence": ["The most important thing is clarity - as long as people can understand you, your accent should not be a problem."]}, {"level": 4, "instruction": "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the questions below.", "options": ["Personal stories", "Examples of different English accents", "Statistics about pronunciation", "Quotes from famous speakers"], "correct": 1, "explanation": "The writer lists British, American and Australian accents.", "tag": "READING", "passage": "Many people worry about their accents when speaking English. Some believe that having an accent makes them sound less fluent or professional. However, accents are a natural part of language, and having one is not necessarily a bad thing. In fact, accents show where a person comes from and reflect their cultural identity.\nThere are many types of English accents, such as British, American, Australian, and many others. Even native speakers have different accents depending on their region. The most important thing is clarity - as long as people can understand you, your accent should not be a problem. Many successful people around the world speak English with accents and still communicate effectively.\nInstead of trying to remove their accents, learners should focus on improving their pronunciation, intonation, and word stress. These aspects help make speech clearer without losing one's natural way of speaking. At the same time, listening to different English accents can also improve listening skills and help learners understand a variety of speakers.\nIn conclusion, an accent is not something to be ashamed of. It is a part of your identity and does not stop you from being a good English speaker. Instead of worrying too much about accents, learners should work on communication skills to speak clearly and confidently.", "question": "Question 33. What does the writer use to support the idea that accents are normal?", "evidence": ["There are many types of English accents, such as British, American, Australian, and many others."]}, {"level": 4, "instruction": "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the questions below.", "options": ["Improving pronunciation", "Removing all accents", "Practicing word stress", "Listening to different accents"], "correct": 1, "explanation": "The writer says not to remove accents.", "tag": "READING", "passage": "Many people worry about their accents when speaking English. Some believe that having an accent makes them sound less fluent or professional. However, accents are a natural part of language, and having one is not necessarily a bad thing. In fact, accents show where a person comes from and reflect their cultural identity.\nThere are many types of English accents, such as British, American, Australian, and many others. Even native speakers have different accents depending on their region. The most important thing is clarity - as long as people can understand you, your accent should not be a problem. Many successful people around the world speak English with accents and still communicate effectively.\nInstead of trying to remove their accents, learners should focus on improving their pronunciation, intonation, and word stress. These aspects help make speech clearer without losing one's natural way of speaking. At the same time, listening to different English accents can also improve listening skills and help learners understand a variety of speakers.\nIn conclusion, an accent is not something to be ashamed of. It is a part of your identity and does not stop you from being a good English speaker. Instead of worrying too much about accents, learners should work on communication skills to speak clearly and confidently.", "question": "Question 34. According to the text, which of the following is NOT a way to improve spoken English?", "evidence": ["focus on improving their pronunciation, intonation, and word stress", "listening to different English accents can also improve listening skills", "Instead of trying to remove their accents"]}, {"level": 4, "instruction": "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the questions below.", "options": ["They should be completely removed.", "They make communication impossible.", "They are a part of cultural identity.", "They are more important than pronunciation."], "correct": 2, "explanation": "Accents reflect cultural identity.", "tag": "READING", "passage": "Many people worry about their accents when speaking English. Some believe that having an accent makes them sound less fluent or professional. However, accents are a natural part of language, and having one is not necessarily a bad thing. In fact, accents show where a person comes from and reflect their cultural identity.\nThere are many types of English accents, such as British, American, Australian, and many others. Even native speakers have different accents depending on their region. The most important thing is clarity - as long as people can understand you, your accent should not be a problem. Many successful people around the world speak English with accents and still communicate effectively.\nInstead of trying to remove their accents, learners should focus on improving their pronunciation, intonation, and word stress. These aspects help make speech clearer without losing one's natural way of speaking. At the same time, listening to different English accents can also improve listening skills and help learners understand a variety of speakers.\nIn conclusion, an accent is not something to be ashamed of. It is a part of your identity and does not stop you from being a good English speaker. Instead of worrying too much about accents, learners should work on communication skills to speak clearly and confidently.", "question": "Question 35. What does the author suggest about accents?", "evidence": ["In fact, accents show where a person comes from and reflect their cultural identity."]}, {"level": 4, "instruction": "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the questions below.", "options": ["proud", "guilty", "shy", "nervous"], "correct": 0, "explanation": "ashamed ≠ proud.", "tag": "READING", "passage": "Many people worry about their accents when speaking English. Some believe that having an accent makes them sound less fluent or professional. However, accents are a natural part of language, and having one is not necessarily a bad thing. In fact, accents show where a person comes from and reflect their cultural identity.\nThere are many types of English accents, such as British, American, Australian, and many others. Even native speakers have different accents depending on their region. The most important thing is clarity - as long as people can understand you, your accent should not be a problem. Many successful people around the world speak English with accents and still communicate effectively.\nInstead of trying to remove their accents, learners should focus on improving their pronunciation, intonation, and word stress. These aspects help make speech clearer without losing one's natural way of speaking. At the same time, listening to different English accents can also improve listening skills and help learners understand a variety of speakers.\nIn conclusion, an accent is not something to be ashamed of. It is a part of your identity and does not stop you from being a good English speaker. Instead of worrying too much about accents, learners should work on communication skills to speak clearly and confidently.", "target": "ashamed", "question": "Question 36. The word <span class=\"tgt-word\">“ashamed”<\/span> in paragraph 4 is OPPOSITE in meaning to ______.", "evidence": ["In conclusion, an accent is not something to be ashamed of."]}, {"level": 4, "instruction": "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.", "options": ["The best time to visit is from November to March, when the water is strongest.", "The surrounding rainforest is filled with colorful birds, butterflies, and animals like monkeys and coatis.", "Visitors can experience the falls from different angles.", "Some of the falls are small, while others reach up to 80 meters high."], "correct": 3, "explanation": "More facts about the size of the falls (up to 80 m high).", "tag": "MISSING SENTENCES", "question": "Question 37. Choose the sentence or phrase that best fits blank (37).", "passage": "Iguazu Falls is one of the most spectacular waterfalls in the world. It is located on the border between Argentina and Brazil and is part of the Iguazu National Park. The falls stretch for about 2.7 kilometers and include 275 individual waterfalls. (37) ___________. The most famous part of the falls is called \"The Devil’s Throat\", where water crashes down with incredible power, creating mist and a loud roaring sound.\n(38) ___________. In Argentina, tourists can walk on trails and get very close to the water. In Brazil, there are amazing viewpoints where people can see the full beauty of the falls from a distance. Boat tours are also available for those who want an exciting adventure, allowing visitors to get wet as they ride under the waterfalls.\nIguazu Falls is also home to a diverse ecosystem. (39) ___________. Because of its natural beauty and wildlife, Iguazu Falls is a UNESCO World Heritage Site.\n(40) ___________. Whether you love nature, adventure, or photography, Iguazu Falls is a must-visit destination that will leave you in awe!", "highlight": "(37)", "evidence": ["The falls stretch for about 2.7 kilometers and include 275 individual waterfalls"]}, {"level": 4, "instruction": "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.", "options": ["The best time to visit is from November to March, when the water is strongest.", "The surrounding rainforest is filled with colorful birds, butterflies, and animals like monkeys and coatis.", "Visitors can experience the falls from different angles.", "Some of the falls are small, while others reach up to 80 meters high."], "correct": 2, "explanation": "Different angles: Argentina trails, Brazil viewpoints.", "tag": "MISSING SENTENCES", "question": "Question 38. Choose the sentence or phrase that best fits blank (38).", "passage": "Iguazu Falls is one of the most spectacular waterfalls in the world. It is located on the border between Argentina and Brazil and is part of the Iguazu National Park. The falls stretch for about 2.7 kilometers and include 275 individual waterfalls. (37) ___________. The most famous part of the falls is called \"The Devil’s Throat\", where water crashes down with incredible power, creating mist and a loud roaring sound.\n(38) ___________. In Argentina, tourists can walk on trails and get very close to the water. In Brazil, there are amazing viewpoints where people can see the full beauty of the falls from a distance. Boat tours are also available for those who want an exciting adventure, allowing visitors to get wet as they ride under the waterfalls.\nIguazu Falls is also home to a diverse ecosystem. (39) ___________. Because of its natural beauty and wildlife, Iguazu Falls is a UNESCO World Heritage Site.\n(40) ___________. Whether you love nature, adventure, or photography, Iguazu Falls is a must-visit destination that will leave you in awe!", "highlight": "(38)", "evidence": ["In Argentina, tourists can walk on trails"]}, {"level": 4, "instruction": "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.", "options": ["The best time to visit is from November to March, when the water is strongest.", "The surrounding rainforest is filled with colorful birds, butterflies, and animals like monkeys and coatis.", "Visitors can experience the falls from different angles.", "Some of the falls are small, while others reach up to 80 meters high."], "correct": 1, "explanation": "The rainforest's birds and animals = a diverse ecosystem.", "tag": "MISSING SENTENCES", "question": "Question 39. Choose the sentence or phrase that best fits blank (39).", "passage": "Iguazu Falls is one of the most spectacular waterfalls in the world. It is located on the border between Argentina and Brazil and is part of the Iguazu National Park. The falls stretch for about 2.7 kilometers and include 275 individual waterfalls. (37) ___________. The most famous part of the falls is called \"The Devil’s Throat\", where water crashes down with incredible power, creating mist and a loud roaring sound.\n(38) ___________. In Argentina, tourists can walk on trails and get very close to the water. In Brazil, there are amazing viewpoints where people can see the full beauty of the falls from a distance. Boat tours are also available for those who want an exciting adventure, allowing visitors to get wet as they ride under the waterfalls.\nIguazu Falls is also home to a diverse ecosystem. (39) ___________. Because of its natural beauty and wildlife, Iguazu Falls is a UNESCO World Heritage Site.\n(40) ___________. Whether you love nature, adventure, or photography, Iguazu Falls is a must-visit destination that will leave you in awe!", "highlight": "(39)", "evidence": ["Iguazu Falls is also home to a diverse ecosystem"]}, {"level": 4, "instruction": "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.", "options": ["The best time to visit is from November to March, when the water is strongest.", "The surrounding rainforest is filled with colorful birds, butterflies, and animals like monkeys and coatis.", "Visitors can experience the falls from different angles.", "Some of the falls are small, while others reach up to 80 meters high."], "correct": 0, "explanation": "Advice for visitors: the best time to visit.", "tag": "MISSING SENTENCES", "question": "Question 40. Choose the sentence or phrase that best fits blank (40).", "passage": "Iguazu Falls is one of the most spectacular waterfalls in the world. It is located on the border between Argentina and Brazil and is part of the Iguazu National Park. The falls stretch for about 2.7 kilometers and include 275 individual waterfalls. (37) ___________. The most famous part of the falls is called \"The Devil’s Throat\", where water crashes down with incredible power, creating mist and a loud roaring sound.\n(38) ___________. In Argentina, tourists can walk on trails and get very close to the water. In Brazil, there are amazing viewpoints where people can see the full beauty of the falls from a distance. Boat tours are also available for those who want an exciting adventure, allowing visitors to get wet as they ride under the waterfalls.\nIguazu Falls is also home to a diverse ecosystem. (39) ___________. Because of its natural beauty and wildlife, Iguazu Falls is a UNESCO World Heritage Site.\n(40) ___________. Whether you love nature, adventure, or photography, Iguazu Falls is a must-visit destination that will leave you in awe!", "highlight": "(40)", "evidence": ["Whether you love nature, adventure, or photography"]}]}</script>
+<script>
+/* ===== CORE ENGINE (shared by all 4 themes) — inlined by scripts/build_game.py ===== */
+const DATA = JSON.parse(document.getElementById('game-data').textContent);
+const META = DATA.meta || {};
+const QUESTIONS = DATA.questions || [];
+
+/* ---------- helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const fmtTime = (sec) => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+const shuffle = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+/* Levels: derived from meta.levels or from the "level" values in the questions */
+function getLevels() {
+  if (META.levels && META.levels.length) return META.levels;
+  const ids = [...new Set(QUESTIONS.map(q => q.level))].sort((a, b) => a - b);
+  return ids.map(id => ({ id, name: 'Level ' + id, desc: '' }));
+}
+const LEVELS = getLevels();
+const levelInfo = (id) => LEVELS.find(l => l.id === id) || { id, name: 'Level ' + id, desc: '' };
+const questionsOfLevel = (id) => QUESTIONS.filter(q => q.level === id);
+const isBossLevel = (id) => { const l = levelInfo(id); return !!l.boss || (id === LEVELS[LEVELS.length - 1].id && LEVELS.length > 1 && META.lastLevelIsBoss !== false); };
+
+/* A question's options, optionally shuffled while remembering the correct one */
+function buildOptions(q) {
+  const items = q.options.map((t, i) => ({ text: t, correct: i === q.correct }));
+  return (META.shuffleOptions && !q.noShuffle) ? shuffle(items) : items; // q.noShuffle: options referenced by letter in the passage (missing-phrase blocks)
+}
+
+/* Marks the target token (e.g. "(3)") inside a reading passage */
+function passageHtml(q, markClass) {
+  if (!q.passage) return '';
+  let html = escapeHtml(q.passage).replace(/\n/g, '<br>');
+  if (q.highlight) {
+    const re = new RegExp('(' + escapeHtml(q.highlight).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'g');
+    html = html.replace(re, '<mark class="' + (markClass || 'hl') + '">$1</mark>');
+  }
+  if (q.target) { // word under question: bold + coloured in the passage; q.targetIn = exact context sentence (e.g. "in paragraph 2")
+    const re = new RegExp('\\b(' + escapeHtml(q.target).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'g');
+    const wrap = (t) => t.replace(re, '<b class="tgt-word">$1</b>');
+    if (q.targetIn) { const ctx = escapeHtml(q.targetIn).replace(/\n/g, '<br>'), k = html.indexOf(ctx); if (k > -1) html = html.slice(0, k) + wrap(ctx) + html.slice(k + ctx.length); }
+    else html = wrap(html);
+  }
+  return html;
+}
+
+/* After an answer is revealed: highlight the evidence sentence(s) in the passage in yellow (q.evidence = string | string[]) */
+function showEvidence(q, el) {
+  if (!q.evidence || !el) return;
+  const list = Array.isArray(q.evidence) ? q.evidence : [q.evidence];
+  let first = null;
+  list.forEach(e => {
+    const re = new RegExp([...escapeHtml(e)].map(ch => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:<[^>]*>)*'));
+    el.innerHTML = el.innerHTML.replace(re, m => '<mark class="evd">' + m + '</mark>');
+  });
+  first = el.querySelector('mark.evd');
+  if (first) setTimeout(() => first.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+}
+
+/* Rank by accuracy; ranks = [[min, label], ...] sorted descending */
+function rankFor(acc, ranks) { for (const [min, label] of ranks) if (acc >= min) return label; return ranks[ranks.length - 1][1]; }
+
+/* Knowledge-review list (shared markup; each theme styles .rv-*) */
+function renderReview(container, items, perfectText) {
+  container.innerHTML = '';
+  if (!items.length) { container.innerHTML = '<div class="rv-perfect">' + perfectText + '</div>'; return; }
+  items.forEach((it, i) => {
+    const d = document.createElement('div');
+    d.className = 'rv-item';
+    d.innerHTML = '<div class="rv-q"><b>' + (i + 1) + '.</b> ' + it.q + '</div>' +
+      (it.yours ? '<div class="rv-yours">✗ Your answer: <s>' + it.yours + '</s></div>' : '') +
+      '<div class="rv-correct">✓ Correct answer: ' + it.correct + '</div>' +
+      '<div class="rv-note">💡 ' + (it.note || '') + '</div>';
+    container.appendChild(d);
+  });
+}
+
+/* ---------- sound (Web Audio, no files needed) ---------- */
+const Sound = {
+  ctx: null, muted: false, timer: null, step: 0,
+  init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); },
+  tone(f, type, dur, vol) {
+    if (this.muted) return; this.init();
+    try {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain(), t = this.ctx.currentTime;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(vol || 0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.15));
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + (dur || 0.15));
+    } catch (e) { }
+  },
+  seq(notes, gap, type, dur, vol) { notes.forEach((f, i) => setTimeout(() => this.tone(f, type, dur, vol), i * gap)); },
+  correct() { this.seq([523.25, 659.25, 783.99], 85, 'sine', 0.2, 0.16); },
+  wrong() { this.seq([220, 165], 130, 'triangle', 0.28, 0.14); },
+  levelUp() { this.seq([440, 554.37, 659.25, 880], 100, 'triangle', 0.22, 0.14); },
+  win() { this.seq([523.25, 659.25, 783.99, 1046.5], 150, 'sine', 0.35, 0.16); },
+  click() { this.tone(700, 'sine', 0.06, 0.08); },
+  /* gentle looping background (kind: 'beat' | 'calm') – kept quiet on purpose */
+  startBgm(kind) {
+    if (this.timer || this.muted) return; this.init(); this.step = 0;
+    const calm = [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 392.0, 349.23];
+    const bass = [130.81, 130.81, 164.81, 146.83];
+    if (kind === 'beat') {
+      this.timer = setInterval(() => {
+        if (this.muted) return;
+        if (this.step % 2 === 0) this.tone(85, 'sine', 0.08, 0.1);
+        this.tone(1300, 'square', 0.03, 0.012);
+        if (this.step % 4 === 0) this.tone(bass[Math.floor(this.step / 4) % 4], 'triangle', 0.2, 0.08);
+        this.step = (this.step + 1) % 16;
+      }, 240);
+    } else {
+      this.timer = setInterval(() => { if (!this.muted) this.tone(calm[this.step++ % calm.length], 'sine', 0.3, 0.03); }, 450);
+    }
+  },
+  stopBgm() { if (this.timer) { clearInterval(this.timer); this.timer = null; } },
+  toggle(kind) { this.muted = !this.muted; if (this.muted) this.stopBgm(); else this.startBgm(kind); return this.muted; }
+};
+
+
+/* ---------- Time spent per question (until the answer is chosen; time away from the page is not counted) ---------- */
+const QTime = (() => {
+  const T = { t: {}, done: {}, cur: -1, since: 0 };
+  const flush = () => { if (T.cur >= 0 && T.since && !T.done[T.cur]) T.t[T.cur] = (T.t[T.cur] || 0) + (Date.now() - T.since) / 1000; T.since = 0; };
+  T.reset = () => { T.t = {}; T.done = {}; T.cur = -1; T.since = 0; };
+  T.show = (i) => { flush(); T.cur = i; T.since = document.visibilityState === 'hidden' ? 0 : Date.now(); };
+  T.answered = (i) => { if (i === T.cur) flush(); T.done[i] = true; };
+  T.stop = () => flush();
+  T.list = (n, ans) => Array.from({ length: n }, (_, i) => ans[i] ? Math.round((T.t[i] || 0) * 10) / 10 : -1); // -1 = not answered
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); else if (T.cur >= 0 && !T.done[T.cur]) T.since = Date.now(); });
+  return T;
+})();
+
+/* ---------- Anti-cheating guard (exam mode): detects leaving the page, blocks copy/paste/right-click, reports to the Sheet ---------- */
+const Guard = (() => {
+  const G = { quietUntil: 0, active: false, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: null };
+  let toastEl = null, hideT = null;
+  const say = (txt) => {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99998;padding:10px 18px;border-radius:14px;background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;font:700 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center'; document.body.appendChild(toastEl); }
+    toastEl.textContent = txt; toastEl.style.display = 'block'; clearTimeout(hideT); hideT = setTimeout(() => toastEl.style.display = 'none', 5000);
+  };
+  const leave = () => { if (!G.active || G.since || Date.now() < G.quietUntil) return; G.since = Date.now(); G.leaves++; };
+  const back = () => {
+    if (!G.active || !G.since || document.visibilityState !== 'visible' || !document.hasFocus()) return;
+    G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0;
+    say('⚠️ Hệ thống đã ghi nhận bạn rời khỏi bài làm (lần ' + G.leaves + ', ' + fmtTime(G.away) + '). Việc này được báo cho giáo viên.');
+    if (META.maxLeaves && G.leaves >= META.maxLeaves && G.onLimit) { const f = G.onLimit; G.onLimit = null; say('⛔ Bạn đã rời khỏi bài làm quá ' + META.maxLeaves + ' lần – bài được nộp tự động.'); setTimeout(f, 1200); }
+  };
+  const block = (e, why) => { if (!G.active) return; const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return; e.preventDefault(); G.blocked++; say('🚫 Không được sao chép / dùng chuột phải trong khi làm bài (' + why + ').'); };
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? leave() : back());
+  window.addEventListener('blur', leave); window.addEventListener('focus', () => setTimeout(back, 50));
+  ['copy', 'cut', 'paste', 'dragstart'].forEach(ev => document.addEventListener(ev, e => block(e, ev)));
+  document.addEventListener('contextmenu', e => block(e, 'chuột phải'));
+  document.addEventListener('keydown', e => {
+    if (!G.active) return; const k = e.key.toLowerCase(), m = e.ctrlKey || e.metaKey;
+    if ((m && ['c', 'x', 'v', 'a', 'p', 's', 'u'].includes(k)) || k === 'f12' || (m && e.shiftKey && ['i', 'j', 'c'].includes(k))) block(e, 'phím tắt');
+  });
+  G.mute = (ms) => { G.quietUntil = Date.now() + (ms || 1000); G.since = 0; }; // ignore blur/focus noise caused by our own confirm() dialogs
+  G.begin = (onLimit) => {
+    Object.assign(G, { active: true, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: onLimit || null });
+    document.body.classList.add('guard-on');
+    if (!document.getElementById('guard-css')) { const st = document.createElement('style'); st.id = 'guard-css'; st.textContent = 'body.guard-on,body.guard-on *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}body.guard-on input,body.guard-on textarea{-webkit-user-select:text!important;user-select:text!important}'; document.head.appendChild(st); }
+    say('🔒 Chế độ làm bài nghiêm túc: mỗi lần chuyển tab/cửa sổ hoặc sao chép đều được ghi lại và báo cho giáo viên.');
+  };
+  G.end = () => {
+    if (G.last) return G.last;
+    if (G.active && G.since) { G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0; }
+    G.active = false; document.body.classList.remove('guard-on');
+    return G.last = { leaves: G.leaves, away: G.away, blocked: G.blocked };
+  };
+  return G;
+})();
+
+/* ---------- Nối với web "Tiếng Anh cùng cô Thủy" (giao thức v1) ----------
+   Web mở bài trong khung kèm ?po=<địa chỉ web>. Trò nhận tên, lớp từ web và gửi điểm về.
+   Điểm thang 10, tính LẦN NỘP ĐẦU (taskId "CK"), làm lại chỉ để luyện. */
+const Web = (() => {
+  const PO = new URLSearchParams(location.search).get('po') || '';
+  const on = window.parent !== window && /^https?:\/\//.test(PO);
+  const W = { on, aid: '' }; let wait = null;
+  const post = (m) => { if (on) window.parent.postMessage(Object.assign({ v: 1 }, m), PO); };
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.value = v || ''; };
+  window.addEventListener('message', (e) => {
+    if (!on || e.source !== window.parent || e.origin !== PO) return;
+    const m = e.data; if (!m || m.v !== 1) return;
+    if (m.type === 'GAME_INIT') { W.aid = String(m.attemptId || ''); const st = m.student || {}; set('stName', st.displayName); set('stClass', st.className); }
+    if (m.type === 'GAME_ACK' && wait && m.submitId === wait.id) {
+      if (m.ok) { wait.say('✅ Đã gửi điểm cho cô giáo' + (m.late ? ' (nộp muộn)' : ''), 'ok'); wait = null; }
+      else if (m.retry) wait.say('📶 Chưa có mạng – giữ trang này, điểm sẽ tự gửi.', 'wait');
+      else { wait.say('⚠️ ' + (m.message || 'Web chưa nhận điểm'), 'bad'); wait = null; }
+    }
+  });
+  let n = 0; const hello = () => { if (!W.aid && n++ < 12) { post({ type: 'GAME_READY' }); setTimeout(hello, 800); } };
+  if (on) hello();
+  W.home = () => post({ type: 'GAME_HOME' });
+  W.send = (r, say) => {
+    if (!on) { say('⚠️ Đang mở ngoài web: điểm KHÔNG gửi về cô.', 'bad'); return; }
+    const sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const payload = { taskId: 'CK', level: 'L1', score: r.score10 != null ? r.score10 : Math.round(r.right / r.N * 1000) / 100, max: 10, seconds: r.secs, answers: ('Đúng ' + r.right + '/' + r.N + ((r.wrongList || []).length ? '. Sai/chưa làm: ' + r.wrongList.join(', ') : '') + (r.extra ? '. Bài gõ tay: ' + r.extra : '')).slice(0, 1800) };
+    let tries = 0; wait = { id: sid, say }; say('⏳ Đang gửi điểm cho cô giáo…', 'wait');
+    (function go() {
+      if (!wait || wait.id !== sid) return;
+      if (++tries > 8) { say('⚠️ Chưa gửi được điểm. Kiểm tra mạng và báo cô.', 'bad'); return; }
+      if (W.aid) post({ type: 'GAME_SUBMIT', attemptId: W.aid, submitId: sid, payload }); else post({ type: 'GAME_READY' });
+      setTimeout(go, W.aid ? 3000 * tries : 1000);
+    })();
+  };
+  return W;
+})();
+
+/* ---------- Lưu bài làm dở: chỉ cho đề cương (META.revision). Lưu trên chính máy đang làm, xoá khi nộp ---------- */
+const Draft = (() => {
+  const D = { on: !!META.revision }; let key = '', last = null;
+  const sig = () => { let h = 7; for (const c of JSON.stringify(QUESTIONS)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
+  const val = (id) => (document.getElementById(id) || {}).value || '';
+  D.save = (S) => {
+    if (!D.on || !key || !S.ans) return; last = S;
+    try { localStorage.setItem(key, JSON.stringify({ S: Object.assign({}, S, { skipped: [...S.skipped], opts: undefined, used: Math.round((Date.now() - S.t0) / 1000) }), q: { t: QTime.t, done: QTime.done }, g: { leaves: Guard.leaves, away: Guard.away, blocked: Guard.blocked } })); } catch (e) { }
+  };
+  /* gọi ngay sau khi tạo trạng thái mới: chép bài cũ (nếu có) vào S, trả về số câu đã làm */
+  D.load = (S) => {
+    if (!D.on) return 0;
+    key = 'gs-draft:' + sig() + ':' + val('stName') + ':' + val('stClass'); last = null;
+    let d = null; try { d = JSON.parse(localStorage.getItem(key)); } catch (e) { }
+    if (!d || !d.S || !(d.S.t > 0)) return 0;
+    const used = d.S.used || 0; delete d.S.used;
+    Object.assign(S, d.S, { skipped: new Set(d.S.skipped), t0: Date.now() - used * 1000 });
+    Object.assign(QTime.t, d.q.t); Object.assign(QTime.done, d.q.done); Object.assign(Guard, d.g);
+    return Object.keys(S.ans).length;
+  };
+  D.clear = () => { if (key) try { localStorage.removeItem(key); } catch (e) { } key = ''; last = null; };
+  window.addEventListener('pagehide', () => { if (last) D.save(last); });
+  return D;
+})();
+const draftRule = () => Draft.on ? ' 💾 Bài được tự lưu: có thể thoát ra, lần sau mở lại trên cùng máy để làm tiếp.' : '';
+
+/* Đề dài: trên điện thoại bảng số câu cuộn trong khung thấp để không đẩy câu hỏi xuống xa */
+if (QUESTIONS.length > 40) { const st = document.createElement('style'); st.textContent = '@media(max-width:900px){.nvbox{max-height:176px!important;overflow-y:auto!important;overscroll-behavior:contain;padding:3px!important;align-content:start}}'; document.head.appendChild(st); }
+function showCurrent(el) { const b = el.querySelector('.nv.cur'); el.classList.add('nvbox'); if (!b) return; const r = b.getBoundingClientRect(), p = el.getBoundingClientRect(); if (r.top < p.top || r.bottom > p.bottom) el.scrollTop += r.top - p.top - (p.height - r.height) / 2; }
+
+/* Điện thoại: chọn câu xong thì đưa thẳng tới câu hỏi */
+function toQuestion() { if (innerWidth > 900) return; const e = ['qn', 'qTag', 'exb', 'hz'].map(i => document.getElementById(i)).find(Boolean); if (e) e.scrollIntoView({ block: 'start' }); }
+
+/* ---------- Đề cương: bảng số chia theo cụm kiến thức (q.group), bấm cụm nào chỉ hiện số câu của cụm đó ---------- */
+const groupOf = (q) => q.group || levelInfo(q.level).name.replace(/^Level \d+\s*:?\s*/i, '').replace(/^BOSS\s*[–—:-]\s*/i, '');
+function groupTabs(el, order, ans, cur, go) {
+  if (!META.revision) return;
+  const names = [...new Set(order.map(groupOf))]; if (names.length < 2) return;
+  let bar = el.parentNode.querySelector('.grpbar');
+  if (!bar) { bar = document.createElement('div'); bar.className = 'grpbar'; bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px'; el.parentNode.insertBefore(bar, el); }
+  const active = groupOf(order[cur]);
+  [...el.children].forEach((b, i) => b.style.display = groupOf(order[i]) === active ? '' : 'none');
+  bar.innerHTML = '';
+  names.forEach(n => {
+    const ids = order.map((q, i) => i).filter(i => groupOf(order[i]) === n), done = ids.filter(i => ans[i]).length;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'grp' + (n === active ? ' on' : '');
+    b.style.cssText = 'font:700 13px/1.3 system-ui,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;border:2px solid ' + (n === active ? '#fbbf24;background:#fbbf24;color:#1c1917' : 'rgba(148,163,184,.6);background:rgba(148,163,184,.14);color:inherit');
+    b.textContent = n + ' · ' + done + '/' + ids.length + (done === ids.length ? ' ✓' : '');
+    b.onclick = () => { const to = ids.find(i => !ans[i]); go(to === undefined ? ids[0] : to); if (innerWidth <= 900) setTimeout(() => el.parentNode.querySelector('.grpbar').scrollIntoView({ block: 'start' }), 450); };
+    bar.appendChild(b);
+  });
+}
+
+/* Hộp hỏi trong trang: khung của web chặn confirm()/alert() của trình duyệt */
+function askBox(text, yes) {
+  const o = document.createElement('div');
+  o.id = 'ask-box'; o.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML = '<div style="background:#fff;color:#111;border-radius:18px;padding:22px;max-width:420px;width:100%;text-align:center;font:700 18px/1.5 system-ui,sans-serif"><p style="white-space:pre-line;margin:0 0 16px"></p><button data-a="no" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #94a3b8;background:#fff;color:#111;cursor:pointer">Làm tiếp</button><button data-a="yes" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #15803d;background:#15803d;color:#fff;cursor:pointer">Nộp bài</button></div>';
+  o.querySelector('p').textContent = text;
+  o.onclick = (e) => { const a = e.target.dataset.a; if (!a) return; o.remove(); if (a === 'yes') yes(); };
+  const old = document.getElementById('ask-box'); if (old) old.remove();
+  document.body.appendChild(o);
+}
+
+/* ---------- Report to Google Sheet (optional: only when META.sheetUrl is set by build_game.py) ---------- */
+const Report = (() => {
+  const KEY = 'gs-queue-' + (META.sheetUrl || '').slice(-12), R = {};
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
+  const save = (q) => { try { localStorage.setItem(KEY, JSON.stringify(q)); } catch (e) { } };
+  const badge = (txt, cls) => {
+    let b = document.getElementById('rpt-badge');
+    if (!b) { b = document.createElement('div'); b.id = 'rpt-badge'; b.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;padding:9px 18px;border-radius:999px;font:700 15px/1.3 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:92vw;text-align:center'; document.body.appendChild(b); }
+    b.textContent = txt; b.style.background = cls === 'ok' ? '#dcfce7' : cls === 'wait' ? '#fef3c7' : '#fee2e2'; b.style.color = cls === 'ok' ? '#166534' : cls === 'wait' ? '#92400e' : '#991b1b'; b.style.display = 'block';
+    clearTimeout(b._h); if (cls === 'ok') b._h = setTimeout(() => b.style.display = 'none', 6000);
+  };
+  const post = (rec) => fetch(META.sheetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec) });
+  R.flush = async (quiet) => {
+    if (!META.sheetUrl) return;
+    let q = load(); if (!q.length) return;
+    const left = [];
+    for (const rec of q) { try { await post(rec); } catch (e) { left.push(rec); } }
+    save(left);
+    if (!quiet) left.length ? badge('📶 Chưa có mạng – bài làm đã được lưu, sẽ tự gửi cho cô khi có mạng.', 'wait') : badge('✅ Đã gửi kết quả cho cô giáo!', 'ok');
+  };
+  /* r = result from the game; name/class are read from the start screen inputs (#stName, #stClass) */
+  R.send = (r) => {
+    const ask = document.getElementById('ask-box'); if (ask) ask.remove();
+    if (Web.on || !META.sheetUrl) Web.send(r, badge);
+    if (!META.sheetUrl) return;
+    const v = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+    const rec = { token: META.sheetToken || '', id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      school: META.school || '', grade: META.grade ? 'Khối ' + META.grade : (META.gradeLabel || ''), term: META.term || '', test: META.reportName || META.title || document.title,
+      name: v('stName') || 'Không tên', cls: v('stClass'), score: r.score, combo: r.maxCombo, right: r.right, N: r.N, un: r.un, secs: r.secs, wrong: r.wrongList || [], qt: r.qt || [], leaves: (r.guard || {}).leaves || 0, awaySecs: (r.guard || {}).away || 0, blocked: (r.guard || {}).blocked || 0 };
+    const q = load(); q.push(rec); save(q); badge('⏳ Đang gửi kết quả cho cô giáo…', 'wait'); R.flush();
+  };
+  window.addEventListener('online', () => R.flush(true)); setTimeout(() => R.flush(true), 1500);
+  return R;
+})();
+
+// Cover title: line 1 = school / game name, line 2 = "Grade n" (never wrap "Grade 9" alone), everything centred.
+function coverTitle(el, title, upper) {
+  const t = String(title || ''), m = t.match(/^(.*?)\s*[–—-]\s*(Grade\s*\d+)\s*$/i);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), f = s => upper ? s.toUpperCase() : s;
+  el.style.textAlign = 'center';
+  el.innerHTML = m ? '<span style="display:block">' + esc(f(m[1])) + '</span><span style="display:block;font-size:.8em;margin-top:.15em">' + esc(f(m[2])) + '</span>' : esc(f(t));
+}
+
+/* ===== EXAM ENGINE: free navigation, locked answers, one total timer (shared by all exam templates) ===== */
+const Exam = (() => {
+  const E = { S: {}, order: [], N: 0, TOTAL: 0 };
+  let tick = null, cb = {};
+  E.setup = (c) => { cb = c; E.order = LEVELS.flatMap(l => questionsOfLevel(l.id)); E.N = E.order.length; E.TOTAL = Math.round((META.totalMinutes || 45) * 60); };
+  E.answeredCount = () => Object.keys(E.S.ans).length;
+  E.q = (i) => E.order[i === undefined ? E.S.cur : i];
+  E.opts = (i) => { i = i === undefined ? E.S.cur : i; return E.S.optsBy[i] || (E.S.optsBy[i] = buildOptions(E.order[i])); };
+  E.render = () => { cb.render(E.S.cur, E.q(), E.opts(), E.S.ans[E.S.cur] || null); Draft.save(E.S); };
+  E.start = () => {
+    E.S = { cur: 0, score: 0, combo: 0, maxCombo: 0, right: 0, ans: {}, skipped: new Set(), optsBy: {}, elim: {}, x2idx: -1, p5050: 1, pTime: 1, p2x: 1, t: E.TOTAL, t0: Date.now() };
+    clearInterval(tick); const tt = document.getElementById('toast'); if (tt) tt.style.display = 'none';
+    tick = setInterval(() => { E.S.t--; if (E.S.t % 5 === 0) Draft.save(E.S); cb.tick(E.S.t, E.S.t <= Math.min(300, E.TOTAL * .1)); if (E.S.t <= 0) { clearInterval(tick); cb.timeUp && cb.timeUp(); E.finish(); } }, 1000);
+    Guard.begin(() => E.finish()); QTime.reset();
+    const had = Draft.load(E.S); if (had) E.toast('💾 Mở lại bài đang làm dở: đã làm ' + had + '/' + E.N + ' câu.');
+    cb.tick(E.S.t, false); cb.start && cb.start(); E.render(); QTime.show(E.S.cur);
+  };
+  E.stop = () => clearInterval(tick);
+  E.go = (i) => { if (i < 0 || i >= E.N) return; if (!E.S.ans[E.S.cur] && i !== E.S.cur) E.S.skipped.add(E.S.cur); E.S.cur = i; E.render(); toQuestion(); QTime.show(i); };
+  E.pick = (oi) => {
+    const S = E.S, i = S.cur; if (S.ans[i]) return;
+    const ok = !!E.opts()[oi].correct; let pts = 0;
+    if (ok) { pts = 100 + S.combo * 20; if (S.x2idx === i) pts *= 2; S.score += pts; S.combo++; S.maxCombo = Math.max(S.maxCombo, S.combo); S.right++; } else S.combo = 0;
+    S.ans[i] = { pick: oi, ok, pts }; S.skipped.delete(i); QTime.answered(i);
+    cb.answered && cb.answered(i, S.ans[i], E.q(i)); E.render();
+    if (E.answeredCount() === E.N) cb.allDone && cb.allDone();
+  };
+  E.nextOpen = () => { for (let k = 1; k <= E.N; k++) { const j = (E.S.cur + k) % E.N; if (!E.S.ans[j]) return j; } return -1; };
+  E.skipOrNext = () => { const j = E.nextOpen(); if (j < 0) return 'none'; if (j === E.S.cur) return 'self'; E.go(j); return 'ok'; };
+  E.use5050 = () => { const S = E.S; if (S.p5050 <= 0 || S.ans[S.cur]) return false; S.p5050--; const o = E.opts(), ci = o.findIndex(x => x.correct); S.elim[S.cur] = shuffle(o.map((_, i) => i).filter(i => i !== ci)).slice(0, 2); E.render(); return true; };
+  E.addTime = () => { const S = E.S; if (S.pTime <= 0) return false; S.pTime--; S.t += 120; cb.tick(S.t, false); Draft.save(S); return true; };
+  E.use2x = () => { const S = E.S; if (S.p2x <= 0 || S.ans[S.cur] || S.x2idx === S.cur) return false; S.p2x--; S.x2idx = S.cur; E.render(); return true; };
+  E.submit = () => {
+    const un = E.N - E.answeredCount();
+    if (un > 0) { askBox('Bạn còn ' + un + ' câu chưa làm. Nộp bài ngay?\nYou still have ' + un + ' unanswered question(s). Submit now?', () => E.finish()); return false; }
+    E.finish(); return true;
+  };
+  E.finish = () => {
+    clearInterval(tick); Draft.clear(); const S = E.S, missed = [];
+    E.order.forEach((q, i) => { const a = S.ans[i]; if (a && a.ok) return; const o = E.opts(i), ci = o.findIndex(x => x.correct); missed.push({ q: q.question + (q.passage && q.highlight ? ' ' + q.highlight : ''), yours: a ? o[a.pick].text : '(not answered)', correct: o[ci].text, note: q.explanation }); });
+    const wrong = Object.values(S.ans).filter(a => !a.ok).length;
+    const res = { right: S.right, wrong, un: E.N - E.answeredCount(), N: E.N, score: S.score, maxCombo: S.maxCombo, secs: Math.floor((Date.now() - S.t0) / 1000), missed, acc: Math.round(S.right / E.N * 100) };
+    res.wrongList = E.order.map((q, i) => (S.ans[i] && S.ans[i].ok) ? null : 'Q' + (i + 1)).filter(Boolean);
+    QTime.stop(); res.qt = QTime.list(E.N, S.ans); res.guard = Guard.end(); Report.send(res); cb.finish(res);
+  };
+  /* navigator: buttons .nv with states done / skip / cur (styled by each theme) */
+  E.navBuild = (el) => { el.innerHTML = E.order.map((q, i) => '<button class="nv" data-i="' + i + '" title="Question ' + (i + 1) + '"><span>' + (i + 1) + '</span></button>').join(''); el.querySelectorAll('.nv').forEach(b => b.onclick = () => E.go(+b.dataset.i)); };
+  E.navRefresh = (el) => { [...el.children].forEach((b, i) => { b.className = 'nv' + (E.S.ans[i] ? ' done' : E.S.skipped.has(i) ? ' skip' : '') + (i === E.S.cur ? ' cur' : ''); }); groupTabs(el, E.order, E.S.ans, E.S.cur, E.go); showCurrent(el); };
+  E.rulesText = () => '📝 Test rules: ' + E.N + ' questions • ' + Math.round(E.TOTAL / 60) + ' minutes in total. Do the questions in ANY order – use the navigator or Skip ↷ and come back later. Once you choose an answer it is LOCKED; unanswered questions can still be answered until you submit or time runs out. 🔒 Switching to another tab/window or copying text is recorded and reported to your teacher.' + draftRule();
+  E.toast = (t) => { let e = document.getElementById('toast'); if (!e) { e = document.createElement('div'); e.id = 'toast'; document.body.appendChild(e); } e.textContent = t; e.style.display = 'block'; clearTimeout(E.toast.h); E.toast.h = setTimeout(() => e.style.display = 'none', 2600); };
+  return E;
+})();
+
+
+/* ===== THEME: DJ BEAT MASTER – EXAM MODE ===== */
+const RANKS = [[90, '🏆 LEGENDARY MASTER DJ'], [75, '🔥 BEATMAKER PRO'], [50, '🎵 CLUB DJ'], [0, '🎧 TRAINEE DJ']];
+const P = {};
+function setBgm(on) { ['topVinyl', 'deckVinyl'].forEach(id => $(id).classList.toggle('playing', on)); $('eq').classList.toggle('on', on); }
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $(id).classList.add('active'); }
+
+function hud() {
+  const S = Exam.S, q = Exam.q();
+  $('hPlayer').textContent = P.name ? P.name + (P.cls ? ' (' + P.cls + ')' : '') : 'Student';
+  $('hLevel').textContent = levelInfo(q.level).name.replace(/:.*$/, '');
+  $('hScore').textContent = S.score; $('hCombo').textContent = 'x' + S.combo + ' COMBO'; $('hAns').textContent = Exam.answeredCount() + ' / ' + Exam.N;
+  $('bar').style.width = (Exam.answeredCount() / Exam.N * 100) + '%';
+  const done = !!S.ans[S.cur];
+  $('c5050').textContent = S.p5050; $('cTime').textContent = S.pTime; $('c2x').textContent = S.p2x;
+  $('pw5050').disabled = S.p5050 <= 0 || done; $('pwTime').disabled = S.pTime <= 0; $('pw2x').disabled = S.p2x <= 0 || done || S.x2idx === S.cur;
+  Exam.navRefresh($('nav'));
+}
+
+function render(i, q, opts, ans) {
+  $('qcard').classList.toggle('boss', isBossLevel(q.level));
+  $('qTag').textContent = (isBossLevel(q.level) ? '⚡ BOSS • ' : '') + 'Q' + (i + 1) + ' • ' + (q.tag || 'QUESTION');
+  $('qIns').innerHTML = q.instruction || ''; $('qIns').style.display = q.instruction ? 'block' : 'none';
+  const n = $('qNotice'); if (q.notice) { n.innerHTML = '<div style="max-width:380px;width:100%">' + q.notice + '</div>'; n.style.display = 'flex'; } else n.style.display = 'none';
+  const p = $('qPassage'); if (q.passage) { p.innerHTML = passageHtml(q, 'pmk'); p.style.display = 'block'; const m = p.querySelector('mark.pmk, b.tgt-word'); if (m) setTimeout(() => m.scrollIntoView({ block: 'center' }), 60); } else p.style.display = 'none';
+  $('qText').innerHTML = q.question;
+  $('pads').innerHTML = opts.map((o, k) => '<button class="pad ' + 'abcd'[k] + '" data-i="' + k + '"><div class="key">' + LETTERS[k] + '</div><div class="plabel">' + o.text + '</div></button>').join('');
+  const pads = [...$('pads').children]; pads.forEach(b => b.onclick = () => Exam.pick(+b.dataset.i));
+  const fb = $('fb'), ci = opts.findIndex(o => o.correct);
+  if (ans) {
+    pads.forEach(b => b.classList.add('disabled'));
+    if (ans.ok) pads[ans.pick].classList.add('correct'); else { pads[ans.pick].classList.add('wrong'); pads[ci].classList.add('correct'); }
+    fb.className = 'fb show ' + (ans.ok ? 'ok' : 'no');
+    $('fbText').innerHTML = (ans.ok ? '🎉 PERFECT BEAT! +' + ans.pts + ' PTS' : '❌ SCRATCH ERROR! Correct: ' + opts[ci].text) + '<small>' + (q.explanation || '') + (q.evidence ? ' 📌 Evidence is highlighted in yellow in the passage.' : '') + ' 🔒 Locked.</small>';
+    showEvidence(q, $('qPassage'));
+  } else {
+    fb.className = 'fb';
+    (Exam.S.elim[i] || []).forEach(k => pads[k].classList.add('eliminated'));
+  }
+  $('btnPrev').disabled = i === 0; $('btnSkip').textContent = ans ? 'Next question ➜' : 'Skip ↷ (bỏ qua)';
+  hud();
+}
+
+Exam.setup({
+  render,
+  answered: (i, a) => { a.ok ? Sound.correct() : Sound.wrong(); },
+  tick: (t, low) => { $('hTime').textContent = fmtTime(Math.max(0, t)); $('timeBox').classList.toggle('low', low); },
+  allDone: () => { $('btnSubmit').classList.add('pulse'); Exam.toast('✅ All questions answered – press Submit (Nộp bài)!'); },
+  timeUp: () => Exam.toast("⏰ Time's up! Your test is submitted."),
+  finish: (r) => {
+    Sound.stopBgm(); setBgm(false); Sound.win(); show('screenSummary');
+    $('sScore').textContent = r.score; $('sOk').textContent = r.right + ' / ' + r.N; $('sUn').textContent = r.un; $('sAcc').textContent = r.acc + '%'; $('sCombo').textContent = r.maxCombo + 'x'; $('sTime').textContent = fmtTime(r.secs);
+    $('rank').textContent = rankFor(r.acc, RANKS);
+    $('sumTitle').textContent = (P.name ? P.name + (P.cls ? ' (' + P.cls + ')' : '') + "'s " : '') + 'Victory Mix';
+    renderReview($('reviewList'), r.missed, '🌟 PERFECT SESSION! You answered every question correctly!');
+  }
+});
+
+function begin() { Sound.init(); Sound.startBgm('beat'); setBgm(!Sound.muted); $('btnSubmit').classList.remove('pulse'); Exam.navBuild($('nav')); show('screenGame'); Exam.start(); }
+function goHome() { Exam.stop(); Sound.stopBgm(); setBgm(false); show('screenStart'); }
+function initStatic() {
+  $('gTitle').textContent = META.brand || 'DJ KNOWLEDGE'; $('gSub').textContent = META.subtitle || '';
+  $('sBadge').textContent = '🎧 ' + (META.badge || 'DJ KNOWLEDGE LAUNCHPAD'); coverTitle($('sTitle'), META.title || '');
+  $('sLead').textContent = META.lead || 'Hit the right sound pads to build your music track and become the Ultimate Knowledge DJ!';
+  $('lvlCards').innerHTML = LEVELS.map(l => '<div class="lvl"><h4>' + l.name + '</h4><p>' + (l.desc || '') + '</p></div>').join('');
+  $('rules').textContent = Exam.rulesText();
+  if (META.askStudentInfo === false) document.querySelectorAll('.fg').forEach(f => { f.style.display = 'none'; f.querySelector('input').required = false; });
+}
+$('form').onsubmit = (e) => e.preventDefault();
+$('btnStart').onclick = () => { P.name = $('stName').value.trim(); P.cls = $('stClass').value.trim(); begin(); };
+$('btnReplay').onclick = begin; $('btnHome').onclick = $('btnHome2').onclick = goHome;
+$('btnPrev').onclick = () => Exam.go(Exam.S.cur - 1);
+$('btnSkip').onclick = () => { const r = Exam.skipOrNext(); if (r === 'none') Exam.toast('You answered every question – press Submit (Nộp bài).'); else if (r === 'self') Exam.toast('This is your only unanswered question.'); };
+$('btnSubmit').onclick = () => Exam.submit();
+$('pw5050').onclick = () => { if (Exam.use5050()) Sound.tone(850, 'sine', .1, .15); };
+$('pwTime').onclick = () => { if (Exam.addTime()) { Sound.tone(950, 'triangle', .15, .15); Exam.toast('⏳ +2 minutes'); hud(); } };
+$('pw2x').onclick = () => { if (Exam.use2x()) Exam.toast('⚡ 2X points for this question'); };
+$('btnAudio').onclick = () => { const m = Sound.toggle('beat'); $('aIcon').textContent = m ? '🔇' : '🔊'; $('aText').textContent = m ? 'SOUND: OFF' : 'SOUND: ON'; setBgm(!m && !!Sound.timer); };
+window.addEventListener('keydown', (e) => {
+  if (!$('screenGame').classList.contains('active') || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase(), i = ['1', '2', '3', '4'].includes(k) ? +k - 1 : ['a', 'b', 'c', 'd'].indexOf(k);
+  if (i > -1 && Exam.opts()[i]) Exam.pick(i); else if (e.key === 'ArrowLeft') Exam.go(Exam.S.cur - 1); else if (e.key === 'ArrowRight') Exam.go(Exam.S.cur + 1);
+});
+initStatic();
+</script>
+</body>
+</html>

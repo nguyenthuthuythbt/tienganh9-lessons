@@ -1,0 +1,5 @@
+<!doctype html><body><script>
+window.kq={};async function chay(list){for(const n of list){const f=document.createElement('iframe');f.style.cssText='width:1200px;height:800px';const e=[];document.body.append(f);
+await new Promise(r=>{f.onload=r;f.src='/hk2/revision/'+n;setTimeout(()=>{try{f.contentWindow.addEventListener('error',x=>e.push(x.message))}catch(_){}} ,0)});
+await new Promise(r=>setTimeout(r,500));const d=f.contentDocument;kq[n]={err:e,btn:[...d.querySelectorAll('button')].filter(b=>b.offsetParent).map(b=>b.innerText.trim().slice(0,22)).slice(0,5),len:d.body.innerText.length};f.remove()}return kq}
+</script></body>

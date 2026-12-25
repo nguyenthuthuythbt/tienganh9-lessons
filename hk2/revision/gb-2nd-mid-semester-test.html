@@ -1,0 +1,2796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GB - 2nd Mid-Semester Test – Grade 9</title>
+  <style>
+    :root {
+      /* Stained-Glass Emerald Teal, Burnt Amber & Lime Sail Palette from Reference Image */
+      --bg-studio: #041816;
+      --bg-panel: #082925;
+      --bg-card: #0e3b35;
+      --bg-elevated: #154d45;
+      --border-subtle: #1f6359;
+      --border-amber: #f59e0b;
+      --text-primary: #fefce8;
+      --text-secondary: #fde68a;
+      --accent-amber: #f59e0b;
+      --accent-orange: #ea580c;
+      --accent-gold: #fde047;
+      --accent-lime: #bef264;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-studio: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-studio);
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 16%, #fde047 65%, transparent 100%),
+        radial-gradient(2px 2px at 36% 9%, #bef264 60%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 66% 15%, #fde047 65%, transparent 100%),
+        radial-gradient(2px 2px at 84% 22%, #f59e0b 60%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 24% 76%, #bef264 60%, transparent 100%),
+        radial-gradient(2px 2px at 76% 84%, #fefce8 60%, transparent 100%),
+        radial-gradient(circle at 50% 0%, #0d4039 0%, #041816 78%);
+      color: var(--text-primary);
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom thick high-contrast scrollbar */
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #041816;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #f59e0b, #ea580c);
+      border-radius: 8px;
+      border: 2px solid #041816;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #bef264;
+    }
+
+    /* Top Header Studio Bar */
+    .studio-header {
+      background: linear-gradient(90deg, #031210 0%, #0b3631 50%, #031210 100%);
+      border-bottom: 2px solid #d97706;
+      padding: 10px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 24px rgba(245, 158, 11, 0.2);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #bef264, #f59e0b, #ea580c);
+      color: #041816;
+      font-weight: 900;
+      font-size: 1.25rem;
+      padding: 8px 14px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45);
+    }
+
+    .brand-title {
+      font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fde047;
+    }
+
+    .brand-sub {
+      font-size: 1rem;
+      color: #bef264;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-studio {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .btn-studio:hover {
+      background: var(--bg-elevated);
+      border-color: var(--accent-amber);
+      transform: translateY(-1px);
+    }
+
+    .btn-studio:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary-amber {
+      background: linear-gradient(135deg, #bef264, #f59e0b, #ea580c);
+      color: #041816;
+      border-color: #fef08a;
+      font-weight: 900;
+    }
+
+    .btn-primary-amber:hover {
+      background: linear-gradient(135deg, #d9f99d, #fbbf24, #f97316);
+      border-color: #ffffff;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #041816;
+      border-color: #bef264;
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 10px 24px;
+      box-shadow: 0 4px 16px rgba(234, 88, 12, 0.45);
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #bef264, #f59e0b);
+    }
+
+    /* Welcome / Cover Overlay inside Studio */
+    .start-screen {
+      min-height: calc(100vh - 76px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .start-card {
+      max-width: 920px;
+      width: 100%;
+      background: linear-gradient(180deg, #0a332e 0%, #041a17 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(190, 242, 100, 0.14);
+      text-align: center;
+    }
+
+    .start-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #bef264, #fde047, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .start-subtitle {
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      color: #fde68a;
+      margin-bottom: 28px;
+      font-weight: 600;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+
+    .rule-item {
+      background: var(--bg-card);
+      border: 1px solid #267367;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .rule-item h3 {
+      color: #bef264;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .rule-item p {
+      color: #fefce8;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .btn-start-huge {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      padding: 18px 46px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #bef264, #f59e0b, #ea580c);
+      color: #041816;
+      font-weight: 900;
+      border: 3px solid #fef08a;
+      cursor: pointer;
+      box-shadow: 0 10px 32px rgba(245, 158, 11, 0.5);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-start-huge:hover {
+      transform: scale(1.03);
+    }
+    /* Stage / 40-Question Navigator Bar inside Left Column */
+    .navigator-panel {
+      background: #051f1c;
+      border: 2px solid #1f6359;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .nav-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stage-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      color: #fde68a;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .stage-btn.active {
+      background: linear-gradient(135deg, #bef264, #f59e0b);
+      border-color: #fef08a;
+      color: #041816;
+      font-weight: 900;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fde68a;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .q-palette {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .q-palette {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .q-pill {
+      min-height: 42px;
+      border-radius: 9px;
+      border: 2px solid #1f6359;
+      background: #092c27;
+      color: #fefce8;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+
+    .q-pill:hover {
+      transform: translateY(-2px);
+      border-color: #bef264;
+    }
+
+    .q-pill.answered {
+      background: #134e46;
+      border-color: #f59e0b;
+      color: #fde047;
+    }
+
+    .q-pill.current {
+      outline: 3px solid #bef264;
+      outline-offset: 1px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #fef08a;
+      color: #041816;
+    }
+
+    /* Strict 2-Column Layout: Left Stage & Reading | Right Navigator & Question */
+    .workspace-container {
+      display: none;
+      width: 100%;
+      padding: 8px 16px 24px;
+    }
+
+    .split-stage {
+      display: grid;
+      grid-template-columns: minmax(280px, 42%) minmax(340px, 58%);
+      gap: 16px;
+      align-items: start;
+      width: 100%;
+      margin-top: 0;
+    }
+
+    @media (max-width: 640px) {
+      .split-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .right-column-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Stage / 40-Question Navigator Bar inside Right Column */
+    .navigator-panel {
+      background: var(--bg-panel);
+      border: 2px solid #2b446e;
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stage-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      color: #fde68a;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .stage-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #fde047;
+      color: #05080f;
+      font-weight: 900;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fde68a;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .q-palette {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .q-palette {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .q-pill {
+      min-height: 42px;
+      border-radius: 9px;
+      border: 2px solid #2b446e;
+      background: #0f1c30;
+      color: #fffbeb;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+
+    .q-pill:hover {
+      transform: translateY(-2px);
+      border-color: #fbbf24;
+    }
+
+    .q-pill.answered {
+      background: #1d3b66;
+      border-color: #f59e0b;
+      color: #fde047;
+    }
+
+    .q-pill.current {
+      outline: 3px solid #fde047;
+      outline-offset: 1px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #fef08a;
+      color: #05080f;
+    }
+
+    .q-pill.unanswered-alert {
+      border-color: #f43f5e;
+      background: rgba(244, 63, 94, 0.28);
+      animation: pulseWarn 1.2s infinite;
+    }
+
+    .q-pill.review-correct {
+      background: #059669 !important;
+      border-color: #6ee7b7 !important;
+      color: #ffffff !important;
+    }
+
+    .q-pill.review-wrong {
+      background: #e11d48 !important;
+      border-color: #fda4af !important;
+      color: #ffffff !important;
+    }
+
+    .q-pill .flag-star {
+      position: absolute;
+      top: -6px;
+      right: -3px;
+      font-size: 0.85rem;
+      color: #fde047;
+      text-shadow: 0 1px 3px #000;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65); }
+      50% { box-shadow: 0 0 0 6px rgba(244, 63, 94, 0); }
+    }
+
+    /* Left Panel: Interactive Picture Reveal Board & Passage */
+    .left-game-panel {
+      background: var(--bg-panel);
+      border: 2px solid #d97706;
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-studio);
+      position: sticky;
+      top: 82px;
+      min-width: 0;
+    }
+
+    @media (max-width: 640px) {
+      .left-game-panel {
+        position: static;
+      }
+    }
+
+    .game-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid #267367;
+    }
+
+    .status-label {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #bef264;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #041816;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #d97706;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ea580c, #f59e0b, #bef264);
+      transition: width 0.35s ease;
+    }
+
+    .puzzle-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 250px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #f59e0b;
+      background: #041816;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+    }
+
+    .artwork-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tiles-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 2px;
+      padding: 2px;
+      background: rgba(4, 24, 22, 0.15);
+      transition: opacity 0.25s ease;
+    }
+
+    .tiles-overlay.peek-mode {
+      opacity: 0.08;
+    }
+
+    .puzzle-tile {
+      background: linear-gradient(145deg, rgba(14, 59, 53, 0.88), rgba(5, 29, 26, 0.92));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fde68a;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+
+    .puzzle-tile:hover {
+      border-color: #bef264;
+      color: #bef264;
+    }
+
+    .puzzle-tile.active-tile {
+      border: 2px solid #bef264;
+      background: linear-gradient(145deg, #9a3412, #431407);
+      color: #fef08a;
+      transform: scale(0.96);
+    }
+
+    .puzzle-tile.opened {
+      opacity: 0.12;
+      background: transparent;
+      border-color: rgba(190, 242, 100, 0.25);
+      color: transparent;
+    }
+
+    .puzzle-tile.opened:hover {
+      opacity: 0.78;
+      background: rgba(4, 24, 22, 0.82);
+      color: #bef264;
+    }
+
+    .status-label {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #05080f;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #d97706;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ea580c, #f59e0b, #fde047);
+      transition: width 0.35s ease;
+    }
+
+    .puzzle-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 250px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #f59e0b;
+      background: #05080f;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .artwork-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tiles-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 2px;
+      padding: 2px;
+      background: rgba(5, 8, 15, 0.15);
+      transition: opacity 0.25s ease;
+    }
+
+    .tiles-overlay.peek-mode {
+      opacity: 0.08;
+    }
+
+    .puzzle-tile {
+      background: linear-gradient(145deg, rgba(19, 33, 56, 0.86), rgba(8, 15, 29, 0.9));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fde68a;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+
+    .puzzle-tile:hover {
+      border-color: #fde047;
+      color: #fde047;
+    }
+
+    .puzzle-tile.active-tile {
+      border: 2px solid #fde047;
+      background: linear-gradient(145deg, #9a3412, #431407);
+      color: #fef08a;
+      transform: scale(0.96);
+    }
+
+    .puzzle-tile.opened {
+      opacity: 0.12;
+      background: transparent;
+      border-color: rgba(253, 224, 71, 0.25);
+      color: transparent;
+    }
+
+    .puzzle-tile.opened:hover {
+      opacity: 0.75;
+      background: rgba(5, 8, 15, 0.8);
+      color: #fde047;
+    }
+
+    .puzzle-tile.wrong-tile {
+      border-color: #f43f5e;
+      background: linear-gradient(145deg, rgba(136, 19, 55, 0.88), rgba(76, 5, 25, 0.92));
+      color: #fda4af;
+      animation: shakeTile 0.35s ease;
+    }
+
+    @keyframes shakeTile {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .puzzle-tile.fully-revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Left Panel: Smoothly glides up & down with scroll so the whole frame stays aligned */
+    .left-game-panel {
+      background: var(--bg-panel);
+      border: 2px solid #d97706;
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-studio);
+      position: relative;
+      top: 0;
+      margin-top: 0;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      min-width: 0;
+    }
+
+    .navigator-panel {
+      background: #080f1d;
+      border: 2px solid #2b446e;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .picture-follower-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Reading Passage Box (Scrollable, High-Contrast Scrollbar) */
+    .passage-box {
+      background: #06211e;
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 18px 22px;
+      max-height: 360px;
+      overflow-y: scroll;
+      font-size: clamp(19px, 1.55vw, 22px);
+      line-height: 1.85;
+      color: #fefce8;
+    }
+
+    .passage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1f6359;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #bef264;
+    }
+
+    /* Blank Badge in Reading Passage & Question */
+    .blank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 12px;
+      margin: 0 4px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #bef264, #f59e0b);
+      color: #041816;
+      font-weight: 900;
+      font-size: 1.05em;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.5);
+    }
+
+    .blank-badge.inactive-blank {
+      background: #154d45;
+      color: #fde68a;
+      box-shadow: none;
+    }
+
+    .target-keyword {
+      font-weight: 900;
+      color: #bef264;
+      background: rgba(245, 158, 11, 0.28);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border-bottom: 3px solid #bef264;
+    }
+
+    .evidence-highlight {
+      font-weight: 900;
+      color: #041816;
+      background: #bef264;
+      padding: 2px 8px;
+      border-radius: 6px;
+      box-shadow: 0 0 14px rgba(190, 242, 100, 0.75);
+    }
+
+    /* Right Panel: Extra Large Question & 2-Row Answer Grid */
+    .right-question-panel {
+      background: var(--bg-panel);
+      border: 2px solid #1f6359;
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-studio);
+    }
+
+    .q-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #1f6359;
+    }
+
+    .q-number-tag {
+      background: linear-gradient(135deg, #bef264, #f59e0b);
+      color: #041816;
+      font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+      font-weight: 900;
+      padding: 8px 18px;
+      border-radius: 12px;
+    }
+
+    .q-section-tag {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fdba74;
+    }
+
+    .btn-flag {
+      min-height: 46px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 2px solid #267367;
+      color: #fefce8;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-flag.flagged {
+      background: #7c2d12;
+      border-color: #bef264;
+      color: #fef08a;
+    }
+
+    .q-instruction {
+      font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+      color: #fdba74;
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* Large Question Stem */
+    .q-stem-box {
+      background: #051f1c;
+      border: 2px solid #1f6359;
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: clamp(20px, 2vw, 28px);
+      font-weight: 800;
+      line-height: 1.5;
+      color: #fefce8;
+    }
+
+    .sign-svg-wrapper {
+      display: flex;
+      justify-content: center;
+      margin: 14px 0 4px;
+    }
+
+    /* Bold colored underline for pronunciation */
+    u.phonetic-u {
+      text-decoration: underline;
+      text-decoration-color: #f97316;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+      color: #bef264;
+      font-weight: 900;
+      padding: 0 2px;
+    }
+
+    .clue-bold {
+      color: #bef264;
+      font-weight: 900;
+      background: rgba(234, 88, 12, 0.35);
+      padding: 1px 7px;
+      border-radius: 6px;
+      border-bottom: 2px solid #f59e0b;
+    }
+
+    /* 2-Row Answer Grid (2 columns x 2 rows) */
+    .options-grid-2row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .options-grid-2row.vertical-4row {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 720px) {
+      .options-grid-2row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-card {
+      min-height: 68px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 3px solid #2b446e;
+      color: #fffbeb;
+      font-size: clamp(18px, 1.6vw, 24px);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
+      line-height: 1.35;
+    }
+
+    .option-card:hover {
+      background: var(--bg-elevated);
+      border-color: #f59e0b;
+      transform: translateY(-2px);
+    }
+
+    .option-card.selected {
+      background: linear-gradient(135deg, #273e66, #172742);
+      border-color: #fde047;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.4);
+    }
+
+    .option-card.correct-ans {
+      background: #064e3b !important;
+      border-color: #34d399 !important;
+      color: #ecfdf5 !important;
+    }
+
+    .option-card.wrong-ans {
+      background: #881337 !important;
+      border-color: #fb7185 !important;
+      color: #fff1f2 !important;
+    }
+
+    .opt-letter {
+      min-width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #05080f;
+      border: 2px solid #d97706;
+      color: #fde047;
+      font-weight: 900;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-card.selected .opt-letter {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #05080f;
+      border-color: #ffffff;
+    }
+
+    /* Review Explanation Box (Shown ONLY after Submit) */
+    .explanation-box {
+      display: none;
+      background: #092420;
+      border: 2px solid #10b981;
+      border-radius: 16px;
+      padding: 18px 22px;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: #ecfdf5;
+    }
+
+    .explanation-box.wrong-exp {
+      background: #2b101b;
+      border-color: #f43f5e;
+    }
+
+    .exp-title {
+      font-weight: 900;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+      color: #34d399;
+    }
+
+    .explanation-box.wrong-exp .exp-title {
+      color: #fda4af;
+    }
+
+    /* Bottom Navigation Controls */
+    .q-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 2px solid #2b446e;
+    }
+
+    .btn-nav-large {
+      min-height: 54px;
+      padding: 12px 26px;
+      border-radius: 14px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid #3b598a;
+      background: var(--bg-card);
+      color: #fffbeb;
+    }
+
+    .btn-nav-large:hover:not(:disabled) {
+      background: var(--bg-elevated);
+      border-color: #fde047;
+    }
+
+    .btn-nav-large:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Custom Modal Dialog (Replaces alert/confirm) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.86);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-card {
+      background: var(--bg-panel);
+      border: 3px solid #f59e0b;
+      border-radius: 22px;
+      max-width: 620px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+
+    .modal-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #fde047;
+      margin-bottom: 12px;
+    }
+
+    .modal-body {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #fffbeb;
+      margin-bottom: 24px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* Score Summary Banner in Review Mode */
+    .score-banner {
+      display: none;
+      background: linear-gradient(135deg, #0e3b35 0%, #2b180a 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 14px 20px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .score-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .score-highlight {
+      color: #bef264;
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP STUDIO HEADER -->
+  <header class="studio-header">
+    <div class="brand-box">
+      <div class="brand-badge feed-name"></div>
+      <div>
+        <div class="brand-title">KNOWLEDGE PICTURE REVEAL</div>
+        <div class="brand-sub">Grade <span class="feed-grade"></span> • <span class="feed-name"></span></div>
+      </div>
+    </div>
+
+    <div class="header-actions" id="headerControls" style="display: none;">
+      <button type="button" class="btn-studio" id="btnSoundToggle" title="Toggle Sound Effects">
+        🔊 SFX: ON
+      </button>
+      <button type="button" class="btn-studio" id="btnHome">
+        🏠 HOME
+      </button>
+      <button type="button" class="btn-studio" id="btnRestart">
+        🔄 RESTART
+      </button>
+      <button type="button" class="btn-studio btn-submit" id="btnSubmitTest">
+        ✅ SUBMIT TEST
+      </button>
+    </div>
+  </header>
+
+  <!-- START SCREEN -->
+  <section class="start-screen" id="startScreen">
+    <div class="start-card">
+      <div class="start-title">KNOWLEDGE PICTURE REVEAL • <span class="feed-name"></span></div>
+      <div class="start-subtitle">Complete all <span class="feed-n"></span> questions to unlock the hidden masterpiece!</div>
+
+      <div class="rules-grid">
+        <div class="rule-item">
+          <h3>1. Unlock <span class="feed-n"></span> Puzzle Tiles</h3>
+          <p>Each answered question opens its corresponding tile on the left stage. Choose any stage or question freely.</p>
+        </div>
+        <div class="rule-item">
+          <h3>2. Self-Paced Practice</h3>
+          <p>No countdown timer. Change your answers anytime, flag tricky questions (★), and check all <span class="feed-n"></span> before submitting.</p>
+        </div>
+        <div class="rule-item">
+          <h3>3. Evidence-Based Review</h3>
+          <p>After clicking SUBMIT, see your score, exact evidence highlighted in the reading passages, and detailed explanations.</p>
+        </div>
+      </div>
+
+      <button type="button" class="btn-start-huge" id="btnStartGame">
+        ▶ START PRACTICE (<span class="feed-n"></span> QUESTIONS)
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE (STRICT 2-COLUMN SPLIT) -->
+  <main class="workspace-container" id="workspaceContainer">
+
+    <!-- 2-COLUMN SPLIT: LEFT (TOP 40-Q BAR + BOTTOM PICTURE) | RIGHT (STUDENT WORKSPACE & PASSAGE) -->
+    <section class="split-stage">
+
+      <!-- LEFT COLUMN: TOP 40 QUESTIONS + BOTTOM PICTURE STAGE -->
+      <div class="left-game-panel" id="leftGamePanel">
+        <!-- TOP: STAGES + 40-QUESTION BAR -->
+        <section class="navigator-panel">
+          <div class="nav-top-row">
+            <div class="stage-tabs" id="stageTabs"></div>
+
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:#f59e0b;"></i>Current</span>
+              <span><i class="legend-dot" style="background:#059669;"></i>Correct</span>
+              <span><i class="legend-dot" style="background:#e11d48;"></i>Wrong</span>
+              <span><i class="legend-dot" style="background:#0f1c30; border:1px solid #2b446e;"></i>Empty</span>
+              <span>★ Flag</span>
+            </div>
+          </div>
+
+          <div class="q-palette" id="questionPalette"></div>
+        </section>
+
+        <!-- BOTTOM: 40-TILE HIDDEN PICTURE STAGE -->
+        <div class="picture-follower-box" id="pictureFollowerBox">
+          <div class="game-status-bar">
+            <span class="status-label" id="tileProgressLabel">🖼️ Tiles Unlocked: 0 / 40</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button type="button" class="btn-studio" id="btnPeekArt" style="min-height:36px; padding:4px 10px; font-size:0.9rem;">👁️ Peek Art</button>
+              <span style="font-weight:700; color:#fbbf24;" id="stageIndicatorText">Stage 1 / 5</span>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="tileProgressBar"></div>
+          </div>
+
+          <!-- 40-TILE HIDDEN PICTURE STAGE (Starry Night & Golden Clouds Canvas Artwork) -->
+          <div class="puzzle-frame" id="puzzleFrame">
+            <canvas class="artwork-canvas" id="artworkCanvas" width="800" height="600"></canvas>
+
+            <!-- 40 Interactive Tiles Overlay -->
+            <div class="tiles-overlay" id="tilesOverlay"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: SCORE BANNER + READING PASSAGE + STUDENT WORKSPACE -->
+      <div class="right-column-stack">
+
+        <!-- SCORE SUMMARY BANNER (Visible after Submit) -->
+        <div class="score-banner" id="scoreBanner">
+          <div class="score-stats">
+            <span>🎯 Result: <span class="score-highlight" id="scoreCountText">0 / 40</span></span>
+            <span>🏆 Grade (Scale 10): <span class="score-highlight" id="scoreTenText">0.00</span></span>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn-studio" id="btnFilterAll">All <span class="feed-n"></span></button>
+            <button type="button" class="btn-studio" id="btnFilterWrong">❌ Incorrect / Blank Only</button>
+          </div>
+        </div>
+
+        <!-- READING PASSAGE (Shown above question card when active) -->
+        <div class="passage-box" id="passageContainer" style="display: none;">
+          <div class="passage-header">
+            <span id="passageTitle">📖 READING PASSAGE</span>
+            <span>Scroll ↕</span>
+          </div>
+          <div id="passageContent"></div>
+        </div>
+
+        <!-- LARGE QUESTION & 2-ROW OPTION GRID (STUDENT WORKSPACE) -->
+        <div class="right-question-panel" id="rightQuestionPanel">
+          <div>
+            <div class="q-meta-bar">
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <span class="q-number-tag" id="qNumberLabel">Question 1</span>
+                <span class="q-section-tag" id="qSectionLabel">Phonetics</span>
+              </div>
+              <button type="button" class="btn-flag" id="btnFlagQuestion">☆ Flag for Review</button>
+            </div>
+
+            <p class="q-instruction" id="qInstruction" style="margin-top:14px;"></p>
+
+            <div class="q-stem-box" id="qStemBox" style="margin-top:14px;"></div>
+          </div>
+
+          <!-- 2-ROW ANSWER GRID -->
+          <div class="options-grid-2row" id="optionsGrid"></div>
+
+          <!-- EXPLANATION & EVIDENCE (Only visible after Submit) -->
+          <div class="explanation-box" id="explanationBox">
+            <div class="exp-title" id="expTitle"></div>
+            <div id="expBody"></div>
+          </div>
+
+          <!-- PREVIOUS / NEXT QUESTION BUTTONS -->
+          <div class="q-footer-nav">
+            <button type="button" class="btn-nav-large" id="btnPrevQ">⬅ Previous</button>
+            <span style="font-size:1.05rem; font-weight:700; color:#fdba74;" id="keyboardHint">
+              Keys: A–D • Arrows ← / →
+            </span>
+            <button type="button" class="btn-nav-large" id="btnNextQ">Next ➡</button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+
+  <!-- CUSTOM MODAL DIALOG -->
+  <div class="modal-backdrop" id="customModal">
+    <div class="modal-card">
+      <div class="modal-title" id="modalTitle">Notice</div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script id="game-data" type="application/json">{"meta": {"title": "GB - 2nd Mid-Semester Test – Grade 9", "school": "GB", "schoolCode": "GB", "grade": 9, "gradeLabel": "Grade 9", "term": "GKII", "totalMinutes": 45, "askStudentInfo": false, "lead": "GB - 2nd Mid-Semester Test – 40 questions in 45 minutes. Do the questions in any order, skip and come back!", "levels": [{"id": 1, "name": "Level 1: Sounds, Words & Grammar", "desc": "Questions 1-12"}, {"id": 2, "name": "Level 2: Notices, Texts & Cloze", "desc": "Questions 13-24"}, {"id": 3, "name": "Level 3: Meaning, Cues & Signs", "desc": "Questions 25-30"}, {"id": 4, "name": "Level 4: BOSS – Reading", "desc": "Questions 31-40", "boss": true}], "pageTitle": "GB - 2nd Mid-Semester Test – Grade 9", "subtitle": "GB - 2nd Mid-Semester Test • Grade 9", "badge": "GB - 2ND MID-SEMESTER TEST • GRADE 9", "reportName": "GB - 2nd Mid-Semester Test", "revision": false, "shuffleOptions": true}, "questions": [{"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "options": ["f<u>a<\/u>mily", "n<u>a<\/u>tural", "tr<u>a<\/u>vel", "destin<u>a<\/u>tion"], "correct": 3, "explanation": "'a' in destination is /eɪ/; in the others it is /æ/.", "tag": "PRONUNCIATION", "question": "Question 1."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "options": ["b<u>i<\/u>lingual", "flex<u>i<\/u>ble", "var<u>i<\/u>ety", "<u>i<\/u>tinerary"], "correct": 1, "explanation": "'i' in flexible is /ə/; in the others it is /aɪ/.", "tag": "PRONUNCIATION", "question": "Question 2."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "options": ["fluent", "ideal", "explore", "translate"], "correct": 0, "explanation": "fluent is stressed on syllable 1; the others on syllable 2.", "tag": "WORD STRESS", "question": "Question 3."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "options": ["translation", "cultural", "agency", "immigrant"], "correct": 0, "explanation": "translation is stressed on syllable 2; the others on syllable 1.", "tag": "WORD STRESS", "question": "Question 4."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["landscape", "location", "feature", "biodiversity"], "correct": 3, "explanation": "biodiversity = many different kinds of living things.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 5. The rainforest is home to an incredible level of _______, with thousands of different species living there."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["which", "whose", "when", "who"], "correct": 3, "explanation": "who: for a person (the tour guide).", "tag": "COMMUNICATION", "question": "Question 6. Phong and Minh are talking at the school’s canteen.<br>- Phong: “Who is this man in the photo of your trip?”<br>- Minh: He is the tour guide ______ helped us a lot during our trip to Ha Giang."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["can leave", "leave", "must leaving", "could leave"], "correct": 3, "explanation": "Reported question: can → could.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 7. They asked the tour guide if they _____ their luggage there."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["Thanks. I feel much better now.", "No problem! You’re welcome.", "Thanks. I don't need it.", "Thanks! It’s nice of you to say so."], "correct": 3, "explanation": "Thank the neighbour for the kind words.", "tag": "COMMUNICATION", "question": "Question 8. Phong and his neighbour are talking in front of their house.<br>- Phong: “I’ve heard that you’re moving to the US soon. I wish you all the best of luck”<br>- Neighbour: “______”"}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["package holiday", "self-guided tour", "homestay", "destination"], "correct": 0, "explanation": "package holiday = everything is arranged for you.", "tag": "COMMUNICATION", "question": "Question 9. Nick: What is special about this trip, Mum?<br>Mum: We have booked a __________, so we don't have to prepare anything for it."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["pick up", "look up", "catch up", "turn up"], "correct": 1, "explanation": "look up a word in the dictionary.", "tag": "COMMUNICATION", "question": "Question 10. - Mai: There are many new words in the text on eco-tourism that I can’t understand.<br>- Helen: You can __________ the new words in the dictionary."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["admire", "admired", "to admire", "admiring"], "correct": 3, "explanation": "can't help + V-ing.", "tag": "VOCABULARY & GRAMMAR", "question": "Question 11. Lan couldn’t help _____ the beauty of the scenery when she was at the mountain peak."}, {"level": 1, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["variation", "variable", "various", "varieties"], "correct": 3, "explanation": "many varieties of English (plural noun).", "tag": "VOCABULARY & GRAMMAR", "question": "Question 12. There are many __________ of English spoken around the world, each with its own unique accents and dialects."}, {"level": 2, "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", "options": ["a", "an", "the", "no articles"], "correct": 0, "explanation": "a travel agency (first mention, consonant sound).", "tag": "CLOZE", "question": "Question 13. Choose the best option for blank (13).", "passage": "TIPS FOR TRAVELLING SAFELY 1. Before you go: - Check your destination: Plan your itinerary carefully, or you should contact (13) ____ travel agency to have a look at package tours which they offer. 2. During your trip: - Choose safe transportation: Always wear a seat belt, and children should ride (14) _____ car seats. Find out other steps you can take to stay safe on the roads. - Choose safe food and drink: Bottled, canned, and hot drinks are usually safe to drink. Learn more about (15) _____ to choose safer food and drinks to prevent getting sick. - Be careful during water activities. Drowning is a major cause of death when traveling. (16) _____ water safety rules. 3. After Travel: If you traveled and feel sick, particularly if you have a fever, talk to a healthcare provider and tell them about any areas you recently traveled to.", "highlight": "(13)"}, {"level": 2, "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", "options": ["in", "on", "at", "of"], "correct": 0, "explanation": "ride in car seats.", "tag": "CLOZE", "question": "Question 14. Choose the best option for blank (14).", "passage": "TIPS FOR TRAVELLING SAFELY 1. Before you go: - Check your destination: Plan your itinerary carefully, or you should contact (13) ____ travel agency to have a look at package tours which they offer. 2. During your trip: - Choose safe transportation: Always wear a seat belt, and children should ride (14) _____ car seats. Find out other steps you can take to stay safe on the roads. - Choose safe food and drink: Bottled, canned, and hot drinks are usually safe to drink. Learn more about (15) _____ to choose safer food and drinks to prevent getting sick. - Be careful during water activities. Drowning is a major cause of death when traveling. (16) _____ water safety rules. 3. After Travel: If you traveled and feel sick, particularly if you have a fever, talk to a healthcare provider and tell them about any areas you recently traveled to.", "highlight": "(14)"}, {"level": 2, "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", "options": ["what", "when", "how", "who"], "correct": 2, "explanation": "how to choose = the way to choose.", "tag": "CLOZE", "question": "Question 15. Choose the best option for blank (15).", "passage": "TIPS FOR TRAVELLING SAFELY 1. Before you go: - Check your destination: Plan your itinerary carefully, or you should contact (13) ____ travel agency to have a look at package tours which they offer. 2. During your trip: - Choose safe transportation: Always wear a seat belt, and children should ride (14) _____ car seats. Find out other steps you can take to stay safe on the roads. - Choose safe food and drink: Bottled, canned, and hot drinks are usually safe to drink. Learn more about (15) _____ to choose safer food and drinks to prevent getting sick. - Be careful during water activities. Drowning is a major cause of death when traveling. (16) _____ water safety rules. 3. After Travel: If you traveled and feel sick, particularly if you have a fever, talk to a healthcare provider and tell them about any areas you recently traveled to.", "highlight": "(15)"}, {"level": 2, "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", "options": ["Watch", "Contact", "Follow", "Listen"], "correct": 2, "explanation": "follow the rules.", "tag": "CLOZE", "question": "Question 16. Choose the best option for blank (16).", "passage": "TIPS FOR TRAVELLING SAFELY 1. Before you go: - Check your destination: Plan your itinerary carefully, or you should contact (13) ____ travel agency to have a look at package tours which they offer. 2. During your trip: - Choose safe transportation: Always wear a seat belt, and children should ride (14) _____ car seats. Find out other steps you can take to stay safe on the roads. - Choose safe food and drink: Bottled, canned, and hot drinks are usually safe to drink. Learn more about (15) _____ to choose safer food and drinks to prevent getting sick. - Be careful during water activities. Drowning is a major cause of death when traveling. (16) _____ water safety rules. 3. After Travel: If you traveled and feel sick, particularly if you have a fever, talk to a healthcare provider and tell them about any areas you recently traveled to.", "highlight": "(16)"}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.", "options": ["b - a - c", "a - b - c", "c - b - a", "b - c - a"], "correct": 2, "explanation": "Planning (c) → slow drive (b) → arrived late but still enjoyed it (a).", "tag": "TEXT ORDER", "question": "Question 17. Put the sentences (a-c) in the correct order, then fill in the blank to make a logical text.<br><br>Last weekend, my family and I decided to visit the Crystal Caves. Everyone told me they were amazing, a true natural wonder. However, our trip wasn’t as smooth as we expected.<br>[ ___ ]<br>a. Although we arrived late, the cave was still open for visitors. We took many photos. We ate our picnic inside the cave. It was a very special experience.<br>b. The drive was supposed to take about two hours. However, the road was so congested that it took us around 4 hours to get to Crystal Caves.<br>c. We planned our itinerary carefully and packed the things that we needed for the trip the day before.", "passage": "Last weekend, my family and I decided to visit the Crystal Caves. Everyone told me they were amazing, a true natural wonder. However, our trip wasn’t as smooth as we expected. ______\na. Although we arrived late, the cave was still open for visitors. We took many photos. We ate our picnic inside the cave. It was a very special experience.\nb. The drive was supposed to take about two hours. However, the road was so congested that it took us around 4 hours to get to Crystal Caves.\nc. We planned our itinerary carefully and packed the things that we needed for the trip the day before.", "evidence": ["We planned our itinerary carefully and packed the things that we needed for the trip the day before.", "The drive was supposed to take about two hours.", "Although we arrived late, the cave was still open for visitors."]}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.", "options": ["It was a memorable adventure! We learned that even when things go wrong, you can still have a wonderful day.", "In the end, we had to return home without seeing the inside of Crystal Caves.", "Finally, we decided to cancel our trip and reschedule it to another day.", "Crystal Caves is an amazing attraction located in the Canada. It attracts thousands of visitors every year."], "correct": 0, "explanation": "Things went wrong but it was still a special day.", "tag": "TEXT ENDING", "question": "Question 18. Choose the sentence that most appropriately ends the text (in Question 17).", "passage": "Last weekend, my family and I decided to visit the Crystal Caves. Everyone told me they were amazing, a true natural wonder. However, our trip wasn’t as smooth as we expected. ______\na. Although we arrived late, the cave was still open for visitors. We took many photos. We ate our picnic inside the cave. It was a very special experience.\nb. The drive was supposed to take about two hours. However, the road was so congested that it took us around 4 hours to get to Crystal Caves.\nc. We planned our itinerary carefully and packed the things that we needed for the trip the day before.", "evidence": ["It was a very special experience."]}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "options": ["some", "a little", "a lot of", "much"], "correct": 0, "explanation": "some of the reasons.", "tag": "CLOZE", "question": "Question 19. Choose the best option for blank (19).", "passage": "Some people find it really difficult to learn English, and here are (19) ______ of the reasons. Firstly, English has one of the biggest vocabularies of all languages. Therefore, it is very hard for English learners to remember all the words and phrases as well as use them (20) ______ in different contexts.\nSecondly, English grammar is difficult for beginners. For example, there are twelve basic tenses in English. This (21) ______ learners feel confused when they have to use the tenses in different sentences as they often don’t have (22) ______ to practise using these tenses. Other grammatical points, such as prepositions, reported speech, and the passive voice are not any less challenging.\nThirdly, a lot of learners find (23) ______. Words which have the same combination of letters may be pronounced differently. For instance, the 'ou' in 'rough' is not pronounced the same (24) ______ that in 'through'. Another problem is sentence stress. Stress we put on different words may lead to the difference in meaning.\nIn general, English vocabulary, grammar, and pronunciation may make learning it not an easy task.", "highlight": "(19)"}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "options": ["correctly", "correct", "correction", "incorrect"], "correct": 0, "explanation": "use them correctly (adverb).", "tag": "CLOZE", "question": "Question 20. Choose the best option for blank (20).", "passage": "Some people find it really difficult to learn English, and here are (19) ______ of the reasons. Firstly, English has one of the biggest vocabularies of all languages. Therefore, it is very hard for English learners to remember all the words and phrases as well as use them (20) ______ in different contexts.\nSecondly, English grammar is difficult for beginners. For example, there are twelve basic tenses in English. This (21) ______ learners feel confused when they have to use the tenses in different sentences as they often don’t have (22) ______ to practise using these tenses. Other grammatical points, such as prepositions, reported speech, and the passive voice are not any less challenging.\nThirdly, a lot of learners find (23) ______. Words which have the same combination of letters may be pronounced differently. For instance, the 'ou' in 'rough' is not pronounced the same (24) ______ that in 'through'. Another problem is sentence stress. Stress we put on different words may lead to the difference in meaning.\nIn general, English vocabulary, grammar, and pronunciation may make learning it not an easy task.", "highlight": "(20)"}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "options": ["makes", "gives", "allows", "gets"], "correct": 0, "explanation": "make + somebody + V: makes learners feel confused.", "tag": "CLOZE", "question": "Question 21. Choose the best option for blank (21).", "passage": "Some people find it really difficult to learn English, and here are (19) ______ of the reasons. Firstly, English has one of the biggest vocabularies of all languages. Therefore, it is very hard for English learners to remember all the words and phrases as well as use them (20) ______ in different contexts.\nSecondly, English grammar is difficult for beginners. For example, there are twelve basic tenses in English. This (21) ______ learners feel confused when they have to use the tenses in different sentences as they often don’t have (22) ______ to practise using these tenses. Other grammatical points, such as prepositions, reported speech, and the passive voice are not any less challenging.\nThirdly, a lot of learners find (23) ______. Words which have the same combination of letters may be pronounced differently. For instance, the 'ou' in 'rough' is not pronounced the same (24) ______ that in 'through'. Another problem is sentence stress. Stress we put on different words may lead to the difference in meaning.\nIn general, English vocabulary, grammar, and pronunciation may make learning it not an easy task.", "highlight": "(21)"}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "options": ["enough time", "too much time", "time enough", "such time"], "correct": 0, "explanation": "enough time = as much time as needed.", "tag": "CLOZE", "question": "Question 22. Choose the best option for blank (22).", "passage": "Some people find it really difficult to learn English, and here are (19) ______ of the reasons. Firstly, English has one of the biggest vocabularies of all languages. Therefore, it is very hard for English learners to remember all the words and phrases as well as use them (20) ______ in different contexts.\nSecondly, English grammar is difficult for beginners. For example, there are twelve basic tenses in English. This (21) ______ learners feel confused when they have to use the tenses in different sentences as they often don’t have (22) ______ to practise using these tenses. Other grammatical points, such as prepositions, reported speech, and the passive voice are not any less challenging.\nThirdly, a lot of learners find (23) ______. Words which have the same combination of letters may be pronounced differently. For instance, the 'ou' in 'rough' is not pronounced the same (24) ______ that in 'through'. Another problem is sentence stress. Stress we put on different words may lead to the difference in meaning.\nIn general, English vocabulary, grammar, and pronunciation may make learning it not an easy task.", "highlight": "(22)"}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "options": ["very confusing is English pronunciation", "English pronunciation very confusing", "English pronunciation is very confusing", "very confusing English pronunciation"], "correct": 1, "explanation": "find + something + adjective: find English pronunciation very confusing.", "tag": "CLOZE", "question": "Question 23. Choose the best option for blank (23).", "passage": "Some people find it really difficult to learn English, and here are (19) ______ of the reasons. Firstly, English has one of the biggest vocabularies of all languages. Therefore, it is very hard for English learners to remember all the words and phrases as well as use them (20) ______ in different contexts.\nSecondly, English grammar is difficult for beginners. For example, there are twelve basic tenses in English. This (21) ______ learners feel confused when they have to use the tenses in different sentences as they often don’t have (22) ______ to practise using these tenses. Other grammatical points, such as prepositions, reported speech, and the passive voice are not any less challenging.\nThirdly, a lot of learners find (23) ______. Words which have the same combination of letters may be pronounced differently. For instance, the 'ou' in 'rough' is not pronounced the same (24) ______ that in 'through'. Another problem is sentence stress. Stress we put on different words may lead to the difference in meaning.\nIn general, English vocabulary, grammar, and pronunciation may make learning it not an easy task.", "highlight": "(23)"}, {"level": 2, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "options": ["as", "from", "to", "of"], "correct": 0, "explanation": "the same as.", "tag": "CLOZE", "question": "Question 24. Choose the best option for blank (24).", "passage": "Some people find it really difficult to learn English, and here are (19) ______ of the reasons. Firstly, English has one of the biggest vocabularies of all languages. Therefore, it is very hard for English learners to remember all the words and phrases as well as use them (20) ______ in different contexts.\nSecondly, English grammar is difficult for beginners. For example, there are twelve basic tenses in English. This (21) ______ learners feel confused when they have to use the tenses in different sentences as they often don’t have (22) ______ to practise using these tenses. Other grammatical points, such as prepositions, reported speech, and the passive voice are not any less challenging.\nThirdly, a lot of learners find (23) ______. Words which have the same combination of letters may be pronounced differently. For instance, the 'ou' in 'rough' is not pronounced the same (24) ______ that in 'through'. Another problem is sentence stress. Stress we put on different words may lead to the difference in meaning.\nIn general, English vocabulary, grammar, and pronunciation may make learning it not an easy task.", "highlight": "(24)"}, {"level": 3, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "options": ["“I am taking an eco-tour that time next week”, her son said.", "“he is taking an eco-tour this time next week”, her son said.", "“I am taking an eco-tour this time next week”, her son said.", "“I was taking an eco-tour this time next week”, her son said."], "correct": 2, "explanation": "Back to direct speech: that time the week after → this time next week.", "tag": "CLOSEST MEANING", "question": "Question 25. Her son said he was taking an eco-tour that time the week after."}, {"level": 3, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "options": ["English is a compulsory subject from Grade 3 to Grade 12 most Vietnamese schools teach it.", "English is a compulsory subject from Grade 3 to Grade 12 which most Vietnamese schools teach it.", "English is a compulsory subject from Grade 3 to Grade 12 which most Vietnamese schools teach.", "English is a compulsory subject from Grade 3 to Grade 12 whose most Vietnamese schools teach."], "correct": 2, "explanation": "which (object) joins the two sentences; no extra \"it\".", "tag": "CLOSEST MEANING", "question": "Question 26. English is a compulsory subject from Grade 3 to Grade 12. Most Vietnamese schools teach it."}, {"level": 3, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "options": ["Lan is bilingual in Vietnamese and English because she live in England for 5 years.", "Lan is bilingual in Vietnamese and English because she has lived in England for 5 years.", "Lan is bilingual with Vietnamese and English, but she lives in England for 5 years.", "Lan is bilingual in Vietnamese and English although she lives in England for 5 years."], "correct": 1, "explanation": "because + present perfect (has lived) for 5 years.", "tag": "SENTENCE BUILDING", "question": "Question 27. Lan / bilingual / Vietnamese / English / live / England / 5 years."}, {"level": 3, "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "options": ["We wanted to know whether we could go to Mount Fansipan by train.", "We said if we could go to Mount Fansipan by train.", "We asked that we could go to Mount Fansipan by train.", "We asked whether could we go to Mount Fansipan by train"], "correct": 0, "explanation": "Reported question: whether we could go.", "tag": "SENTENCE BUILDING", "question": "Question 28. We / go / Mount Fansipan / train / ."}, {"level": 3, "instruction": "Read the following sign or notice and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["The paint is dry and safe to touch.", "The paint is still wet, so please do not touch it.", "You are encouraged to touch the paint.", "The paint is not for public use."], "correct": 1, "explanation": "Wet paint: do not touch.", "tag": "SIGNS & NOTICES", "question": "Question 29. What does the sign mean?", "notice": "<div style='background:#fff;color:#111;border:4px solid #b8860b;border-radius:16px;padding:14px 18px;text-align:center;max-width:320px;margin:0 auto'><div style='width:0;height:0;margin:0 auto;border-left:80px solid transparent;border-right:80px solid transparent;border-bottom:138px solid #f4c430;position:relative'><div style='position:absolute;left:-40px;top:40px;width:80px;text-align:center;font-size:54px'>🖌️<\/div><\/div><div style='font-weight:900;font-size:1.25rem;letter-spacing:1px;color:#b8860b'>WET PAINT<\/div><div style='font-size:1rem;color:#333;margin-top:4px'>Do not touch<\/div><\/div>"}, {"level": 3, "instruction": "Read the following sign or notice and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "options": ["The trip is on Thursday.", "You can only book the ticket on Thursday.", "You can buy the school trip ticket from Ms. Hannah.", "You should talk to Ms. Hannah to buy a book by Thursday."], "correct": 2, "explanation": "Buy the trip ticket from Ms. Hannah.", "tag": "SIGNS & NOTICES", "question": "Question 30. What does this notice say?", "notice": "<div style='background:#fffbe6;color:#3b2f00;border:2px solid #e0c060;border-radius:6px;padding:14px 18px;font-family:Georgia,serif;font-size:1.08rem;line-height:1.5;box-shadow:3px 3px 0 #e0c060;text-align:left'>SCHOOL TRIP TO THE ZOO<br>Buy your ticket from Ms. Hannah before Thursday.<\/div>"}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["need to be careful", "may be flooded", "should not be accessed", "cannot be reached"], "correct": 3, "explanation": "inaccessible = cannot be reached.", "tag": "READING", "passage": "Son Doong Cave has become more famous after the American Broadcasting Company (ABC) aired a live programme featuring its magnificence on ‘Good Morning America' in May 2015.\nLocated in Quang Binh Province, Son Doong Cave was discovered by a local man named Ho Khanh in 1991, and became known internationally in 2009 thanks to British cavers, led by Howard Limbert. The cave was formed about 2 to 5 million years ago by river water eroding away the limestone underneath the mountain. It contains some of the tallest known stalagmites in the world - up to 70 metres tall. The cave is more than 200 metres wide, 150 metres high, and nearly 9 kilometres long, with caverns big enough to fit an entire street inside them. Son Doong Cave is recognised as the largest cave in the world by BCRA (British Cave Research Association) and selected as one of the most beautiful on earth by the BBC (British Broadcasting Corporation).\nIn August 2013, the first tourist group explored the cave on a guided tour. Permits are now required to access the cave and are made available on a limited basis. Only 500 permits were issued for the 2015 season, which runs from February to August. After August, heavy rains cause river levels to rise and make the cave largely inaccessible.", "target": "inaccessible", "question": "Question 31. The word <span class=\"tgt-word\">“inaccessible”<\/span> in paragraph 3 is CLOSEST in meaning to ____.", "evidence": ["After August, heavy rains cause river levels to rise and make the cave largely inaccessible."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["majestically", "locally", "world-wide", "globally"], "correct": 1, "explanation": "internationally ≠ locally.", "tag": "READING", "passage": "Son Doong Cave has become more famous after the American Broadcasting Company (ABC) aired a live programme featuring its magnificence on ‘Good Morning America' in May 2015.\nLocated in Quang Binh Province, Son Doong Cave was discovered by a local man named Ho Khanh in 1991, and became known internationally in 2009 thanks to British cavers, led by Howard Limbert. The cave was formed about 2 to 5 million years ago by river water eroding away the limestone underneath the mountain. It contains some of the tallest known stalagmites in the world - up to 70 metres tall. The cave is more than 200 metres wide, 150 metres high, and nearly 9 kilometres long, with caverns big enough to fit an entire street inside them. Son Doong Cave is recognised as the largest cave in the world by BCRA (British Cave Research Association) and selected as one of the most beautiful on earth by the BBC (British Broadcasting Corporation).\nIn August 2013, the first tourist group explored the cave on a guided tour. Permits are now required to access the cave and are made available on a limited basis. Only 500 permits were issued for the 2015 season, which runs from February to August. After August, heavy rains cause river levels to rise and make the cave largely inaccessible.", "target": "internationally", "question": "Question 32. The word <span class=\"tgt-word\">“internationally”<\/span> in paragraph 2 is OPPOSITE in meaning to ____.", "evidence": ["Located in Quang Binh Province, Son Doong Cave was discovered by a local man named Ho Khanh in 1991, and became known internationally in 2009 thanks to British cavers, led by Howard Limbert."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["An introduction of a well-known cave in Quang Binh, Vietnam.", "The history of cave exploration in Vietnam.", "The importance of Son Dong Cave to tourism in Quang Binh", "The geological formation of limestone caves."], "correct": 0, "explanation": "The text introduces Son Doong Cave in Quang Binh.", "tag": "READING", "passage": "Son Doong Cave has become more famous after the American Broadcasting Company (ABC) aired a live programme featuring its magnificence on ‘Good Morning America' in May 2015.\nLocated in Quang Binh Province, Son Doong Cave was discovered by a local man named Ho Khanh in 1991, and became known internationally in 2009 thanks to British cavers, led by Howard Limbert. The cave was formed about 2 to 5 million years ago by river water eroding away the limestone underneath the mountain. It contains some of the tallest known stalagmites in the world - up to 70 metres tall. The cave is more than 200 metres wide, 150 metres high, and nearly 9 kilometres long, with caverns big enough to fit an entire street inside them. Son Doong Cave is recognised as the largest cave in the world by BCRA (British Cave Research Association) and selected as one of the most beautiful on earth by the BBC (British Broadcasting Corporation).\nIn August 2013, the first tourist group explored the cave on a guided tour. Permits are now required to access the cave and are made available on a limited basis. Only 500 permits were issued for the 2015 season, which runs from February to August. After August, heavy rains cause river levels to rise and make the cave largely inaccessible.", "question": "Question 33. What is the passage mainly about?", "evidence": ["Son Doong Cave is recognised as the largest cave in the world by BCRA (British Cave Research Association) and selected as one of the most beautiful on earth by the BBC (British Broadcasting Corporation)."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["May 2015", "1991", "2009", "February to August"], "correct": 3, "explanation": "The season runs from February to August.", "tag": "READING", "passage": "Son Doong Cave has become more famous after the American Broadcasting Company (ABC) aired a live programme featuring its magnificence on ‘Good Morning America' in May 2015.\nLocated in Quang Binh Province, Son Doong Cave was discovered by a local man named Ho Khanh in 1991, and became known internationally in 2009 thanks to British cavers, led by Howard Limbert. The cave was formed about 2 to 5 million years ago by river water eroding away the limestone underneath the mountain. It contains some of the tallest known stalagmites in the world - up to 70 metres tall. The cave is more than 200 metres wide, 150 metres high, and nearly 9 kilometres long, with caverns big enough to fit an entire street inside them. Son Doong Cave is recognised as the largest cave in the world by BCRA (British Cave Research Association) and selected as one of the most beautiful on earth by the BBC (British Broadcasting Corporation).\nIn August 2013, the first tourist group explored the cave on a guided tour. Permits are now required to access the cave and are made available on a limited basis. Only 500 permits were issued for the 2015 season, which runs from February to August. After August, heavy rains cause river levels to rise and make the cave largely inaccessible.", "question": "Question 34. When can tourists explore the cave according to the text?", "evidence": ["Only 500 permits were issued for the 2015 season, which runs from February to August."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["there is a street inside Son Doong Cave", "the cave is always covered with rain water", "few tourists want to come to the cave", "tourists need permission to explore the cave"], "correct": 3, "explanation": "Permits are required to visit the cave.", "tag": "READING", "passage": "Son Doong Cave has become more famous after the American Broadcasting Company (ABC) aired a live programme featuring its magnificence on ‘Good Morning America' in May 2015.\nLocated in Quang Binh Province, Son Doong Cave was discovered by a local man named Ho Khanh in 1991, and became known internationally in 2009 thanks to British cavers, led by Howard Limbert. The cave was formed about 2 to 5 million years ago by river water eroding away the limestone underneath the mountain. It contains some of the tallest known stalagmites in the world - up to 70 metres tall. The cave is more than 200 metres wide, 150 metres high, and nearly 9 kilometres long, with caverns big enough to fit an entire street inside them. Son Doong Cave is recognised as the largest cave in the world by BCRA (British Cave Research Association) and selected as one of the most beautiful on earth by the BBC (British Broadcasting Corporation).\nIn August 2013, the first tourist group explored the cave on a guided tour. Permits are now required to access the cave and are made available on a limited basis. Only 500 permits were issued for the 2015 season, which runs from February to August. After August, heavy rains cause river levels to rise and make the cave largely inaccessible.", "question": "Question 35. From the passage, we know that ______.", "evidence": ["Permits are now required to access the cave and are made available on a limited basis."]}, {"level": 4, "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "options": ["Son Doong Cave's fame increased after being featured on a live American television program.", "Son Doong Cave was first discovered by a group of British cavers.", "The cave contains stalagmites that can reach up to 70 meters in height.", "Access to Son Doong Cave requires a permit on a limited basis."], "correct": 1, "explanation": "A local man, Ho Khanh, found it first.", "tag": "READING", "passage": "Son Doong Cave has become more famous after the American Broadcasting Company (ABC) aired a live programme featuring its magnificence on ‘Good Morning America' in May 2015.\nLocated in Quang Binh Province, Son Doong Cave was discovered by a local man named Ho Khanh in 1991, and became known internationally in 2009 thanks to British cavers, led by Howard Limbert. The cave was formed about 2 to 5 million years ago by river water eroding away the limestone underneath the mountain. It contains some of the tallest known stalagmites in the world - up to 70 metres tall. The cave is more than 200 metres wide, 150 metres high, and nearly 9 kilometres long, with caverns big enough to fit an entire street inside them. Son Doong Cave is recognised as the largest cave in the world by BCRA (British Cave Research Association) and selected as one of the most beautiful on earth by the BBC (British Broadcasting Corporation).\nIn August 2013, the first tourist group explored the cave on a guided tour. Permits are now required to access the cave and are made available on a limited basis. Only 500 permits were issued for the 2015 season, which runs from February to August. After August, heavy rains cause river levels to rise and make the cave largely inaccessible.", "question": "Question 36. Which of the following statement is NOT true according to the text?", "evidence": ["has become more famous after the American Broadcasting Company (ABC) aired a live programme", "up to 70 metres tall", "Permits are now required to access the cave"]}, {"level": 4, "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "options": ["well-known for its breathtaking limestone islands and clear waters", "Apart from the natural beauty, Ha Long Bay also offers a variety of activities", "it is crucial to protect the environment", "Tourism is important to the local economy"], "correct": 0, "explanation": "Ha Long Bay is well-known for its limestone islands.", "tag": "MISSING SENTENCES", "question": "Question 37. Choose the sentence or phrase that best fits blank (37).", "passage": "Visiting famous places is a popular activity for tourists globally. One of Viet Nam's most visited sites is Ha Long Bay, (37) _________. Each year, millions of visitors are drawn to this stunning destination. Many tourists take boat tours to explore the bay, allowing them to appreciate the beautiful scenery and learn about the rich local culture. Ha Long Bay offers a memorable experience for everyone who visits.\n(38) _________. Visitors can go kayaking, explore caves, or relax on one of the many small beaches. Some even stay overnight on boats, giving them more time to explore.\n(39) _________, providing jobs in hotels, restaurants, and tour companies. However, with so many visitors, (40) _________. Efforts are being made to reduce waste and preserve the bay for future generations. Ha Long Bay is not only a UNESCO World Heritage Site but also a place where people can enjoy nature and culture together.", "highlight": "(37)", "evidence": ["Each year, millions of visitors are drawn to this stunning destination"]}, {"level": 4, "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "options": ["well-known for its breathtaking limestone islands and clear waters", "Apart from the natural beauty, Ha Long Bay also offers a variety of activities", "it is crucial to protect the environment", "Tourism is important to the local economy"], "correct": 1, "explanation": "The next sentences list activities.", "tag": "MISSING SENTENCES", "question": "Question 38. Choose the sentence or phrase that best fits blank (38).", "passage": "Visiting famous places is a popular activity for tourists globally. One of Viet Nam's most visited sites is Ha Long Bay, (37) _________. Each year, millions of visitors are drawn to this stunning destination. Many tourists take boat tours to explore the bay, allowing them to appreciate the beautiful scenery and learn about the rich local culture. Ha Long Bay offers a memorable experience for everyone who visits.\n(38) _________. Visitors can go kayaking, explore caves, or relax on one of the many small beaches. Some even stay overnight on boats, giving them more time to explore.\n(39) _________, providing jobs in hotels, restaurants, and tour companies. However, with so many visitors, (40) _________. Efforts are being made to reduce waste and preserve the bay for future generations. Ha Long Bay is not only a UNESCO World Heritage Site but also a place where people can enjoy nature and culture together.", "highlight": "(38)", "evidence": ["Visitors can go kayaking, explore caves, or relax"]}, {"level": 4, "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "options": ["well-known for its breathtaking limestone islands and clear waters", "Apart from the natural beauty, Ha Long Bay also offers a variety of activities", "it is crucial to protect the environment", "Tourism is important to the local economy"], "correct": 3, "explanation": "Tourism gives jobs, so it is important to the economy.", "tag": "MISSING SENTENCES", "question": "Question 39. Choose the sentence or phrase that best fits blank (39).", "passage": "Visiting famous places is a popular activity for tourists globally. One of Viet Nam's most visited sites is Ha Long Bay, (37) _________. Each year, millions of visitors are drawn to this stunning destination. Many tourists take boat tours to explore the bay, allowing them to appreciate the beautiful scenery and learn about the rich local culture. Ha Long Bay offers a memorable experience for everyone who visits.\n(38) _________. Visitors can go kayaking, explore caves, or relax on one of the many small beaches. Some even stay overnight on boats, giving them more time to explore.\n(39) _________, providing jobs in hotels, restaurants, and tour companies. However, with so many visitors, (40) _________. Efforts are being made to reduce waste and preserve the bay for future generations. Ha Long Bay is not only a UNESCO World Heritage Site but also a place where people can enjoy nature and culture together.", "highlight": "(39)", "evidence": ["providing jobs in hotels, restaurants, and tour companies"]}, {"level": 4, "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "options": ["well-known for its breathtaking limestone islands and clear waters", "Apart from the natural beauty, Ha Long Bay also offers a variety of activities", "it is crucial to protect the environment", "Tourism is important to the local economy"], "correct": 2, "explanation": "With many visitors, protecting the environment matters.", "tag": "MISSING SENTENCES", "question": "Question 40. Choose the sentence or phrase that best fits blank (40).", "passage": "Visiting famous places is a popular activity for tourists globally. One of Viet Nam's most visited sites is Ha Long Bay, (37) _________. Each year, millions of visitors are drawn to this stunning destination. Many tourists take boat tours to explore the bay, allowing them to appreciate the beautiful scenery and learn about the rich local culture. Ha Long Bay offers a memorable experience for everyone who visits.\n(38) _________. Visitors can go kayaking, explore caves, or relax on one of the many small beaches. Some even stay overnight on boats, giving them more time to explore.\n(39) _________, providing jobs in hotels, restaurants, and tour companies. However, with so many visitors, (40) _________. Efforts are being made to reduce waste and preserve the bay for future generations. Ha Long Bay is not only a UNESCO World Heritage Site but also a place where people can enjoy nature and culture together.", "highlight": "(40)", "evidence": ["Efforts are being made to reduce waste and preserve the bay"]}]}</script>
+<script>
+/* ===== CORE ENGINE (shared by all 4 themes) — inlined by scripts/build_game.py ===== */
+const DATA = JSON.parse(document.getElementById('game-data').textContent);
+const META = DATA.meta || {};
+const QUESTIONS = DATA.questions || [];
+
+/* ---------- helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const fmtTime = (sec) => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+const shuffle = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+/* Levels: derived from meta.levels or from the "level" values in the questions */
+function getLevels() {
+  if (META.levels && META.levels.length) return META.levels;
+  const ids = [...new Set(QUESTIONS.map(q => q.level))].sort((a, b) => a - b);
+  return ids.map(id => ({ id, name: 'Level ' + id, desc: '' }));
+}
+const LEVELS = getLevels();
+const levelInfo = (id) => LEVELS.find(l => l.id === id) || { id, name: 'Level ' + id, desc: '' };
+const questionsOfLevel = (id) => QUESTIONS.filter(q => q.level === id);
+const isBossLevel = (id) => { const l = levelInfo(id); return !!l.boss || (id === LEVELS[LEVELS.length - 1].id && LEVELS.length > 1 && META.lastLevelIsBoss !== false); };
+
+/* A question's options, optionally shuffled while remembering the correct one */
+function buildOptions(q) {
+  const items = q.options.map((t, i) => ({ text: t, correct: i === q.correct }));
+  return (META.shuffleOptions && !q.noShuffle) ? shuffle(items) : items; // q.noShuffle: options referenced by letter in the passage (missing-phrase blocks)
+}
+
+/* Marks the target token (e.g. "(3)") inside a reading passage */
+function passageHtml(q, markClass) {
+  if (!q.passage) return '';
+  let html = escapeHtml(q.passage).replace(/\n/g, '<br>');
+  if (q.highlight) {
+    const re = new RegExp('(' + escapeHtml(q.highlight).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'g');
+    html = html.replace(re, '<mark class="' + (markClass || 'hl') + '">$1</mark>');
+  }
+  if (q.target) { // word under question: bold + coloured in the passage; q.targetIn = exact context sentence (e.g. "in paragraph 2")
+    const re = new RegExp('\\b(' + escapeHtml(q.target).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'g');
+    const wrap = (t) => t.replace(re, '<b class="tgt-word">$1</b>');
+    if (q.targetIn) { const ctx = escapeHtml(q.targetIn).replace(/\n/g, '<br>'), k = html.indexOf(ctx); if (k > -1) html = html.slice(0, k) + wrap(ctx) + html.slice(k + ctx.length); }
+    else html = wrap(html);
+  }
+  return html;
+}
+
+/* After an answer is revealed: highlight the evidence sentence(s) in the passage in yellow (q.evidence = string | string[]) */
+function showEvidence(q, el) {
+  if (!q.evidence || !el) return;
+  const list = Array.isArray(q.evidence) ? q.evidence : [q.evidence];
+  let first = null;
+  list.forEach(e => {
+    const re = new RegExp([...escapeHtml(e)].map(ch => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:<[^>]*>)*'));
+    el.innerHTML = el.innerHTML.replace(re, m => '<mark class="evd">' + m + '</mark>');
+  });
+  first = el.querySelector('mark.evd');
+  if (first) setTimeout(() => first.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+}
+
+/* Rank by accuracy; ranks = [[min, label], ...] sorted descending */
+function rankFor(acc, ranks) { for (const [min, label] of ranks) if (acc >= min) return label; return ranks[ranks.length - 1][1]; }
+
+/* Knowledge-review list (shared markup; each theme styles .rv-*) */
+function renderReview(container, items, perfectText) {
+  container.innerHTML = '';
+  if (!items.length) { container.innerHTML = '<div class="rv-perfect">' + perfectText + '</div>'; return; }
+  items.forEach((it, i) => {
+    const d = document.createElement('div');
+    d.className = 'rv-item';
+    d.innerHTML = '<div class="rv-q"><b>' + (i + 1) + '.</b> ' + it.q + '</div>' +
+      (it.yours ? '<div class="rv-yours">✗ Your answer: <s>' + it.yours + '</s></div>' : '') +
+      '<div class="rv-correct">✓ Correct answer: ' + it.correct + '</div>' +
+      '<div class="rv-note">💡 ' + (it.note || '') + '</div>';
+    container.appendChild(d);
+  });
+}
+
+/* ---------- sound (Web Audio, no files needed) ---------- */
+const Sound = {
+  ctx: null, muted: false, timer: null, step: 0,
+  init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); },
+  tone(f, type, dur, vol) {
+    if (this.muted) return; this.init();
+    try {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain(), t = this.ctx.currentTime;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(vol || 0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.15));
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + (dur || 0.15));
+    } catch (e) { }
+  },
+  seq(notes, gap, type, dur, vol) { notes.forEach((f, i) => setTimeout(() => this.tone(f, type, dur, vol), i * gap)); },
+  correct() { this.seq([523.25, 659.25, 783.99], 85, 'sine', 0.2, 0.16); },
+  wrong() { this.seq([220, 165], 130, 'triangle', 0.28, 0.14); },
+  levelUp() { this.seq([440, 554.37, 659.25, 880], 100, 'triangle', 0.22, 0.14); },
+  win() { this.seq([523.25, 659.25, 783.99, 1046.5], 150, 'sine', 0.35, 0.16); },
+  click() { this.tone(700, 'sine', 0.06, 0.08); },
+  /* gentle looping background (kind: 'beat' | 'calm') – kept quiet on purpose */
+  startBgm(kind) {
+    if (this.timer || this.muted) return; this.init(); this.step = 0;
+    const calm = [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 392.0, 349.23];
+    const bass = [130.81, 130.81, 164.81, 146.83];
+    if (kind === 'beat') {
+      this.timer = setInterval(() => {
+        if (this.muted) return;
+        if (this.step % 2 === 0) this.tone(85, 'sine', 0.08, 0.1);
+        this.tone(1300, 'square', 0.03, 0.012);
+        if (this.step % 4 === 0) this.tone(bass[Math.floor(this.step / 4) % 4], 'triangle', 0.2, 0.08);
+        this.step = (this.step + 1) % 16;
+      }, 240);
+    } else {
+      this.timer = setInterval(() => { if (!this.muted) this.tone(calm[this.step++ % calm.length], 'sine', 0.3, 0.03); }, 450);
+    }
+  },
+  stopBgm() { if (this.timer) { clearInterval(this.timer); this.timer = null; } },
+  toggle(kind) { this.muted = !this.muted; if (this.muted) this.stopBgm(); else this.startBgm(kind); return this.muted; }
+};
+
+
+/* ---------- Time spent per question (until the answer is chosen; time away from the page is not counted) ---------- */
+const QTime = (() => {
+  const T = { t: {}, done: {}, cur: -1, since: 0 };
+  const flush = () => { if (T.cur >= 0 && T.since && !T.done[T.cur]) T.t[T.cur] = (T.t[T.cur] || 0) + (Date.now() - T.since) / 1000; T.since = 0; };
+  T.reset = () => { T.t = {}; T.done = {}; T.cur = -1; T.since = 0; };
+  T.show = (i) => { flush(); T.cur = i; T.since = document.visibilityState === 'hidden' ? 0 : Date.now(); };
+  T.answered = (i) => { if (i === T.cur) flush(); T.done[i] = true; };
+  T.stop = () => flush();
+  T.list = (n, ans) => Array.from({ length: n }, (_, i) => ans[i] ? Math.round((T.t[i] || 0) * 10) / 10 : -1); // -1 = not answered
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); else if (T.cur >= 0 && !T.done[T.cur]) T.since = Date.now(); });
+  return T;
+})();
+
+/* ---------- Anti-cheating guard (exam mode): detects leaving the page, blocks copy/paste/right-click, reports to the Sheet ---------- */
+const Guard = (() => {
+  const G = { quietUntil: 0, active: false, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: null };
+  let toastEl = null, hideT = null;
+  const say = (txt) => {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99998;padding:10px 18px;border-radius:14px;background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;font:700 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center'; document.body.appendChild(toastEl); }
+    toastEl.textContent = txt; toastEl.style.display = 'block'; clearTimeout(hideT); hideT = setTimeout(() => toastEl.style.display = 'none', 5000);
+  };
+  const leave = () => { if (!G.active || G.since || Date.now() < G.quietUntil) return; G.since = Date.now(); G.leaves++; };
+  const back = () => {
+    if (!G.active || !G.since || document.visibilityState !== 'visible' || !document.hasFocus()) return;
+    G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0;
+    say('⚠️ Hệ thống đã ghi nhận bạn rời khỏi bài làm (lần ' + G.leaves + ', ' + fmtTime(G.away) + '). Việc này được báo cho giáo viên.');
+    if (META.maxLeaves && G.leaves >= META.maxLeaves && G.onLimit) { const f = G.onLimit; G.onLimit = null; say('⛔ Bạn đã rời khỏi bài làm quá ' + META.maxLeaves + ' lần – bài được nộp tự động.'); setTimeout(f, 1200); }
+  };
+  const block = (e, why) => { if (!G.active) return; const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return; e.preventDefault(); G.blocked++; say('🚫 Không được sao chép / dùng chuột phải trong khi làm bài (' + why + ').'); };
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? leave() : back());
+  window.addEventListener('blur', leave); window.addEventListener('focus', () => setTimeout(back, 50));
+  ['copy', 'cut', 'paste', 'dragstart'].forEach(ev => document.addEventListener(ev, e => block(e, ev)));
+  document.addEventListener('contextmenu', e => block(e, 'chuột phải'));
+  document.addEventListener('keydown', e => {
+    if (!G.active) return; const k = e.key.toLowerCase(), m = e.ctrlKey || e.metaKey;
+    if ((m && ['c', 'x', 'v', 'a', 'p', 's', 'u'].includes(k)) || k === 'f12' || (m && e.shiftKey && ['i', 'j', 'c'].includes(k))) block(e, 'phím tắt');
+  });
+  G.mute = (ms) => { G.quietUntil = Date.now() + (ms || 1000); G.since = 0; }; // ignore blur/focus noise caused by our own confirm() dialogs
+  G.begin = (onLimit) => {
+    Object.assign(G, { active: true, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: onLimit || null });
+    document.body.classList.add('guard-on');
+    if (!document.getElementById('guard-css')) { const st = document.createElement('style'); st.id = 'guard-css'; st.textContent = 'body.guard-on,body.guard-on *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}body.guard-on input,body.guard-on textarea{-webkit-user-select:text!important;user-select:text!important}'; document.head.appendChild(st); }
+    say('🔒 Chế độ làm bài nghiêm túc: mỗi lần chuyển tab/cửa sổ hoặc sao chép đều được ghi lại và báo cho giáo viên.');
+  };
+  G.end = () => {
+    if (G.last) return G.last;
+    if (G.active && G.since) { G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0; }
+    G.active = false; document.body.classList.remove('guard-on');
+    return G.last = { leaves: G.leaves, away: G.away, blocked: G.blocked };
+  };
+  return G;
+})();
+
+/* ---------- Nối với web "Tiếng Anh cùng cô Thủy" (giao thức v1) ----------
+   Web mở bài trong khung kèm ?po=<địa chỉ web>. Trò nhận tên, lớp từ web và gửi điểm về.
+   Điểm thang 10, tính LẦN NỘP ĐẦU (taskId "CK"), làm lại chỉ để luyện. */
+const Web = (() => {
+  const PO = new URLSearchParams(location.search).get('po') || '';
+  const on = window.parent !== window && /^https?:\/\//.test(PO);
+  const W = { on, aid: '' }; let wait = null;
+  const post = (m) => { if (on) window.parent.postMessage(Object.assign({ v: 1 }, m), PO); };
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.value = v || ''; };
+  window.addEventListener('message', (e) => {
+    if (!on || e.source !== window.parent || e.origin !== PO) return;
+    const m = e.data; if (!m || m.v !== 1) return;
+    if (m.type === 'GAME_INIT') { W.aid = String(m.attemptId || ''); const st = m.student || {}; set('stName', st.displayName); set('stClass', st.className); }
+    if (m.type === 'GAME_ACK' && wait && m.submitId === wait.id) {
+      if (m.ok) { wait.say('✅ Đã gửi điểm cho cô giáo' + (m.late ? ' (nộp muộn)' : ''), 'ok'); wait = null; }
+      else if (m.retry) wait.say('📶 Chưa có mạng – giữ trang này, điểm sẽ tự gửi.', 'wait');
+      else { wait.say('⚠️ ' + (m.message || 'Web chưa nhận điểm'), 'bad'); wait = null; }
+    }
+  });
+  let n = 0; const hello = () => { if (!W.aid && n++ < 12) { post({ type: 'GAME_READY' }); setTimeout(hello, 800); } };
+  if (on) hello();
+  W.home = () => post({ type: 'GAME_HOME' });
+  W.send = (r, say) => {
+    if (!on) { say('⚠️ Đang mở ngoài web: điểm KHÔNG gửi về cô.', 'bad'); return; }
+    const sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const payload = { taskId: 'CK', level: 'L1', score: r.score10 != null ? r.score10 : Math.round(r.right / r.N * 1000) / 100, max: 10, seconds: r.secs, answers: ('Đúng ' + r.right + '/' + r.N + ((r.wrongList || []).length ? '. Sai/chưa làm: ' + r.wrongList.join(', ') : '') + (r.extra ? '. Bài gõ tay: ' + r.extra : '')).slice(0, 1800) };
+    let tries = 0; wait = { id: sid, say }; say('⏳ Đang gửi điểm cho cô giáo…', 'wait');
+    (function go() {
+      if (!wait || wait.id !== sid) return;
+      if (++tries > 8) { say('⚠️ Chưa gửi được điểm. Kiểm tra mạng và báo cô.', 'bad'); return; }
+      if (W.aid) post({ type: 'GAME_SUBMIT', attemptId: W.aid, submitId: sid, payload }); else post({ type: 'GAME_READY' });
+      setTimeout(go, W.aid ? 3000 * tries : 1000);
+    })();
+  };
+  return W;
+})();
+
+/* ---------- Lưu bài làm dở: chỉ cho đề cương (META.revision). Lưu trên chính máy đang làm, xoá khi nộp ---------- */
+const Draft = (() => {
+  const D = { on: !!META.revision }; let key = '', last = null;
+  const sig = () => { let h = 7; for (const c of JSON.stringify(QUESTIONS)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
+  const val = (id) => (document.getElementById(id) || {}).value || '';
+  D.save = (S) => {
+    if (!D.on || !key || !S.ans) return; last = S;
+    try { localStorage.setItem(key, JSON.stringify({ S: Object.assign({}, S, { skipped: [...S.skipped], opts: undefined, used: Math.round((Date.now() - S.t0) / 1000) }), q: { t: QTime.t, done: QTime.done }, g: { leaves: Guard.leaves, away: Guard.away, blocked: Guard.blocked } })); } catch (e) { }
+  };
+  /* gọi ngay sau khi tạo trạng thái mới: chép bài cũ (nếu có) vào S, trả về số câu đã làm */
+  D.load = (S) => {
+    if (!D.on) return 0;
+    key = 'gs-draft:' + sig() + ':' + val('stName') + ':' + val('stClass'); last = null;
+    let d = null; try { d = JSON.parse(localStorage.getItem(key)); } catch (e) { }
+    if (!d || !d.S || !(d.S.t > 0)) return 0;
+    const used = d.S.used || 0; delete d.S.used;
+    Object.assign(S, d.S, { skipped: new Set(d.S.skipped), t0: Date.now() - used * 1000 });
+    Object.assign(QTime.t, d.q.t); Object.assign(QTime.done, d.q.done); Object.assign(Guard, d.g);
+    return Object.keys(S.ans).length;
+  };
+  D.clear = () => { if (key) try { localStorage.removeItem(key); } catch (e) { } key = ''; last = null; };
+  window.addEventListener('pagehide', () => { if (last) D.save(last); });
+  return D;
+})();
+const draftRule = () => Draft.on ? ' 💾 Bài được tự lưu: có thể thoát ra, lần sau mở lại trên cùng máy để làm tiếp.' : '';
+
+/* Đề dài: trên điện thoại bảng số câu cuộn trong khung thấp để không đẩy câu hỏi xuống xa */
+if (QUESTIONS.length > 40) { const st = document.createElement('style'); st.textContent = '@media(max-width:900px){.nvbox{max-height:176px!important;overflow-y:auto!important;overscroll-behavior:contain;padding:3px!important;align-content:start}}'; document.head.appendChild(st); }
+function showCurrent(el) { const b = el.querySelector('.nv.cur'); el.classList.add('nvbox'); if (!b) return; const r = b.getBoundingClientRect(), p = el.getBoundingClientRect(); if (r.top < p.top || r.bottom > p.bottom) el.scrollTop += r.top - p.top - (p.height - r.height) / 2; }
+
+/* Điện thoại: chọn câu xong thì đưa thẳng tới câu hỏi */
+function toQuestion() { if (innerWidth > 900) return; const e = ['qn', 'qTag', 'exb', 'hz'].map(i => document.getElementById(i)).find(Boolean); if (e) e.scrollIntoView({ block: 'start' }); }
+
+/* ---------- Đề cương: bảng số chia theo cụm kiến thức (q.group), bấm cụm nào chỉ hiện số câu của cụm đó ---------- */
+const groupOf = (q) => q.group || levelInfo(q.level).name.replace(/^Level \d+\s*:?\s*/i, '').replace(/^BOSS\s*[–—:-]\s*/i, '');
+function groupTabs(el, order, ans, cur, go) {
+  if (!META.revision) return;
+  const names = [...new Set(order.map(groupOf))]; if (names.length < 2) return;
+  let bar = el.parentNode.querySelector('.grpbar');
+  if (!bar) { bar = document.createElement('div'); bar.className = 'grpbar'; bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px'; el.parentNode.insertBefore(bar, el); }
+  const active = groupOf(order[cur]);
+  [...el.children].forEach((b, i) => b.style.display = groupOf(order[i]) === active ? '' : 'none');
+  bar.innerHTML = '';
+  names.forEach(n => {
+    const ids = order.map((q, i) => i).filter(i => groupOf(order[i]) === n), done = ids.filter(i => ans[i]).length;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'grp' + (n === active ? ' on' : '');
+    b.style.cssText = 'font:700 13px/1.3 system-ui,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;border:2px solid ' + (n === active ? '#fbbf24;background:#fbbf24;color:#1c1917' : 'rgba(148,163,184,.6);background:rgba(148,163,184,.14);color:inherit');
+    b.textContent = n + ' · ' + done + '/' + ids.length + (done === ids.length ? ' ✓' : '');
+    b.onclick = () => { const to = ids.find(i => !ans[i]); go(to === undefined ? ids[0] : to); if (innerWidth <= 900) setTimeout(() => el.parentNode.querySelector('.grpbar').scrollIntoView({ block: 'start' }), 450); };
+    bar.appendChild(b);
+  });
+}
+
+/* Hộp hỏi trong trang: khung của web chặn confirm()/alert() của trình duyệt */
+function askBox(text, yes) {
+  const o = document.createElement('div');
+  o.id = 'ask-box'; o.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML = '<div style="background:#fff;color:#111;border-radius:18px;padding:22px;max-width:420px;width:100%;text-align:center;font:700 18px/1.5 system-ui,sans-serif"><p style="white-space:pre-line;margin:0 0 16px"></p><button data-a="no" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #94a3b8;background:#fff;color:#111;cursor:pointer">Làm tiếp</button><button data-a="yes" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #15803d;background:#15803d;color:#fff;cursor:pointer">Nộp bài</button></div>';
+  o.querySelector('p').textContent = text;
+  o.onclick = (e) => { const a = e.target.dataset.a; if (!a) return; o.remove(); if (a === 'yes') yes(); };
+  const old = document.getElementById('ask-box'); if (old) old.remove();
+  document.body.appendChild(o);
+}
+
+/* ---------- Report to Google Sheet (optional: only when META.sheetUrl is set by build_game.py) ---------- */
+const Report = (() => {
+  const KEY = 'gs-queue-' + (META.sheetUrl || '').slice(-12), R = {};
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
+  const save = (q) => { try { localStorage.setItem(KEY, JSON.stringify(q)); } catch (e) { } };
+  const badge = (txt, cls) => {
+    let b = document.getElementById('rpt-badge');
+    if (!b) { b = document.createElement('div'); b.id = 'rpt-badge'; b.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;padding:9px 18px;border-radius:999px;font:700 15px/1.3 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:92vw;text-align:center'; document.body.appendChild(b); }
+    b.textContent = txt; b.style.background = cls === 'ok' ? '#dcfce7' : cls === 'wait' ? '#fef3c7' : '#fee2e2'; b.style.color = cls === 'ok' ? '#166534' : cls === 'wait' ? '#92400e' : '#991b1b'; b.style.display = 'block';
+    clearTimeout(b._h); if (cls === 'ok') b._h = setTimeout(() => b.style.display = 'none', 6000);
+  };
+  const post = (rec) => fetch(META.sheetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec) });
+  R.flush = async (quiet) => {
+    if (!META.sheetUrl) return;
+    let q = load(); if (!q.length) return;
+    const left = [];
+    for (const rec of q) { try { await post(rec); } catch (e) { left.push(rec); } }
+    save(left);
+    if (!quiet) left.length ? badge('📶 Chưa có mạng – bài làm đã được lưu, sẽ tự gửi cho cô khi có mạng.', 'wait') : badge('✅ Đã gửi kết quả cho cô giáo!', 'ok');
+  };
+  /* r = result from the game; name/class are read from the start screen inputs (#stName, #stClass) */
+  R.send = (r) => {
+    const ask = document.getElementById('ask-box'); if (ask) ask.remove();
+    if (Web.on || !META.sheetUrl) Web.send(r, badge);
+    if (!META.sheetUrl) return;
+    const v = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+    const rec = { token: META.sheetToken || '', id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      school: META.school || '', grade: META.grade ? 'Khối ' + META.grade : (META.gradeLabel || ''), term: META.term || '', test: META.reportName || META.title || document.title,
+      name: v('stName') || 'Không tên', cls: v('stClass'), score: r.score, combo: r.maxCombo, right: r.right, N: r.N, un: r.un, secs: r.secs, wrong: r.wrongList || [], qt: r.qt || [], leaves: (r.guard || {}).leaves || 0, awaySecs: (r.guard || {}).away || 0, blocked: (r.guard || {}).blocked || 0 };
+    const q = load(); q.push(rec); save(q); badge('⏳ Đang gửi kết quả cho cô giáo…', 'wait'); R.flush();
+  };
+  window.addEventListener('online', () => R.flush(true)); setTimeout(() => R.flush(true), 1500);
+  return R;
+})();
+
+// Cover title: line 1 = school / game name, line 2 = "Grade n" (never wrap "Grade 9" alone), everything centred.
+function coverTitle(el, title, upper) {
+  const t = String(title || ''), m = t.match(/^(.*?)\s*[–—-]\s*(Grade\s*\d+)\s*$/i);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), f = s => upper ? s.toUpperCase() : s;
+  el.style.textAlign = 'center';
+  el.innerHTML = m ? '<span style="display:block">' + esc(f(m[1])) + '</span><span style="display:block;font-size:.8em;margin-top:.15em">' + esc(f(m[2])) + '</span>' : esc(f(t));
+}
+
+/* ===== Đổ đề vào các khuôn dựng từ file gốc của cô (Khu vườn, Tháp, Thành phố mơ ước, Tô màu, Ấp trứng) ===== */
+const FEED = (() => {
+  const F = {};
+  const ORDER = LEVELS.flatMap(l => questionsOfLevel(l.id));
+  const plainText = (s) => { const d = document.createElement('div'); d.innerHTML = String(s || ''); return d.textContent.trim(); };
+  const titleCase = (s) => String(s).toLowerCase().replace(/(^|[\s&/-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+  let h = 7; for (const c of JSON.stringify(QUESTIONS)) h = (h * 31 + c.charCodeAt(0)) | 0;
+  F.sig = (h >>> 0).toString(36);
+  F.title = ('English ' + (META.grade || '') + ' - ' + (META.reportName || META.title || '')).replace('  ', ' ');
+  F.name = META.reportName || META.title || '';
+  F.plain = plainText;
+
+  /* Thứ tự lựa chọn: trộn theo từng máy, mở lại vẫn như cũ */
+  let seed = 0;
+  try { seed = +localStorage.getItem('gs-seed:' + F.sig) || 0; if (!seed) { seed = 1 + Math.floor(Math.random() * 1e9); localStorage.setItem('gs-seed:' + F.sig, seed); } } catch (e) { seed = 12345; }
+  const order = (q, i) => {
+    const a = q.options.map((_, k) => k);
+    if (!META.shuffleOptions || q.noShuffle) return a;
+    let x = (seed + i * 7919) % 2147483647 || 1;
+    for (let k = a.length - 1; k > 0; k--) { x = (x * 48271) % 2147483647; const j = x % (k + 1); [a[k], a[j]] = [a[j], a[k]]; }
+    return a;
+  };
+
+  /* Chặng: đề cương = mỗi cụm kiến thức một chặng; đề thi = tối đa 5 chặng chia đều, chặng cuối là BOSS */
+  const clusters = META.revision ? [...new Set(ORDER.map(groupOf))] : [];
+  const byCluster = clusters.length > 1;
+  const K = byCluster ? clusters.length : Math.min(5, Math.max(1, Math.ceil(ORDER.length / 8)));
+  const stageOf = (q, i) => byCluster ? clusters.indexOf(groupOf(q)) : Math.floor(i * K / ORDER.length);
+
+  const passIds = new Map();
+  F.questions = ORDER.map((q, i) => {
+    const perm = order(q, i);
+    let pid = null;
+    if (q.passage) { if (!passIds.has(q.passage)) passIds.set(q.passage, 'P' + (passIds.size + 1)); pid = passIds.get(q.passage); }
+    const m = q.passage && q.highlight && String(q.highlight).match(/^\((\d+)\)/);
+    return {
+      n: i + 1, src: q, stage: stageOf(q, i), tag: titleCase(q.tag || groupOf(q)),
+      instruction: plainText(q.instruction), stem: q.question, notice: q.notice || '',
+      options: perm.map(k => q.options[k]), answer: perm.indexOf(q.correct),
+      why: q.explanation || '', passageId: pid, blankNo: m ? +m[1] : null,
+      evidenceText: [].concat(q.evidence || []).join(' … ')
+    };
+  });
+
+  F.stages = Array.from({ length: K }, (_, s) => {
+    const qs = F.questions.filter(q => q.stage === s);
+    const boss = !byCluster && K >= 3 && s === K - 1;
+    const topics = byCluster ? clusters[s] : [...new Set(qs.map(q => q.tag))].slice(0, 4).join(', ');
+    const range = qs.length ? qs[0].n + '–' + qs[qs.length - 1].n : '';
+    return { i: s, boss, qs, topics, range, size: qs.length, name: byCluster ? clusters[s] : (boss ? 'BOSS' : 'Stage ' + (s + 1)) };
+  });
+
+  /* Bài đọc: trả về HTML, mỗi trò tự bọc chỗ trống / dẫn chứng / từ khoá bằng class của mình */
+  const rawPass = {}; passIds.forEach((id, text) => rawPass[id] = text);
+  F.passageIds = Object.keys(rawPass);
+  F.passage = (pid, wrap) => {
+    let raw = rawPass[pid];
+    const qs = F.questions.filter(q => q.passageId === pid);
+    let title = '';
+    const nl = raw.indexOf('\n'), first = raw.slice(0, nl).trim();
+    if (nl > 0 && first.length <= 70 && !/[.,:;_]$/.test(first) && !/\(\d+\)/.test(first)) { title = first; raw = raw.slice(nl + 1).replace(/^\n+/, ''); }
+    const blanks = [], marks = [];
+    const spots = (needle, from, to) => { const out = []; if (!needle) return out; for (let k = raw.indexOf(needle, from || 0); k > -1 && k < (to === undefined ? raw.length : to); k = raw.indexOf(needle, k + needle.length)) out.push(k); return out; };
+    qs.forEach(q => {
+      const s = q.src;
+      if (q.blankNo !== null) spots(s.highlight).forEach(k => { const tail = raw.slice(k + s.highlight.length).match(/^\s*_+/); blanks.push({ a: k, b: k + s.highlight.length + (tail ? tail[0].length : 0), n: q.n, no: q.blankNo }); });
+      else spots(s.highlight).forEach(k => marks.push({ a: k, b: k + s.highlight.length, n: q.n, type: 'kw' }));
+      if (s.target) {
+        const c = s.targetIn ? raw.indexOf(s.targetIn) : -1;
+        spots(s.target, c > -1 ? c : 0, c > -1 ? c + s.targetIn.length : undefined).forEach(k => marks.push({ a: k, b: k + s.target.length, n: q.n, type: 'kw' }));
+      }
+      [].concat(s.evidence || []).forEach(e => { const k = raw.indexOf(e); if (k > -1) marks.push({ a: k, b: k + e.length, n: q.n, type: 'ev' }); });
+    });
+    const cuts = new Set([0, raw.length]);
+    marks.concat(blanks).forEach(r => { cuts.add(r.a); cuts.add(r.b); });
+    blanks.forEach(r => [...cuts].forEach(c => { if (c > r.a && c < r.b) cuts.delete(c); }));
+    const pts = [...cuts].sort((a, b) => a - b);
+    let html = '';
+    for (let p = 0; p < pts.length - 1; p++) {
+      const a = pts[p], b = pts[p + 1];
+      const blank = blanks.find(r => r.a === a);
+      let piece = blank ? wrap.blank(blank.n, blank.no, escapeHtml(raw.slice(a, b))) : escapeHtml(raw.slice(a, b)).replace(/\n/g, '<br>');
+      const ids = (type) => [...new Set(marks.filter(r => r.type === type && r.a < b && r.b > a).map(r => r.n))];
+      const kw = ids('kw'), ev = ids('ev');
+      if (kw.length) piece = wrap.kw(kw, piece);
+      if (ev.length) piece = wrap.ev(ev, piece);
+      html += piece;
+    }
+    const nums = qs.map(q => q.n);
+    return { title, html, range: nums.length > 1 ? nums[0] + ' – ' + nums[nums.length - 1] : String(nums[0] || '') };
+  };
+
+  /* Bắt đầu làm bài / nộp bài: ghi nhận rời trang và gửi điểm cho cô (mỗi lượt gửi một lần) */
+  let t0 = Date.now(), sent = false, on = false;
+  F.begin = () => { t0 = Date.now(); sent = false; on = true; Guard.begin(); };
+  F.resume = () => { if (!on) F.begin(); };
+  F.report = (isRight, seconds) => {
+    if (sent) return;
+    sent = true; on = false;
+    const wrongList = F.questions.filter(q => !isRight(q.n)).map(q => 'Q' + q.n);
+    const right = F.questions.length - wrongList.length;
+    Report.send({ right, wrong: wrongList.length, un: 0, N: F.questions.length, score: right * 10, maxCombo: 0, secs: seconds || Math.round((Date.now() - t0) / 1000), wrongList, guard: Guard.end() });
+  };
+  return F;
+})();
+
+</script>
+<script>
+    /**
+     * Render Stained-Glass Emerald Night, Crescent Moon & Golden Sailboat Artwork on HTML5 Canvas
+     */
+    function paintBay(ctx, W, H) {
+
+      // 1. Deep Emerald-Teal Night Sky Gradient
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.62);
+      skyGrad.addColorStop(0, "#031715");
+      skyGrad.addColorStop(0.55, "#07342f");
+      skyGrad.addColorStop(1, "#0d4f47");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, H * 0.62);
+
+      // 2. Twinkling Golden Stars in the Emerald Sky
+      const stars = [
+        [240, 85, 2], [295, 65, 2.5], [355, 110, 2], [445, 70, 3], [510, 95, 2],
+        [565, 130, 2.5], [270, 150, 2], [420, 145, 2.5], [490, 175, 2], [330, 195, 2],
+        [460, 220, 2], [535, 205, 1.5], [220, 120, 1.5], [390, 90, 2], [595, 95, 2]
+      ];
+      stars.forEach(([x, y, r]) => {
+        ctx.fillStyle = "#fef08a";
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 3. Glowing Lime-Gold Crescent Moon
+      ctx.save();
+      ctx.shadowColor = "#bef264";
+      ctx.shadowBlur = 22;
+      ctx.fillStyle = "#ecfccb";
+      ctx.beginPath();
+      ctx.arc(365, 145, 36, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#062e29";
+      ctx.beginPath();
+      ctx.arc(365, 133, 30, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 4. Amber-Orange Stained-Glass Horizon Clouds & Distant Mountains
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath();
+      ctx.moveTo(0, 315);
+      ctx.quadraticCurveTo(180, 270, 360, 295);
+      ctx.quadraticCurveTo(560, 240, 800, 265);
+      ctx.lineTo(800, 365);
+      ctx.lineTo(0, 365);
+      ctx.closePath();
+      ctx.fill();
+
+      // Dark Teal Mountain Silhouette
+      ctx.fillStyle = "#0b3532";
+      ctx.beginPath();
+      ctx.moveTo(0, 365);
+      ctx.lineTo(0, 330);
+      ctx.quadraticCurveTo(150, 305, 300, 335);
+      ctx.quadraticCurveTo(490, 310, 660, 285);
+      ctx.lineTo(800, 275);
+      ctx.lineTo(800, 365);
+      ctx.closePath();
+      ctx.fill();
+
+      // 5. Golden Sunset Water & Deep Emerald Foreground Ripples
+      const waterGrad = ctx.createLinearGradient(0, 365, 0, H);
+      waterGrad.addColorStop(0, "#fbbf24");
+      waterGrad.addColorStop(0.35, "#f59e0b");
+      waterGrad.addColorStop(0.62, "#0d4a43");
+      waterGrad.addColorStop(1, "#041c1a");
+      ctx.fillStyle = waterGrad;
+      ctx.fillRect(0, 365, W, H - 365);
+
+      // Mosaic Water Ripples & Shimmering Lime/Gold Reflections
+      for (let row = 0; row < 12; row++) {
+        const y = 375 + row * 17;
+        for (let col = 0; col < 14; col++) {
+          const x = 30 + col * 54 + (row % 2) * 20;
+          ctx.fillStyle = row < 5
+            ? (col % 2 === 0 ? "rgba(254, 240, 138, 0.55)" : "rgba(217, 119, 6, 0.45)")
+            : (col % 3 === 0 ? "rgba(245, 158, 11, 0.55)" : "rgba(16, 185, 129, 0.35)");
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(x, y, 36, 7, 4) : ctx.rect(x, y, 36, 7);
+          ctx.fill();
+        }
+      }
+
+      // 6. Glowing Lime-Chartreuse Twin-Sailboat & Water Reflection
+      // Reflection waves
+      for (let i = 0; i < 8; i++) {
+        ctx.fillStyle = i % 2 === 0 ? "#bef264" : "#fde047";
+        ctx.fillRect(515 + (i % 2) * 6, 405 + i * 16, 68 - i * 4, 9);
+      }
+
+      // Boat Hull
+      ctx.fillStyle = "#041514";
+      ctx.beginPath();
+      ctx.moveTo(475, 385);
+      ctx.lineTo(615, 385);
+      ctx.lineTo(595, 402);
+      ctx.lineTo(492, 402);
+      ctx.closePath();
+      ctx.fill();
+
+      // Main & Fore Glowing Lime-Yellow Sails
+      const sailGrad = ctx.createLinearGradient(490, 260, 595, 380);
+      sailGrad.addColorStop(0, "#d9f99d");
+      sailGrad.addColorStop(0.6, "#a3e635");
+      sailGrad.addColorStop(1, "#4d7c0f");
+      ctx.fillStyle = sailGrad;
+      ctx.strokeStyle = "#041816";
+      ctx.lineWidth = 3;
+
+      // Left Sail
+      ctx.beginPath();
+      ctx.moveTo(548, 265);
+      ctx.quadraticCurveTo(505, 325, 482, 378);
+      ctx.lineTo(548, 378);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Right Sail
+      ctx.beginPath();
+      ctx.moveTo(585, 252);
+      ctx.quadraticCurveTo(558, 315, 552, 378);
+      ctx.lineTo(596, 378);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 7. Framing Autumn-Amber Tree Canopy & Stained-Glass Branches
+      const drawCanopyCluster = (pts) => {
+        pts.forEach(([x, y, r]) => {
+          const g = ctx.createRadialGradient(x, y, 6, x, y, r);
+          g.addColorStop(0, "#f59e0b");
+          g.addColorStop(0.65, "#b45309");
+          g.addColorStop(1, "#451a03");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#1c0a00";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        });
+      };
+      drawCanopyCluster([
+        [45, 45, 72], [135, 35, 65], [225, 25, 55], [40, 145, 68], [115, 165, 52], [45, 245, 62],
+        [755, 45, 75], [665, 35, 65], [575, 28, 52], [755, 145, 68], [685, 165, 54], [755, 235, 58]
+      ]);
+
+      // Bottom Burnt-Orange Shoreline
+      ctx.fillStyle = "#c2410c";
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      ctx.lineTo(0, 545);
+      ctx.quadraticCurveTo(380, 515, 800, 555);
+      ctx.lineTo(800, H);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    /* ===== BỘ TRANH NGẪU NHIÊN: mỗi lần chơi một bức (tất cả vẽ bằng mã, không cần ảnh) ===== */
+    const _rng = (seed) => { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+    const _circ = (c, x, y, r, f) => { c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); };
+    const _vgrad = (c, y0, y1, stops) => { const g = c.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, col]) => g.addColorStop(o, col)); return g; };
+    const _poly = (c, pts, f, s, lw) => { c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fillStyle = f; c.fill(); if (s) { c.strokeStyle = s; c.lineWidth = lw || 3; c.stroke(); } };
+    const _cloud = (c, x, y, s, f) => { [[0, 0, 28], [30, -12, 34], [66, 0, 28], [34, 10, 30]].forEach(([dx, dy, r]) => _circ(c, x + dx * s, y + dy * s, r * s, f)); };
+    const _stars = (c, rnd, n, y1, col) => { for (let i = 0; i < n; i++) _circ(c, rnd() * 800, rnd() * y1, 0.7 + rnd() * 1.9, col || 'rgba(254,240,138,' + (0.45 + rnd() * 0.55).toFixed(2) + ')'); };
+    const _glow = (c, x, y, r, col) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); };
+
+    const ART_SCENES = [
+      { id: 'bay', name: 'EMERALD BAY', draw: (c, W, H) => paintBay(c, W, H) },
+
+      { id: 'space', name: 'STARRY SPACE', draw: (c, W, H) => {
+        const r = _rng(11);
+        c.fillStyle = _vgrad(c, 0, H, [[0, '#080320'], [0.55, '#271055'], [1, '#6b21a8']]); c.fillRect(0, 0, W, H);
+        _glow(c, 200, 170, 230, 'rgba(236,72,153,0.28)'); _glow(c, 620, 380, 260, 'rgba(59,130,246,0.25)');
+        _stars(c, r, 150, 470);
+        // hành tinh có vành đai
+        c.save(); c.translate(580, 250); c.rotate(-0.35);
+        c.strokeStyle = 'rgba(253,224,71,0.85)'; c.lineWidth = 16; c.beginPath(); c.ellipse(0, 0, 175, 42, 0, Math.PI, Math.PI * 2); c.stroke();
+        const pg = c.createRadialGradient(-35, -35, 10, 0, 0, 112); pg.addColorStop(0, '#fdba74'); pg.addColorStop(0.6, '#f97316'); pg.addColorStop(1, '#9a3412');
+        c.fillStyle = pg; c.beginPath(); c.arc(0, 0, 105, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = 'rgba(124,45,18,0.45)'; c.lineWidth = 10; [-40, -5, 30].forEach(y => { c.beginPath(); c.moveTo(-Math.sqrt(105 * 105 - y * y), y); c.quadraticCurveTo(0, y + 14, Math.sqrt(105 * 105 - y * y), y); c.stroke(); });
+        c.strokeStyle = 'rgba(253,224,71,0.95)'; c.lineWidth = 16; c.beginPath(); c.ellipse(0, 0, 175, 42, 0, 0, Math.PI); c.stroke();
+        c.restore();
+        // hành tinh xanh nhỏ + mặt trăng
+        const bg = c.createRadialGradient(130, 215, 6, 150, 235, 48); bg.addColorStop(0, '#7dd3fc'); bg.addColorStop(1, '#1d4ed8'); c.fillStyle = bg; c.beginPath(); c.arc(150, 235, 48, 0, 7); c.fill();
+        _circ(c, 135, 225, 9, 'rgba(255,255,255,0.35)'); _circ(c, 168, 252, 6, 'rgba(255,255,255,0.3)');
+        _circ(c, 330, 150, 20, '#fef9c3'); _circ(c, 322, 145, 5, '#e5e7eb'); _circ(c, 338, 158, 4, '#e5e7eb');
+        // mặt đất hành tinh
+        c.fillStyle = '#3b0764'; c.beginPath(); c.moveTo(0, 600); c.lineTo(0, 500); c.quadraticCurveTo(180, 440, 380, 495); c.quadraticCurveTo(600, 455, 800, 500); c.lineTo(800, 600); c.fill();
+        c.fillStyle = '#581c87'; c.beginPath(); c.moveTo(0, 600); c.lineTo(0, 545); c.quadraticCurveTo(250, 510, 480, 548); c.quadraticCurveTo(650, 520, 800, 550); c.lineTo(800, 600); c.fill();
+        [[120, 530, 34], [430, 560, 26], [680, 535, 30]].forEach(([x, y, w]) => { c.fillStyle = 'rgba(0,0,0,0.3)'; c.beginPath(); c.ellipse(x, y, w, w / 3, 0, 0, 7); c.fill(); });
+        // tên lửa
+        c.save(); c.translate(270, 360); c.rotate(-0.55);
+        const fl = c.createLinearGradient(0, 70, 0, 160); fl.addColorStop(0, '#fde047'); fl.addColorStop(0.5, '#f97316'); fl.addColorStop(1, 'rgba(239,68,68,0)');
+        c.fillStyle = fl; c.beginPath(); c.moveTo(-24, 70); c.quadraticCurveTo(0, 190, 24, 70); c.fill();
+        _poly(c, [[-26, 40], [-62, 92], [-26, 80]], '#dc2626', '#1c1917'); _poly(c, [[26, 40], [62, 92], [26, 80]], '#dc2626', '#1c1917');
+        c.fillStyle = '#f8fafc'; c.strokeStyle = '#1c1917'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, -110); c.quadraticCurveTo(48, -40, 32, 80); c.lineTo(-32, 80); c.quadraticCurveTo(-48, -40, 0, -110); c.fill(); c.stroke();
+        c.fillStyle = '#dc2626'; c.beginPath(); c.moveTo(0, -110); c.quadraticCurveTo(26, -80, 33, -52); c.lineTo(-33, -52); c.quadraticCurveTo(-26, -80, 0, -110); c.fill(); c.stroke();
+        _circ(c, 0, -10, 20, '#1e3a8a'); c.strokeStyle = '#94a3b8'; c.lineWidth = 5; c.stroke(); _circ(c, -6, -16, 6, 'rgba(255,255,255,0.6)');
+        c.fillStyle = '#fbbf24'; c.fillRect(-32, 52, 64, 10);
+        c.restore();
+        // sao băng
+        c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 3; c.beginPath(); c.moveTo(470, 80); c.lineTo(405, 120); c.stroke(); _circ(c, 472, 79, 4, '#fff');
+        c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 2; c.beginPath(); c.moveTo(740, 60); c.lineTo(700, 85); c.stroke();
+      } },
+
+      { id: 'reef', name: 'OCEAN REEF', draw: (c, W, H) => {
+        const r = _rng(23);
+        c.fillStyle = _vgrad(c, 0, H, [[0, '#7dd3fc'], [0.35, '#0ea5e9'], [0.75, '#075985'], [1, '#082f49']]); c.fillRect(0, 0, W, H);
+        for (let i = 0; i < 6; i++) { const x = 80 + i * 135; _poly(c, [[x, 0], [x + 55, 0], [x + 15 + i * 6, 430], [x - 70, 430]], 'rgba(255,255,255,0.09)'); }
+        // cát
+        c.fillStyle = '#fcd34d'; c.beginPath(); c.moveTo(0, 600); c.lineTo(0, 500); c.quadraticCurveTo(200, 470, 420, 505); c.quadraticCurveTo(620, 470, 800, 510); c.lineTo(800, 600); c.fill();
+        c.fillStyle = '#f59e0b'; c.beginPath(); c.moveTo(0, 600); c.lineTo(0, 548); c.quadraticCurveTo(300, 525, 520, 555); c.quadraticCurveTo(700, 535, 800, 560); c.lineTo(800, 600); c.fill();
+        // rong biển
+        [[70, '#16a34a'], [105, '#22c55e'], [690, '#16a34a'], [730, '#4ade80'], [760, '#15803d']].forEach(([x, col], i) => { c.strokeStyle = col; c.lineWidth = 11; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, 520); for (let k = 1; k <= 5; k++) c.quadraticCurveTo(x + (k % 2 ? 24 : -24), 520 - k * 42 + 20, x, 520 - k * 42); c.stroke(); });
+        // san hô
+        const coral = (x, y, col) => { c.strokeStyle = col; c.lineWidth = 14; c.lineCap = 'round'; [[0, -70, -30, -120], [0, -70, 30, -115], [0, -40, -55, -85], [0, -40, 52, -80]].forEach(([a, b, dx, dy]) => { c.beginPath(); c.moveTo(x, y); c.lineTo(x + a, y + b); c.lineTo(x + dx, y + dy); c.stroke(); _circ(c, x + dx, y + dy, 9, col); }); };
+        coral(190, 530, '#f472b6'); coral(330, 540, '#fb923c'); coral(560, 535, '#c084fc'); coral(640, 545, '#f43f5e');
+        // sao biển + vỏ sò
+        _poly(c, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => [455 + Math.cos(-Math.PI / 2 + i * Math.PI / 5) * (i % 2 ? 11 : 28), 560 + Math.sin(-Math.PI / 2 + i * Math.PI / 5) * (i % 2 ? 11 : 28)]), '#fb7185', '#9f1239', 2);
+        // cá
+        const fish = (x, y, s, col, col2, dir) => { c.save(); c.translate(x, y); c.scale(dir * s, s); c.fillStyle = col; c.strokeStyle = '#0c4a6e'; c.lineWidth = 3; c.beginPath(); c.ellipse(0, 0, 42, 25, 0, 0, 7); c.fill(); c.stroke(); _poly(c, [[-34, 0], [-68, -26], [-68, 26]], col2, '#0c4a6e', 3); c.fillStyle = col2; c.beginPath(); c.moveTo(-5, -23); c.quadraticCurveTo(10, -48, 24, -20); c.fill(); _circ(c, 22, -5, 6, '#fff'); _circ(c, 24, -5, 3, '#111'); c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, -18); c.quadraticCurveTo(-8, 0, 0, 18); c.stroke(); c.restore(); };
+        fish(560, 210, 1.5, '#fbbf24', '#f97316', 1); fish(250, 290, 1.1, '#fb7185', '#e11d48', -1); fish(620, 360, 0.9, '#a3e635', '#16a34a', -1); fish(140, 180, 0.8, '#c084fc', '#7e22ce', 1); fish(420, 400, 0.7, '#38bdf8', '#1d4ed8', 1);
+        // sứa
+        const jelly = (x, y, s, col) => { c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = col; c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 40, Math.PI, 0); c.quadraticCurveTo(20, 14, 0, 8); c.quadraticCurveTo(-20, 14, -40, 0); c.fill(); for (let k = -3; k <= 3; k++) { c.beginPath(); c.moveTo(k * 11, 8); c.bezierCurveTo(k * 11 + 12, 30, k * 11 - 12, 50, k * 11, 76); c.stroke(); } c.restore(); };
+        jelly(360, 130, 1.1, 'rgba(244,114,182,0.85)'); jelly(90, 330, 0.8, 'rgba(167,139,250,0.85)');
+        // bong bóng
+        for (let i = 0; i < 26; i++) { const x = 40 + r() * 720, y = 60 + r() * 440, s = 3 + r() * 9; c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, s, 0, 7); c.stroke(); _circ(c, x - s / 3, y - s / 3, s / 4, 'rgba(255,255,255,0.7)'); }
+      } },
+
+      { id: 'mountain', name: 'GOLDEN MOUNTAIN', draw: (c, W, H) => {
+        const r = _rng(37);
+        c.fillStyle = _vgrad(c, 0, 380, [[0, '#312e81'], [0.4, '#be185d'], [0.75, '#fb923c'], [1, '#fde68a']]); c.fillRect(0, 0, W, 380);
+        _stars(c, r, 40, 140, 'rgba(255,255,255,0.8)');
+        _glow(c, 400, 295, 260, 'rgba(253,224,71,0.55)'); _circ(c, 400, 285, 78, '#fef08a'); _circ(c, 400, 285, 62, '#fde047');
+        // núi xa -> gần
+        const range = (base, col, snow, peaks) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, 400); peaks.forEach(([x, y]) => c.lineTo(x, y)); c.lineTo(800, 400); c.closePath(); c.fill(); if (snow) peaks.forEach(([x, y]) => { if (y < snow) { _poly(c, [[x, y], [x - 26, y + 40], [x - 8, y + 34], [x + 4, y + 46], [x + 14, y + 34], [x + 28, y + 42]], 'rgba(255,255,255,0.92)'); } }); };
+        range(0, '#6d28d9', 280, [[0, 330], [120, 250], [250, 320], [390, 230], [540, 315], [680, 245], [800, 310]]);
+        range(0, '#4c1d95', 300, [[0, 370], [160, 300], [300, 365], [470, 290], [620, 360], [760, 295], [800, 330]]);
+        // hồ
+        c.fillStyle = _vgrad(c, 380, 600, [[0, '#fbbf24'], [0.3, '#f472b6'], [0.7, '#4c1d95'], [1, '#1e1b4b']]); c.fillRect(0, 380, W, 220);
+        for (let i = 0; i < 10; i++) { c.fillStyle = 'rgba(254,240,138,' + (0.55 - i * 0.04) + ')'; c.fillRect(400 - 80 + i * 8, 395 + i * 14, 160 - i * 16, 6); }
+        // đồi + thông
+        c.fillStyle = '#064e3b'; c.beginPath(); c.moveTo(0, 600); c.lineTo(0, 470); c.quadraticCurveTo(150, 430, 260, 520); c.lineTo(300, 600); c.fill();
+        c.beginPath(); c.moveTo(800, 600); c.lineTo(800, 460); c.quadraticCurveTo(650, 420, 540, 520); c.lineTo(500, 600); c.fill();
+        const pine = (x, y, s) => { c.fillStyle = '#052e16'; c.fillRect(x - 5 * s, y, 10 * s, 28 * s); [[0, 70], [-26, 56], [-50, 44]].forEach(([dy, w], k) => _poly(c, [[x, y - 70 * s + k * 34 * s], [x - w * s, y - 10 * s + k * 28 * s - 20 * s], [x + w * s, y - 10 * s + k * 28 * s - 20 * s]], k % 2 ? '#166534' : '#15803d', '#022c22', 2)); };
+        pine(60, 520, 1.5); pine(150, 540, 1.1); pine(235, 560, 0.8); pine(740, 520, 1.5); pine(650, 545, 1.1); pine(570, 565, 0.8);
+        // chim
+        c.strokeStyle = '#1e1b4b'; c.lineWidth = 3; [[300, 130], [340, 105], [265, 160], [520, 150]].forEach(([x, y]) => { c.beginPath(); c.moveTo(x - 14, y); c.quadraticCurveTo(x - 6, y - 10, x, y); c.quadraticCurveTo(x + 6, y - 10, x + 14, y); c.stroke(); });
+      } },
+
+      { id: 'lantern', name: 'LANTERN NIGHT', draw: (c, W, H) => {
+        const r = _rng(51);
+        c.fillStyle = _vgrad(c, 0, 360, [[0, '#0b1240'], [1, '#312e81']]); c.fillRect(0, 0, W, 600);
+        _stars(c, r, 70, 220); _glow(c, 640, 120, 120, 'rgba(254,249,195,0.5)'); _circ(c, 640, 120, 42, '#fefce8');
+        // nhà phố cổ
+        const house = (x, w, h, col, roof) => { c.fillStyle = col; c.fillRect(x, 330 - h, w, h + 40); _poly(c, [[x - 10, 330 - h + 6], [x + w + 10, 330 - h + 6], [x + w - 8, 330 - h - 30], [x + 8, 330 - h - 30]], roof, '#451a03', 3); for (let k = 0; k < 2; k++) { c.fillStyle = '#fde047'; c.fillRect(x + 12 + k * (w / 2 - 6), 330 - h + 26, w / 2 - 22, 40); c.strokeStyle = '#78350f'; c.lineWidth = 3; c.strokeRect(x + 12 + k * (w / 2 - 6), 330 - h + 26, w / 2 - 22, 40); } c.fillStyle = '#7c2d12'; c.fillRect(x + w / 2 - 14, 330 - 12, 28, 52); };
+        house(10, 130, 130, '#f59e0b', '#9a3412'); house(150, 110, 170, '#fbbf24', '#7c2d12'); house(270, 140, 120, '#f97316', '#9a3412'); house(430, 120, 160, '#fcd34d', '#7c2d12'); house(560, 110, 125, '#f59e0b', '#9a3412'); house(680, 120, 150, '#fbbf24', '#7c2d12');
+        // sông
+        c.fillStyle = _vgrad(c, 370, 600, [[0, '#1e3a8a'], [1, '#020617']]); c.fillRect(0, 370, W, 230);
+        // dây đèn lồng
+        const cols = ['#ef4444', '#f97316', '#facc15', '#ec4899', '#22c55e', '#38bdf8'];
+        const lantern = (x, y, s, col) => { _glow(c, x, y, 60 * s, col.replace('#', '#') + '55'); c.fillStyle = col; c.strokeStyle = '#451a03'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(x, y, 20 * s, 26 * s, 0, 0, 7); c.fill(); c.stroke(); c.strokeStyle = 'rgba(0,0,0,0.25)'; c.beginPath(); c.ellipse(x, y, 9 * s, 26 * s, 0, 0, 7); c.stroke(); c.fillStyle = '#451a03'; c.fillRect(x - 9 * s, y - 31 * s, 18 * s, 6 * s); c.fillRect(x - 9 * s, y + 25 * s, 18 * s, 6 * s); c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.moveTo(x, y + 31 * s); c.lineTo(x, y + 52 * s); c.stroke(); };
+        [[0, 70, 780, 110, 11], [0, 165, 780, 215, 10]].forEach(([x0, y0, x1, y1, n], row) => { c.strokeStyle = '#1c1917'; c.lineWidth = 2; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(400, y0 + 70, x1 + 20, y1); c.stroke(); for (let i = 0; i < n; i++) { const t = (i + 0.5) / n; const x = x0 + (x1 + 20 - x0) * t; const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + 70) + t * t * y1; lantern(x, y + 28, 0.95 - row * 0.12, cols[(i + row * 2) % cols.length]); } });
+        // phản chiếu
+        for (let i = 0; i < 30; i++) { const x = 20 + r() * 760, y = 390 + r() * 190; c.fillStyle = cols[i % cols.length] + '66'; c.fillRect(x, y, 6 + r() * 26, 4); }
+        // thuyền
+        c.fillStyle = '#7c2d12'; c.beginPath(); c.moveTo(300, 500); c.lineTo(520, 500); c.quadraticCurveTo(490, 545, 420, 548); c.lineTo(350, 548); c.quadraticCurveTo(315, 530, 300, 500); c.fill(); c.strokeStyle = '#fde68a'; c.lineWidth = 4; c.beginPath(); c.moveTo(330, 507); c.lineTo(490, 507); c.stroke();
+        _poly(c, [[360, 500], [360, 455], [450, 455], [450, 500]], '#b45309', '#451a03', 3); lantern(405, 435, 0.8, '#facc15');
+      } },
+
+      { id: 'balloon', name: 'BALLOON SKY', draw: (c, W, H) => {
+        c.fillStyle = _vgrad(c, 0, H, [[0, '#0ea5e9'], [0.6, '#bae6fd'], [1, '#fef9c3']]); c.fillRect(0, 0, W, H);
+        _glow(c, 690, 110, 140, 'rgba(254,240,138,0.8)'); _circ(c, 690, 110, 46, '#fde047');
+        _cloud(c, 60, 130, 1.1, 'rgba(255,255,255,0.95)'); _cloud(c, 520, 70, 0.9, 'rgba(255,255,255,0.9)'); _cloud(c, 310, 330, 1.2, 'rgba(255,255,255,0.9)'); _cloud(c, 620, 300, 0.8, 'rgba(255,255,255,0.85)');
+        // đồi
+        [['#86efac', 470, 0.0], ['#4ade80', 510, 0.6], ['#16a34a', 550, 1.3]].forEach(([col, y, ph]) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, 600); c.lineTo(0, y); for (let x = 0; x <= 800; x += 40) c.lineTo(x, y - 28 * Math.sin(x / 120 + ph)); c.lineTo(800, 600); c.fill(); });
+        // nhà + cây nhỏ
+        [[90, 540], [560, 560], [690, 525]].forEach(([x, y]) => { c.fillStyle = '#fef3c7'; c.fillRect(x, y, 50, 34); _poly(c, [[x - 6, y], [x + 25, y - 28], [x + 56, y]], '#dc2626', '#7f1d1d', 2); c.fillStyle = '#92400e'; c.fillRect(x + 20, y + 14, 12, 20); });
+        const balloon = (x, y, s, cs) => { c.save(); c.translate(x, y); c.scale(s, s); c.beginPath(); c.moveTo(0, 100); c.bezierCurveTo(-95, 40, -80, -100, 0, -100); c.bezierCurveTo(80, -100, 95, 40, 0, 100); c.save(); c.clip(); const n = cs.length, w = 190 / n; cs.forEach((col, i) => { c.fillStyle = col; c.fillRect(-95 + i * w, -105, w + 1, 215); }); c.restore(); c.strokeStyle = '#1c1917'; c.lineWidth = 3.5; c.beginPath(); c.moveTo(0, 100); c.bezierCurveTo(-95, 40, -80, -100, 0, -100); c.bezierCurveTo(80, -100, 95, 40, 0, 100); c.stroke(); c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 8; c.beginPath(); c.moveTo(-50, -60); c.quadraticCurveTo(-72, -10, -52, 30); c.stroke(); c.strokeStyle = '#78350f'; c.lineWidth = 2.5; [[-26, 98, -20, 150], [26, 98, 20, 150], [0, 100, 0, 150]].forEach(([a, b, d, e]) => { c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); }); c.fillStyle = '#b45309'; c.strokeStyle = '#451a03'; c.lineWidth = 3; c.fillRect(-26, 150, 52, 34); c.strokeRect(-26, 150, 52, 34); c.restore(); };
+        balloon(430, 215, 1.25, ['#ef4444', '#fde047', '#ef4444', '#fde047', '#ef4444']); balloon(170, 300, 0.85, ['#2563eb', '#f8fafc', '#2563eb', '#f8fafc']); balloon(660, 330, 0.7, ['#a855f7', '#f472b6', '#a855f7', '#f472b6', '#a855f7']); balloon(80, 90, 0.55, ['#16a34a', '#fde047', '#16a34a']); balloon(560, 150, 0.5, ['#f97316', '#fff7ed', '#f97316']);
+      } },
+
+      { id: 'castle', name: 'FAIRY CASTLE', draw: (c, W, H) => {
+        const r = _rng(73);
+        c.fillStyle = _vgrad(c, 0, H, [[0, '#7c3aed'], [0.45, '#f9a8d4'], [1, '#fef3c7']]); c.fillRect(0, 0, W, H);
+        // cầu vồng
+        ['#ef4444', '#f97316', '#facc15', '#22c55e', '#38bdf8', '#6366f1', '#a855f7'].forEach((col, i) => { c.strokeStyle = col; c.lineWidth = 16; c.beginPath(); c.arc(400, 470, 400 - i * 15, Math.PI, 0); c.stroke(); });
+        _cloud(c, 40, 350, 1.2, '#fff'); _cloud(c, 620, 360, 1.1, '#fff'); _cloud(c, 560, 90, 0.8, 'rgba(255,255,255,0.9)'); _cloud(c, 110, 90, 0.7, 'rgba(255,255,255,0.9)');
+        _stars(c, r, 30, 200, 'rgba(255,255,255,0.9)');
+        // đồi
+        c.fillStyle = '#4ade80'; c.beginPath(); c.moveTo(0, 600); c.lineTo(0, 470); c.quadraticCurveTo(400, 380, 800, 470); c.lineTo(800, 600); c.fill();
+        c.fillStyle = '#22c55e'; c.beginPath(); c.moveTo(0, 600); c.lineTo(0, 540); c.quadraticCurveTo(400, 500, 800, 545); c.lineTo(800, 600); c.fill();
+        // lâu đài
+        const tower = (x, w, top, roof, col) => { c.fillStyle = col; c.strokeStyle = '#4c1d95'; c.lineWidth = 3; c.fillRect(x, top, w, 470 - top); c.strokeRect(x, top, w, 470 - top); _poly(c, [[x - 12, top], [x + w + 12, top], [x + w / 2, top - w * 1.1]], roof, '#4c1d95', 3); c.strokeStyle = '#7c2d12'; c.lineWidth = 3; c.beginPath(); c.moveTo(x + w / 2, top - w * 1.1); c.lineTo(x + w / 2, top - w * 1.1 - 34); c.stroke(); _poly(c, [[x + w / 2, top - w * 1.1 - 34], [x + w / 2 + 28, top - w * 1.1 - 24], [x + w / 2, top - w * 1.1 - 14]], '#facc15', '#92400e', 2); c.fillStyle = '#fde047'; c.beginPath(); c.ellipse(x + w / 2, top + 36, 9, 15, 0, 0, 7); c.fill(); c.stroke(); };
+        tower(210, 80, 250, '#2563eb', '#fde68a'); tower(510, 80, 250, '#2563eb', '#fde68a'); tower(120, 70, 330, '#dc2626', '#fcd9a8'); tower(610, 70, 330, '#dc2626', '#fcd9a8');
+        c.fillStyle = '#fef3c7'; c.strokeStyle = '#4c1d95'; c.lineWidth = 3; c.fillRect(290, 330, 220, 140); c.strokeRect(290, 330, 220, 140);
+        tower(350, 100, 190, '#dc2626', '#fff7ed');
+        for (let i = 0; i < 6; i++) { c.fillStyle = '#fef3c7'; c.fillRect(292 + i * 38, 318, 22, 14); c.strokeRect(292 + i * 38, 318, 22, 14); }
+        c.fillStyle = '#7c2d12'; c.beginPath(); c.moveTo(365, 470); c.lineTo(365, 410); c.arc(400, 410, 35, Math.PI, 0); c.lineTo(435, 470); c.fill(); c.strokeStyle = '#451a03'; c.stroke();
+        // đường + cây + hoa
+        c.fillStyle = '#fde68a'; c.beginPath(); c.moveTo(365, 470); c.lineTo(435, 470); c.lineTo(560, 600); c.lineTo(240, 600); c.fill();
+        [[60, 510], [740, 510], [30, 440], [775, 440]].forEach(([x, y]) => { c.fillStyle = '#78350f'; c.fillRect(x - 6, y, 12, 40); _circ(c, x, y - 6, 34, '#16a34a'); _circ(c, x - 14, y + 4, 22, '#22c55e'); _circ(c, x + 16, y - 20, 20, '#15803d'); });
+        for (let i = 0; i < 24; i++) { const x = r() * 800, y = 500 + r() * 95; _circ(c, x, y, 5, ['#f472b6', '#fde047', '#fff', '#fb923c'][i % 4]); _circ(c, x, y, 2, '#92400e'); }
+      } }
+    ];
+
+    /* Mỗi lần chơi bốc một bức khác bức lần trước. Cô/thầy muốn chọn tay: thêm ?art=space | reef | mountain | lantern | balloon | castle | bay vào đường link. */
+    const ART_KEY = "PICTURE_ART_" + (typeof FEED !== "undefined" ? FEED.sig : "x");
+    function chooseArt() {
+      let id = null;
+      try { id = new URLSearchParams(location.search).get("art"); } catch (e) {}
+      if (!ART_SCENES.some(a => a.id === id)) {
+        id = null;
+        try {
+          const d = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          const saved = localStorage.getItem(ART_KEY);
+          if (d && !d.submitted && Object.keys(d.answers || {}).length && ART_SCENES.some(a => a.id === saved)) id = saved; // đang làm dở: giữ nguyên bức đang mở
+        } catch (e) {}
+        if (!id) {
+          let last = null; try { last = localStorage.getItem(ART_KEY); } catch (e) {}
+          const pool = ART_SCENES.filter(a => a.id !== last);
+          id = pool[Math.floor(Math.random() * pool.length)].id;
+        }
+      }
+      try { localStorage.setItem(ART_KEY, id); } catch (e) {}
+      return ART_SCENES.find(a => a.id === id);
+    }
+
+    function drawMasterpieceCanvas() {
+      const canvas = document.getElementById("artworkCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = 800, H = 600;
+      ctx.clearRect(0, 0, W, H);
+      const art = chooseArt();
+      art.draw(ctx, W, H);
+
+      // Biển tên (rộng vừa chữ)
+      const title = FEED.name.toUpperCase() + " • " + art.name + " GALLERY";
+      ctx.font = "bold 20px sans-serif";
+      const bw = Math.min(780, Math.max(430, ctx.measureText(title).width + 44));
+      ctx.fillStyle = "rgba(4, 24, 22, 0.88)";
+      ctx.strokeStyle = "#bef264";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(400 - bw / 2, 16, bw, 44, 12); else ctx.rect(400 - bw / 2, 16, bw, 44);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#bef264";
+      ctx.textAlign = "center";
+      ctx.fillText(title, 400, 45);
+    }
+
+    /**
+     * Dữ liệu đề (đổ từ file nội dung)
+     */
+    const KEYS = ['A', 'B', 'C', 'D'];
+    const EXAM_DATA = {
+      questions: FEED.questions.map(q => ({
+        id: q.n, passageId: q.passageId, stage: q.stage, section: q.tag, instruction: q.instruction,
+        stem: (q.notice ? `<div style="background:#fff;color:#111;border-radius:12px;padding:10px;margin:0 auto 12px;max-width:420px;text-align:center">${q.notice}</div>` : '') + q.stem,
+        options: Object.fromEntries(q.options.map((t, k) => [KEYS[k], t])), answer: KEYS[q.answer], evidenceText: q.evidenceText, explanation: q.why
+      }))
+    };
+    const TOTAL = EXAM_DATA.questions.length;
+    /* Bức tranh luôn được chia đúng bằng số câu (40 câu = 8 x 5 như bản gốc) */
+    const TILE_COLS = Math.max(4, Math.ceil(Math.sqrt(TOTAL * 8 / 5)));
+
+    /**
+     * Application State & LocalStorage Persistence
+     */
+    const STORAGE_KEY = "PICTURE_REVEAL_" + FEED.sig;
+    let state = {
+      started: false,
+      currentQ: 1,
+      answers: {},
+      flagged: {},
+      submitted: false,
+      soundEnabled: true,
+      filterWrongOnly: false
+    };
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentQ: state.currentQ,
+          answers: state.answers,
+          flagged: state.flagged,
+          submitted: state.submitted,
+          soundEnabled: state.soundEnabled
+        }));
+      } catch (e) {
+        console.warn("LocalStorage save skipped:", e);
+      }
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.currentQ = parsed.currentQ || 1;
+          state.answers = parsed.answers || {};
+          state.flagged = parsed.flagged || {};
+          state.submitted = Boolean(parsed.submitted);
+          state.soundEnabled = parsed.soundEnabled !== undefined ? parsed.soundEnabled : true;
+        }
+      } catch (e) {
+        console.warn("LocalStorage load skipped:", e);
+      }
+    }
+
+    /**
+     * Web Audio API Short Sound Effects (No external audio files)
+     */
+    let audioCtx = null;
+    function playSfx(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "select") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.11);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === "click") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(360, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === "submit") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554.37, now + 0.1);
+          osc.frequency.setValueAtTime(659.25, now + 0.2);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        }
+      } catch (err) {
+        // Ignore audio errors if blocked
+      }
+    }
+
+    /**
+     * Custom Modal Helper (Zero alert/confirm usage)
+     */
+    function showModal(title, bodyHtml, buttons) {
+      const modal = document.getElementById("customModal");
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      const actionsEl = document.getElementById("modalActions");
+      actionsEl.innerHTML = "";
+
+      buttons.forEach(btn => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn-studio" + (btn.primary ? " btn-primary-amber" : "");
+        b.textContent = btn.label;
+        b.addEventListener("click", () => {
+          modal.style.display = "none";
+          if (btn.onClick) btn.onClick();
+        });
+        actionsEl.appendChild(b);
+      });
+
+      modal.style.display = "flex";
+    }
+
+    /**
+     * Render 40-Tile Puzzle Grid & 40-Question Palette
+     */
+    function renderTilesAndPalette(highlightUnanswered = false) {
+      const tilesOverlay = document.getElementById("tilesOverlay");
+      const paletteEl = document.getElementById("questionPalette");
+      tilesOverlay.innerHTML = "";
+      paletteEl.innerHTML = "";
+
+      const answeredCount = Object.keys(state.answers).length;
+      let correctCount = 0;
+      EXAM_DATA.questions.forEach(item => {
+        if (state.answers[item.id] === item.answer) correctCount++;
+      });
+
+      document.getElementById("tileProgressLabel").textContent = `🖼️ Unlocked: ${correctCount}/${TOTAL} (Done: ${answeredCount}/${TOTAL})`;
+      document.getElementById("tileProgressBar").style.width = `${(correctCount / TOTAL) * 100}%`;
+
+      tilesOverlay.style.gridTemplateColumns = `repeat(${TILE_COLS}, 1fr)`;
+      tilesOverlay.style.gridTemplateRows = `repeat(${Math.ceil(TOTAL / TILE_COLS)}, 1fr)`;
+      const curStage = EXAM_DATA.questions[state.currentQ - 1].stage;
+
+      EXAM_DATA.questions.forEach((q) => {
+        const isAnswered = Boolean(state.answers[q.id]);
+        const isCurrent = state.currentQ === q.id;
+        const isFlagged = Boolean(state.flagged[q.id]);
+        const isCorrect = state.answers[q.id] === q.answer;
+
+        // 1. Tile on Left Stage (Opens immediately when answered correctly; stays locked on wrong)
+        const tile = document.createElement("div");
+        tile.className = "puzzle-tile";
+        if (state.submitted) {
+          tile.classList.add("fully-revealed");
+        } else if (isAnswered && isCorrect) {
+          tile.classList.add("opened");
+        } else if (isAnswered && !isCorrect) {
+          tile.classList.add("wrong-tile");
+        }
+        if (isCurrent && !state.submitted) {
+          tile.classList.add("active-tile");
+        }
+        tile.textContent = q.id;
+        tile.title = `Go to Question ${q.id}`;
+        tile.addEventListener("click", () => goToQuestion(q.id));
+        tilesOverlay.appendChild(tile);
+
+        // 2. Pill on 40-Question Bar (Immediate green/red status as soon as answered)
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "q-pill";
+        if (isCurrent) pill.classList.add("current");
+        if (isAnswered || state.submitted) {
+          pill.classList.add(isCorrect ? "review-correct" : "review-wrong");
+          if (state.filterWrongOnly && isCorrect) {
+            pill.style.opacity = "0.28";
+          }
+        } else if (highlightUnanswered && !isAnswered) {
+          pill.classList.add("unanswered-alert");
+        }
+
+        pill.textContent = q.id;
+        if (isFlagged) {
+          const star = document.createElement("span");
+          star.className = "flag-star";
+          star.textContent = "★";
+          pill.appendChild(star);
+        }
+
+        pill.addEventListener("click", () => goToQuestion(q.id));
+        if (!META.revision || q.stage === curStage) paletteEl.appendChild(pill);
+      });
+
+      // Highlight active Stage tab
+      const stageBtns = document.querySelectorAll(".stage-btn");
+      stageBtns.forEach(btn => btn.classList.remove("active"));
+      const stageIdx = curStage;
+      if (stageBtns[stageIdx]) stageBtns[stageIdx].classList.add("active");
+      document.getElementById("stageIndicatorText").textContent = `Stage ${stageIdx + 1} / ${FEED.stages.length}`;
+    }
+
+    /**
+     * Render Reading Passage on Left Column (Single Active Blank Sync + Evidence Highlight)
+     */
+    function renderPassage(q) {
+      const box = document.getElementById("passageContainer");
+      if (!q.passageId) {
+        box.style.display = "none";
+        return;
+      }
+
+      box.style.display = "block";
+      const x = FEED.passage(q.passageId, {
+        blank: (n, no) => {
+          if (n !== q.id) return `<span class="blank-badge inactive-blank">...</span>`;
+          const chosen = state.answers[n];
+          return `<span class="blank-badge" id="activeBlankRef">(${chosen ? `${no} (${chosen})` : `${no} ______`})</span>`;
+        },
+        ev: (ns, s) => ns.includes(q.id) && (state.answers[q.id] || state.submitted) ? `<span class="evidence-highlight" id="activeEvidenceRef">${s}</span>` : s,
+        kw: (ns, s) => ns.includes(q.id) ? `<span class="target-keyword">${s}</span>` : s
+      });
+      document.getElementById("passageTitle").textContent = `📖 ${x.title || 'READING PASSAGE'} (Question ${x.range})`;
+      const html = x.html;
+
+      const contentEl = document.getElementById("passageContent");
+      contentEl.innerHTML = html;
+
+      // Auto-scroll passage to active blank or highlighted evidence
+      setTimeout(() => {
+        const targetEl = document.getElementById("activeEvidenceRef") || document.getElementById("activeBlankRef");
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 60);
+    }
+
+    /**
+     * Render Active Question & 2-Row Option Grid on Right Column
+     */
+    function renderCurrentQuestion() {
+      const q = EXAM_DATA.questions.find(item => item.id === state.currentQ);
+      if (!q) return;
+
+      document.getElementById("qNumberLabel").textContent = `Question ${q.id}`;
+      document.getElementById("qSectionLabel").textContent = q.section;
+      document.getElementById("qInstruction").textContent = q.instruction;
+
+      // Flag button state
+      const flagBtn = document.getElementById("btnFlagQuestion");
+      const isFlagged = Boolean(state.flagged[q.id]);
+      flagBtn.className = "btn-flag" + (isFlagged ? " flagged" : "");
+      flagBtn.textContent = isFlagged ? "★ Flagged" : "☆ Flag for Review";
+
+      // Question stem with matching blank badge if applicable
+      let stemHtml = q.stem;
+      if (q.blankNum) {
+        const chosen = state.answers[q.blankNum];
+        const badgeText = chosen ? `(${q.blankNum}) ${chosen}` : `(${q.blankNum}) ______`;
+        stemHtml = stemHtml.replace("{{BLANK_REF}}", `<span class="blank-badge">${badgeText}</span>`);
+      }
+      document.getElementById("qStemBox").innerHTML = stemHtml;
+
+      // 2-Row Options Grid (or 4-row vertical stack for long sentence choices)
+      const grid = document.getElementById("optionsGrid");
+      grid.className = Object.values(q.options).some(o => FEED.plain(o).length > 24)
+        ? "options-grid-2row vertical-4row"
+        : "options-grid-2row";
+      grid.innerHTML = "";
+      const letters = ["A", "B", "C", "D"].filter(l => q.options[l] !== undefined); // câu 2-3 đáp án (True/False) không hiện ô thừa
+      const userChoice = state.answers[q.id];
+      const showImmediateFeedback = Boolean(userChoice) || state.submitted;
+
+      letters.forEach(letter => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "option-card";
+
+        if (userChoice === letter) {
+          card.classList.add("selected");
+        }
+
+        if (showImmediateFeedback) {
+          if (letter === q.answer) {
+            card.classList.add("correct-ans");
+          } else if (userChoice === letter && userChoice !== q.answer) {
+            card.classList.add("wrong-ans");
+          }
+        }
+
+        card.innerHTML = `
+          <span class="opt-letter">${letter}</span>
+          <span>${q.options[letter]}</span>
+        `;
+
+        card.addEventListener("click", () => selectAnswer(q.id, letter));
+        grid.appendChild(card);
+      });
+
+      // Immediate Key, Evidence & Explanation Box (Visible right after selecting an answer)
+      const expBox = document.getElementById("explanationBox");
+      if (showImmediateFeedback) {
+        const isCorrect = userChoice === q.answer;
+        expBox.style.display = "block";
+        expBox.className = "explanation-box" + (isCorrect ? "" : " wrong-exp");
+        document.getElementById("expTitle").textContent = isCorrect
+          ? `✅ Correct! Key: ${q.answer}`
+          : `❌ Incorrect (${userChoice ? "Your choice: " + userChoice : "Unanswered"}) • Key: ${q.answer}`;
+
+        document.getElementById("expBody").innerHTML = `
+          ${q.evidenceText ? `<div style="margin-bottom:6px;"><strong>🔑 Evidence / Key Clue:</strong> <span class="evidence-highlight">${q.evidenceText}</span></div>` : ''}
+          <div><strong>💡 Explanation:</strong> ${q.explanation}</div>
+        `;
+      } else {
+        expBox.style.display = "none";
+      }
+
+      // Prev / Next button states
+      document.getElementById("btnPrevQ").disabled = state.currentQ === 1;
+      document.getElementById("btnNextQ").disabled = state.currentQ === TOTAL;
+
+      renderPassage(q);
+      renderTilesAndPalette(false);
+      syncPictureToQuestionCard();
+      saveDraft();
+    }
+
+    /**
+     * Smoothly moves the entire Left Picture Frame up when scrolling up
+     * and down when scrolling down so it always stays alongside your work.
+     */
+    function syncPictureToQuestionCard() {
+      const leftPanel = document.getElementById("leftGamePanel");
+      const splitStage = document.querySelector(".split-stage");
+      const rightCol = document.querySelector(".right-column-stack");
+      if (!leftPanel || !splitStage || !rightCol) return;
+
+      if (window.innerWidth <= 640) {
+        leftPanel.style.transform = "translateY(0px)";
+        return;
+      }
+
+      const stageTop = splitStage.getBoundingClientRect().top + window.scrollY;
+      const headerOffset = 68;
+      const scrollDistance = window.scrollY + headerOffset - stageTop;
+      const maxOffset = Math.max(0, rightCol.offsetHeight - leftPanel.offsetHeight);
+      const clampedY = Math.max(0, Math.min(scrollDistance, maxOffset));
+
+      leftPanel.style.transform = `translateY(${Math.round(clampedY)}px)`;
+    }
+
+    function selectAnswer(qId, letter) {
+      if (state.submitted) return;
+      const q = EXAM_DATA.questions.find(item => item.id === qId);
+      state.answers[qId] = letter;
+      if (q && letter === q.answer) {
+        playSfx("select");
+      } else {
+        playSfx("wrong");
+      }
+      renderCurrentQuestion();
+    }
+
+    function goToQuestion(qId) {
+      if (qId < 1 || qId > TOTAL) return;
+      state.currentQ = qId;
+      playSfx("click");
+      renderCurrentQuestion();
+    }
+
+    /**
+     * Submit Flow with Unanswered / Flagged Warning
+     */
+    function handleSubmitRequest() {
+      if (state.submitted) return;
+
+      const unanswered = [];
+      const flaggedList = [];
+      for (let i = 1; i <= TOTAL; i++) {
+        if (!state.answers[i]) unanswered.push(i);
+        if (state.flagged[i]) flaggedList.push(i);
+      }
+
+      if (unanswered.length > 0) {
+        renderTilesAndPalette(true);
+        const previewNums = unanswered.slice(0, 12).join(", ") + (unanswered.length > 12 ? "..." : "");
+        showModal(
+          "⚠️ Incomplete Test — Cannot Submit Yet!",
+          `You still have <strong style="color:#fb7185;">${unanswered.length} unanswered question(s)</strong> (highlighted in red on the question bar):<br><br>
+          <span style="color:#fde047; font-weight:800;">Questions: ${previewNums}</span><br><br>
+          Please complete all questions before submitting, or choose "Submit Anyway" if you wish to finish now.`,
+          [
+            {
+              label: `Jump to Question ${unanswered[0]}`,
+              primary: true,
+              onClick: () => goToQuestion(unanswered[0])
+            },
+            {
+              label: "Submit Anyway",
+              primary: false,
+              onClick: () => finalizeSubmission()
+            }
+          ]
+        );
+        return;
+      }
+
+      const flagMsg = flaggedList.length > 0
+        ? `<br><br>Note: You still have <strong>${flaggedList.length}</strong> flagged question(s): <strong>${flaggedList.join(", ")}</strong>.`
+        : "";
+
+      showModal(
+        "✅ Confirm Test Submission",
+        `You have answered all <strong>${TOTAL} / ${TOTAL}</strong> questions!${flagMsg}<br><br>Are you ready to submit and view your score & highlighted reading evidence?`,
+        [
+          { label: "Review More", primary: false },
+          {
+            label: "Submit Test Now",
+            primary: true,
+            onClick: () => finalizeSubmission()
+          }
+        ]
+      );
+    }
+
+    function finalizeSubmission() {
+      if (!state.submitted) FEED.report(n => state.answers[n] === EXAM_DATA.questions[n - 1].answer);
+      state.submitted = true;
+      playSfx("submit");
+
+      let correctCount = 0;
+      EXAM_DATA.questions.forEach(q => {
+        if (state.answers[q.id] === q.answer) {
+          correctCount++;
+        }
+      });
+
+      const scoreTen = ((correctCount / TOTAL) * 10).toFixed(2);
+      document.getElementById("scoreCountText").textContent = `${correctCount} / ${TOTAL}`;
+      document.getElementById("scoreTenText").textContent = `${scoreTen} / 10`;
+      document.getElementById("scoreBanner").style.display = "flex";
+      document.getElementById("btnSubmitTest").style.display = "none";
+
+      renderCurrentQuestion();
+    }
+
+    function resetAllState(returnHome = false) {
+      FEED.begin();
+      state = {
+        started: !returnHome,
+        currentQ: 1,
+        answers: {},
+        flagged: {},
+        submitted: false,
+        soundEnabled: state.soundEnabled,
+        filterWrongOnly: false
+      };
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      drawMasterpieceCanvas();
+
+      document.getElementById("scoreBanner").style.display = "none";
+      document.getElementById("btnSubmitTest").style.display = "inline-flex";
+
+      if (returnHome) {
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("workspaceContainer").style.display = "none";
+        document.getElementById("headerControls").style.display = "none";
+      } else {
+        renderCurrentQuestion();
+      }
+    }
+
+    /**
+     * Event Bindings & Keyboard Support
+     */
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll('.feed-name').forEach(e => e.textContent = FEED.name);
+      document.querySelectorAll('.feed-grade').forEach(e => e.textContent = META.grade || '');
+      document.querySelectorAll('.feed-n').forEach(e => e.textContent = TOTAL);
+      drawMasterpieceCanvas();
+      loadDraft();
+
+      const updateSoundBtn = () => {
+        document.getElementById("btnSoundToggle").textContent = state.soundEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+      };
+      updateSoundBtn();
+
+      document.getElementById("btnStartGame").addEventListener("click", () => {
+        state.started = true;
+        if (!state.submitted) FEED.resume();
+        playSfx("submit");
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("workspaceContainer").style.display = "flex";
+        document.getElementById("headerControls").style.display = "flex";
+
+        if (state.submitted) {
+          finalizeSubmission();
+        } else {
+          renderCurrentQuestion();
+        }
+      });
+
+      document.getElementById("btnSoundToggle").addEventListener("click", () => {
+        state.soundEnabled = !state.soundEnabled;
+        updateSoundBtn();
+        if (state.soundEnabled) playSfx("click");
+        saveDraft();
+      });
+
+      document.getElementById("btnHome").addEventListener("click", () => {
+        showModal(
+          "🏠 Return to Home Screen?",
+          "Your current progress is saved automatically. Do you want to return to the start screen?",
+          [
+            { label: "Stay Here", primary: false },
+            {
+              label: "Go to Home",
+              primary: true,
+              onClick: () => {
+                state.started = false;
+                document.getElementById("startScreen").style.display = "flex";
+                document.getElementById("workspaceContainer").style.display = "none";
+                document.getElementById("headerControls").style.display = "none";
+              }
+            }
+          ]
+        );
+      });
+
+      document.getElementById("btnRestart").addEventListener("click", () => {
+        showModal(
+          "🔄 Restart Test from Scratch?",
+          "This will clear all answers, flags, and reset the puzzle tiles. Are you sure?",
+          [
+            { label: "Cancel", primary: false },
+            {
+              label: "Yes, Reset All",
+              primary: true,
+              onClick: () => resetAllState(false)
+            }
+          ]
+        );
+      });
+
+      document.getElementById("btnSubmitTest").addEventListener("click", handleSubmitRequest);
+
+      document.getElementById("btnFlagQuestion").addEventListener("click", () => {
+        const qId = state.currentQ;
+        state.flagged[qId] = !state.flagged[qId];
+        playSfx("click");
+        renderCurrentQuestion();
+      });
+
+      document.getElementById("btnPrevQ").addEventListener("click", () => goToQuestion(state.currentQ - 1));
+      document.getElementById("btnNextQ").addEventListener("click", () => goToQuestion(state.currentQ + 1));
+
+      document.getElementById('stageTabs').innerHTML = FEED.stages.map(s => `<button type="button" class="stage-btn" data-q="${s.qs[0].n}">${META.revision && FEED.stages.length > 1 ? `${s.name} (${s.size})` : `Stage ${s.i + 1}: Q${s.range}`}</button>`).join('');
+      document.querySelectorAll(".stage-btn").forEach(btn => {
+        btn.addEventListener("click", () => goToQuestion(Number(btn.dataset.q)));
+      });
+
+      document.getElementById("btnFilterAll").addEventListener("click", () => {
+        state.filterWrongOnly = false;
+        renderTilesAndPalette();
+      });
+
+      document.getElementById("btnFilterWrong").addEventListener("click", () => {
+        state.filterWrongOnly = true;
+        renderTilesAndPalette();
+      });
+
+      const btnPeek = document.getElementById("btnPeekArt");
+      const overlayEl = document.getElementById("tilesOverlay");
+      btnPeek.addEventListener("mousedown", () => overlayEl.classList.add("peek-mode"));
+      btnPeek.addEventListener("mouseup", () => overlayEl.classList.remove("peek-mode"));
+      btnPeek.addEventListener("mouseleave", () => overlayEl.classList.remove("peek-mode"));
+      btnPeek.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        overlayEl.classList.add("peek-mode");
+      });
+      btnPeek.addEventListener("touchend", () => overlayEl.classList.remove("peek-mode"));
+
+      // Keyboard shortcuts: A/B/C/D or 1/2/3/4 to answer, Left/Right arrows to navigate
+      window.addEventListener("keydown", (e) => {
+        if (!state.started || document.getElementById("customModal").style.display === "flex") return;
+        const key = e.key.toUpperCase();
+        if (["A", "B", "C", "D", "1", "2", "3", "4"].includes(key) && EXAM_DATA.questions.find(i => i.id === state.currentQ)?.options[({ "1": "A", "2": "B", "3": "C", "4": "D" })[key] || key] === undefined) return;
+        if (["A", "B", "C", "D"].includes(key)) {
+          selectAnswer(state.currentQ, key);
+        } else if (["1", "2", "3", "4"].includes(key)) {
+          const map = { "1": "A", "2": "B", "3": "C", "4": "D" };
+          selectAnswer(state.currentQ, map[key]);
+        } else if (e.key === "ArrowLeft") {
+          goToQuestion(state.currentQ - 1);
+        } else if (e.key === "ArrowRight") {
+          goToQuestion(state.currentQ + 1);
+        }
+      });
+
+      window.addEventListener("scroll", syncPictureToQuestionCard, { passive: true });
+      window.addEventListener("resize", syncPictureToQuestionCard);
+
+      // Warn on page reload/exit if user has answered questions and not yet submitted
+      window.addEventListener("beforeunload", (e) => {
+        if (state.started && !state.submitted && Object.keys(state.answers).length > 0) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+    });
+  
+    /* ===== PBC-dethi: móc chung cho ui.js ===== */
+    window.PBC_HOOK = {
+      n: () => EXAM_DATA.questions.length,
+      done: i => state.answers[i + 1] !== undefined,
+      cur: () => state.currentQ - 1,
+      go: i => goToQuestion(i + 1),
+      finish: () => finalizeSubmission(),
+      next: "#btnNextQ", submit: "#btnSubmitTest"
+    };
+  </script>
+</body>
+</html>
