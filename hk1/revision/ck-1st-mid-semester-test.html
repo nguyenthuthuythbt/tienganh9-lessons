@@ -1339,7 +1339,7 @@ let lastRes = null;
 function finishSolo(res) { lastRes = res; const order = Exam.order, ok = k => Exam.S.ans[k] && Exam.S.ans[k].ok && !hints[k];
   show('finish'); Snd.play('win'); const s10 = Math.round(res.right / res.N * 1000) / 100, rb = robot ? robot.filter(Boolean).length : null;
   Rival.stopGhost(); $('fTitle').textContent = repair ? 'Your car is repaired!' : ghostOn() ? Rival.verdict(res, rb) : robot ? (res.right > rb ? 'You beat the robot!' : res.right === rb ? 'It is a draw!' : 'The robot was faster this time') : 'You finished the race!';
-  $('fText').textContent = repair ? 'This lap is for learning. Your first score does not change.' : cfg.mode === 'solo' && Exam.N === QUESTIONS.length ? META.reportName || '' : 'Practice race: this score is not sent to your teacher.';
+  $('fText').textContent = repair ? 'This lap is for learning. Your first score does not change.' : (cfg.mode === 'solo' || cfg.mode === 'rival') && Exam.N === QUESTIONS.length ? cfg.mode === 'rival' ? 'Your score is sent to your teacher. Only your first full test counts.' : META.reportName || '' : 'Practice race: this score is not sent to your teacher.';
   nums([[s10 + '/10', 'Score'], [res.right + '/' + res.N, 'Correct'], [res.un, 'Not answered'], [fmtTime(res.secs), 'Time']].concat(robot ? [[rb + '/' + res.N, ghostOn() ? '👻 ' + escapeHtml(cfg.rival.name) + (cfg.rival.seconds ? ' · ' + fmtTime(cfg.rival.seconds) : '') : 'Robot']] : [])); Rival.afterRace(res);
   $('fRank').innerHTML = ''; stages(order, k => ok(k) ? 1 : 0, 1); wrongNow = order.filter((q, k) => !ok(k));
   renderReview($('rv'), res.missed, 'Perfect! Nothing to review.'); endButtons(); }
