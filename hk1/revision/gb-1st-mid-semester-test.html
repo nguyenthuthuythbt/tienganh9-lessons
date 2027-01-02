@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GB - 1st Mid-Semester Test – Grade 9</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#1e1b18; --bg2:#2a2421; --panel:rgba(28,25,23,.92); --panel2:#292524; --line:#44403c;
+  --amber:#f59e0b; --amber-d:#d97706; --amber-l:#fcd34d; --amber-t:#fde68a; --brown:#78350f;
+  --green:#10b981; --red:#ef4444; --blue:#60a5fa;
+  --text:#f3f4f6; --dim:#a8a29e;
+  --font:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none}
+body{font-family:var(--font);background:linear-gradient(135deg,#1e1b18,#2a2421 50%,#171412);color:var(--text);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+.hidden{display:none!important}
+header{position:sticky;top:0;z-index:40;background:rgba(69,26,3,.82);border-bottom:1px solid rgba(146,64,14,.45);padding:12px 20px;backdrop-filter:blur(8px)}
+.hw{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center;cursor:pointer}.logo{width:42px;height:42px;border-radius:50%;background:var(--amber-d);display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.brand h1{font-size:1.25rem;font-weight:800;letter-spacing:.5px;color:#fde68a;text-transform:uppercase}.brand p{font-size:.75rem;color:#fbbf24;font-weight:600}
+.hb{white-space:nowrap;padding:9px 16px;border-radius:12px;background:rgba(120,53,15,.8);border:1px solid rgba(180,83,9,.5);color:#fde68a;font-weight:700;font-size:.88rem;cursor:pointer;font-family:var(--font)}.hb.gray{background:#292524;border-color:#57534e;color:#e7e5e4}
+main{flex:1;max-width:1200px;width:100%;margin:0 auto;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.card{background:var(--panel);border:1px solid rgba(120,53,15,.45);border-radius:26px;box-shadow:0 20px 45px rgba(0,0,0,.45)}
+.welcome{width:100%;max-width:680px;padding:34px;text-align:center}
+.medal{width:112px;height:112px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,#b45309,#f59e0b);border:4px solid #fcd34d;display:flex;align-items:center;justify-content:center;font-size:3.4rem;position:relative}
+.medal span{position:absolute;bottom:-4px;right:-8px;background:#fbbf24;color:#451a03;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:20px;border:1px solid #78350f}
+.welcome h2{font-size:2.1rem;font-weight:800;color:var(--amber-l);margin:12px 0 6px}.welcome p.lead{color:#d6d3d1;font-size:1.05rem;line-height:1.55;margin-bottom:20px}
+.reg{background:rgba(12,10,9,.55);border:1px solid rgba(120,53,15,.35);border-radius:18px;padding:18px;text-align:left;margin-bottom:18px}
+.reg h3{color:#fbbf24;font-size:1.05rem;margin-bottom:10px}
+.reg label{display:block;font-size:.85rem;font-weight:700;color:#d6d3d1;margin:8px 0 4px}
+.reg input{width:100%;padding:12px 16px;border-radius:12px;background:#292524;border:1px solid #57534e;color:#fef3c7;font-size:1.1rem;font-family:var(--font);outline:none;-webkit-user-select:text;user-select:text}.reg input:focus{border-color:var(--amber)}
+.go{width:100%;padding:15px;border-radius:18px;border:0;background:linear-gradient(90deg,#d97706,#f59e0b,#d97706);color:#1c1917;font-size:1.25rem;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(217,119,6,.3);font-family:var(--font);transition:.15s}.go:hover{filter:brightness(1.08)}.go:active{transform:scale(.97)}
+#game{width:100%;display:flex;flex-direction:column;gap:16px}
+.status{padding:14px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.lvb{padding:6px 12px;border-radius:12px;background:var(--amber-d);color:#451a03;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.8px}
+.lvb.boss{background:linear-gradient(90deg,#f59e0b,#fef3c7,#d97706);background-size:200% 100%;animation:sh 3s linear infinite}
+@keyframes sh{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.sm .l{font-size:.7rem;color:var(--dim);font-weight:600}.sm .v{font-weight:800;font-size:1.1rem}
+.pws{display:flex;gap:8px;border-left:1px solid var(--line);padding-left:16px}
+.pw{position:relative;padding:9px 12px;border-radius:12px;background:#292524;border:1px solid var(--line);color:var(--amber-l);font-weight:800;font-size:.85rem;cursor:pointer;font-family:var(--font)}.pw:hover:not(:disabled){background:rgba(120,53,15,.6)}.pw:disabled{opacity:.4;cursor:not-allowed}
+.pw b{position:absolute;top:-7px;right:-7px;width:19px;height:19px;border-radius:50%;background:var(--amber);color:#1c1917;font-size:.7rem;display:flex;align-items:center;justify-content:center}
+.timer{display:flex;gap:8px;align-items:center;background:rgba(12,10,9,.8);padding:8px 16px;border-radius:12px;border:1px solid #292524;font-family:ui-monospace,Menlo,monospace;font-size:1.25rem;font-weight:800;color:var(--amber-l)}
+.timer.low{color:#fca5a5}
+.split{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
+@media(min-width:1024px){.split{grid-template-columns:5fr 7fr}}
+.studio{padding:18px;display:flex;flex-direction:column;align-items:center;min-height:380px}
+.studio .tp{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.studio .tp b{font-size:.72rem;color:#fbbf24;text-transform:uppercase;letter-spacing:1.4px}.studio .tp span{font-size:.72rem;color:#d6d3d1;background:#292524;padding:3px 10px;border-radius:20px;border:1px solid var(--line)}
+.cv{position:relative;width:100%;max-width:280px;aspect-ratio:1;background:#0c0a09;border-radius:18px;border:3px solid var(--brown);box-shadow:inset 0 0 30px rgba(0,0,0,.8),0 10px 25px rgba(217,119,6,.18);overflow:hidden}
+.cv canvas{width:100%;height:100%;cursor:grab;touch-action:none}.cv .tip{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:.68rem;background:rgba(28,25,23,.92);color:var(--amber-t);padding:3px 12px;border-radius:20px;border:1px solid rgba(146,64,14,.6);pointer-events:none;white-space:nowrap}
+.glz{margin-top:14px;text-align:center;font-size:.75rem;color:var(--dim)}.glz div{display:flex;gap:10px;justify-content:center;margin-top:6px}.glz button{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.8);cursor:pointer}
+.qpane{padding:24px;display:flex;flex-direction:column;gap:18px}
+.passage{max-height:240px;overflow-y:auto;background:rgba(12,10,9,.8);border:1px solid rgba(120,53,15,.35);border-radius:16px;padding:14px 16px}
+.passage h4{color:#fbbf24;font-size:.8rem;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.passage .pt{font-size:1.15rem;line-height:1.7;color:#e7e5e4;font-weight:500;-webkit-user-select:text;user-select:text}
+.passage::-webkit-scrollbar{width:10px}.passage::-webkit-scrollbar-track{background:#2d2623;border-radius:8px}.passage::-webkit-scrollbar-thumb{background:var(--amber-d);border-radius:8px;border:2px solid #2d2623}
+mark.pmk{background:var(--amber);color:#0f172a;font-weight:800;font-size:1.12em;padding:2px 8px;border-radius:8px;box-shadow:0 0 14px rgba(245,158,11,.8);display:inline-block;animation:tp 1.5s infinite alternate}
+@keyframes tp{from{transform:scale(1)}to{transform:scale(1.08)}}
+.notice{display:flex;justify-content:center;background:rgba(12,10,9,.6);padding:14px;border-radius:16px;border:1px solid #292524}
+.qn{font-size:.82rem;font-weight:800;color:#fbbf24;text-transform:uppercase;letter-spacing:.8px}
+.qt{font-size:1.65rem;line-height:2.25rem;font-weight:800;color:#f5f5f4}
+.qi{font-size:1rem;color:var(--dim);font-weight:600;margin-top:4px}
+.opts{display:grid;gap:12px}
+.op{width:100%;text-align:left;padding:15px 18px;border-radius:18px;background:#292524;border:2px solid rgba(68,64,60,.85);color:#f5f5f4;font-size:1.35rem;line-height:1.85rem;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--font);transition:.15s}
+.op:hover:not(:disabled){background:#44403c}.op:active{transform:scale(.98)}.op:disabled{cursor:default}
+.op.ok{background:#022c22;border-color:var(--green);color:#a7f3d0;box-shadow:0 0 18px rgba(16,185,129,.5)}.op.no{background:#450a0a;border-color:var(--red);color:#fecaca;box-shadow:0 0 18px rgba(239,68,68,.5)}.op.reveal{background:rgba(2,44,34,.6);border-color:#059669;color:#a7f3d0}.op.gone{opacity:.22}
+.fbk{padding:14px;border-radius:16px;text-align:center;font-size:1.1rem;font-weight:700;border:1px solid}
+.fbk.ok{background:rgba(2,44,34,.8);border-color:var(--green);color:#a7f3d0}.fbk.no{background:rgba(69,10,10,.8);border-color:var(--red);color:#fecaca}
+.nx{align-self:flex-end;padding:13px 30px;border-radius:16px;border:0;background:linear-gradient(90deg,#f59e0b,#d97706);color:#1c1917;font-weight:800;font-size:1.1rem;cursor:pointer;font-family:var(--font)}
+.results{width:100%;max-width:880px;padding:34px;display:flex;flex-direction:column;gap:22px;margin:10px 0}
+.results h2{font-size:2.3rem;font-weight:800;color:var(--amber-l);text-align:center}.results .tr{font-size:3.6rem;text-align:center}
+.who{background:rgba(69,26,3,.4);border:1px solid rgba(146,64,14,.4);border-radius:18px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.who .l{font-size:.72rem;color:#fbbf24;font-weight:800;text-transform:uppercase}.who .v{font-weight:800;font-size:1.2rem}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.sb{background:rgba(12,10,9,.6);border:1px solid #292524;border-radius:16px;padding:14px;text-align:center}.sb .l{font-size:.75rem;color:var(--dim)}.sb .v{font-size:1.6rem;font-weight:800}
+.vase{background:#0c0a09;border:1px solid rgba(120,53,15,.5);border-radius:22px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:8px}.vase h4{color:#fbbf24;font-size:.8rem;text-transform:uppercase;letter-spacing:1px}
+.vase canvas{border-radius:16px;border:1px solid rgba(146,64,14,.3)}
+.rvh{font-size:1.4rem;font-weight:800;color:#fbbf24;border-bottom:1px solid rgba(120,53,15,.4);padding-bottom:8px}
+#rv{max-height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.rv-item{background:rgba(12,10,9,.6);border:1px solid #292524;border-radius:14px;padding:14px;font-size:1rem}.rv-q{font-weight:800;margin-bottom:4px}.rv-yours{color:#fca5a5;font-size:.92rem}.rv-correct{color:#6ee7b7;font-weight:700}.rv-note{color:var(--dim);font-style:italic;font-size:.9rem;margin-top:3px}.rv-perfect{color:#6ee7b7;font-weight:800;text-align:center;padding:12px}
+.ra{display:flex;gap:14px;flex-wrap:wrap}.ra button{flex:1;min-width:200px;padding:15px;border-radius:18px;border:0;font-size:1.15rem;font-weight:800;cursor:pointer;font-family:var(--font)}.ra .a{background:linear-gradient(90deg,#d97706,#f59e0b);color:#1c1917}.ra .b{background:#292524;border:1px solid #57534e;color:#e7e5e4}
+footer{text-align:center;padding:10px;font-size:.75rem;color:#78716c;background:#0c0a09;border-top:1px solid #1c1917}
+u{color:#fcd34d;font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;background:rgba(252,211,77,.16);border-radius:4px;padding:0 2px}
+.evd{background:#fde047;color:#1c1400;font-weight:800;padding:1px 5px;border-radius:6px;box-shadow:0 0 0 3px rgba(253,224,71,.35)}
+.tgt-word{color:#f472b6;font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+.navc{padding:14px 18px}.navh{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:.85rem;color:#d6d3d1}
+.navg{display:flex;flex-wrap:wrap;gap:8px}
+.nv{width:40px;height:40px;border-radius:12px;background:#292524;border:2px solid #57534e;color:#e7e5e4;font-weight:800;cursor:pointer;font-family:var(--font);font-size:.95rem}
+.nv:hover{border-color:var(--amber)}
+.nv.done{background:var(--amber-d);border-color:#fbbf24;color:#1c1917}
+.nv.skip{border:2px dashed #fbbf24;color:#fde68a;background:rgba(120,53,15,.35)}
+.nv.cur{box-shadow:0 0 0 3px #fff,0 0 14px rgba(245,158,11,.8)}
+.lg{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin:0 4px 0 12px;border:2px solid #57534e;background:#292524}.lg.done{background:var(--amber-d);border-color:#fbbf24}.lg.skip{border:2px dashed #fbbf24;background:rgba(120,53,15,.35)}
+.ctl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nb{padding:13px 24px;border-radius:16px;border:1px solid #57534e;background:#292524;color:#e7e5e4;font-weight:800;font-size:1.05rem;cursor:pointer;font-family:var(--font)}.nb:disabled{opacity:.4;cursor:default}
+.pw.submit{padding:9px 16px}.pw.pulse{animation:tp 1s infinite alternate;border-color:var(--amber)}
+.rules{background:rgba(12,10,9,.55);border:1px dashed rgba(180,83,9,.6);border-radius:14px;padding:12px 16px;margin-bottom:16px;color:#fde68a;font-size:.95rem;line-height:1.5;text-align:left}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(28,25,23,.96);border:1px solid var(--amber);color:var(--amber-t);padding:10px 22px;border-radius:30px;font-weight:700;z-index:99;display:none}
+</style>
+</head>
+<body>
+<header><div class="hw">
+  <div class="brand" id="brand"><div class="logo">🏺</div><div><h1 id="gTitle"></h1><p id="gSub"></p></div></div>
+  <div style="display:flex;gap:10px"><button class="hb" id="btnAudio">🔇 Music: Off</button><button class="hb gray" id="btnHome">🏠 Home</button></div>
+</div></header>
+<main>
+<section id="welcome" class="card welcome">
+  <div class="medal">🏺<span id="wGrade"></span></div>
+  <h2 id="wTitle"></h2>
+  <p class="lead" id="wLead"></p>
+  <div id="reg"><input type="hidden" id="stName"><input type="hidden" id="stClass"></div>
+  <div class="rules" id="rules"></div>
+  <button class="go" id="btnStart">▶ START WORKSHOP (BẮT ĐẦU)</button>
+</section>
+
+<section id="game" class="hidden">
+  <div class="card status">
+    <div style="display:flex;gap:12px;align-items:center"><span class="lvb" id="lvb"></span><div class="sm"><div class="l">Question • Answered</div><div class="v" style="color:var(--amber-l);font-size:.9rem"><span id="prog"></span> • <span id="ansCnt"></span></div></div></div>
+    <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+      <div class="sm" style="text-align:center"><div class="l">Combo</div><div class="v" style="color:#fbbf24" id="cb">x0</div></div>
+      <div class="sm" style="text-align:center"><div class="l">Score</div><div class="v" style="color:var(--amber-t)" id="sc">0</div></div>
+      <div class="pws">
+        <button class="pw" id="p5050">50/50<b id="n5050">1</b></button>
+        <button class="pw" id="pTime">⏳ +2 min<b id="nTime">1</b></button>
+        <button class="pw" id="p2x">2X<b id="n2x">1</b></button>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="timer" id="timerBox">⏱ <span id="tm"></span></div><button class="pw submit" id="btnSubmit">📤 Submit (Nộp bài)</button></div>
+  </div>
+  <div class="card navc"><div class="navh"><b>🧭 Question Navigator – go to any question, any time</b><span><i class="lg done"></i>Answered (locked)<i class="lg skip"></i>Skipped<i class="lg"></i>Not done</span></div><div class="navg" id="nav"></div></div>
+  <div class="split">
+    <div class="card studio">
+      <div class="tp"><b>🏺 Virtual Pottery Wheel</b><span id="stage">Stage: Centering Clay</span></div>
+      <div class="cv"><canvas id="cv" width="600" height="600"></canvas><div class="tip" id="tip">✋ Drag the clay to shape your pot!</div></div>
+      <div class="glz">Selected Glaze Paint:<div id="glz"></div></div>
+    </div>
+    <div class="card qpane">
+      <div class="passage hidden" id="passage"><h4>📖 Reading Context</h4><div class="pt" id="pt"></div></div>
+      <div class="notice hidden" id="notice"></div>
+      <div><div class="qn" id="qn"></div><div class="qt" id="qt"></div><div class="qi" id="qi"></div></div>
+      <div class="opts" id="opts"></div>
+      <div class="fbk hidden" id="fbk"></div>
+      <div class="ctl"><button class="nb" id="btnPrev">◀ Previous</button><button class="nx" id="btnSkip">Skip ↷</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="card results hidden">
+  <div class="tr">🏆</div><h2>POTTERY MASTERPIECE COMPLETED!</h2>
+  <div class="who">
+    <div><div class="l">Student Info</div><div class="v" id="rWho"></div></div>
+    <div><div class="l">Total Score</div><div class="v" style="color:var(--amber-l);font-size:1.7rem" id="rSc"></div></div>
+    <div><div class="l">Completion Time</div><div class="v" id="rTm"></div></div>
+  </div>
+  <div class="sg">
+    <div class="sb"><div class="l">Correct Answers</div><div class="v" style="color:#34d399" id="rOk"></div></div>
+    <div class="sb"><div class="l">Incorrect Answers</div><div class="v" style="color:#f87171" id="rNo"></div></div>
+    <div class="sb"><div class="l">Not Answered</div><div class="v" style="color:#a8a29e" id="rUn"></div></div>
+    <div class="sb"><div class="l">Highest Combo</div><div class="v" style="color:#fbbf24" id="rCb"></div></div>
+    <div class="sb"><div class="l">Accuracy</div><div class="v" style="color:var(--blue)" id="rAc"></div></div>
+  </div>
+  <div class="vase"><h4>Your Final Crafted Ceramic Vase</h4><canvas id="vase" width="260" height="260"></canvas></div>
+  <div><div class="rvh">🎓 KIẾN THỨC CẦN ÔN LẠI (KNOWLEDGE REVIEW)</div><div id="rv" style="margin-top:12px"></div></div>
+  <div class="ra"><button class="a" id="btnAgain">↻ CHƠI LẠI (PLAY AGAIN)</button><button class="b" id="btnHome2">🏠 TRANG CHỦ (HOME)</button></div>
+</section>
+</main>
+<div id="toast"></div>
+<footer id="foot"></footer>
+
+<script type="application/json" id="game-data">{"meta": {"school": "GB", "grade": 9, "gradeLabel": "Grade 9", "term": "GKI", "totalMinutes": 60, "levels": [{"id": 1, "name": "Level 1: Sounds & Stress & Grammar", "desc": "Questions 1-12"}, {"id": 2, "name": "Level 2: Notice & Text Order & Cloze", "desc": "Questions 13-24"}, {"id": 3, "name": "Level 3: Rewriting & Sentence Building & Signs", "desc": "Questions 25-30"}, {"id": 4, "name": "Level 4: BOSS – Reading & Missing Phrases", "desc": "Questions 31-40", "boss": true}], "lead": "GB - 1st Mid-Semester Test – 40 questions in 60 minutes. Do the questions in any order, skip and come back!", "schoolCode": "GB", "title": "GB - 1st Mid-Semester Test – Grade 9", "pageTitle": "GB - 1st Mid-Semester Test – Grade 9", "subtitle": "GB - 1st Mid-Semester Test • Grade 9", "badge": "GB - 1ST MID-SEMESTER TEST • GRADE 9", "reportName": "GB - 1st Mid-Semester Test", "revision": false, "duel": "score", "shuffleOptions": true}, "questions": [{"level": 1, "tag": "PRONUNCIATION", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "question": "Question 1.", "options": ["downt<u>ow<\/u>n", "p<u>ow<\/u>er", "sl<u>ow<\/u>ly", "cr<u>ow<\/u>ded"], "correct": 2, "explanation": "slowly đọc /əʊ/; downtown, power, crowded đọc /aʊ/."}, {"level": 1, "tag": "PRONUNCIATION", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "question": "Question 2.", "options": ["<u>h<\/u>orror", "<u>h<\/u>onour", "<u>h<\/u>ologram", "<u>h<\/u>oney"], "correct": 1, "explanation": "honour có h câm; horror, hologram, honey đọc /h/."}, {"level": 1, "tag": "WORD STRESS", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "question": "Question 3.", "options": ["hotel", "suburb", "public", "garbage"], "correct": 0, "explanation": "hotel nhấn âm 2; suburb, public, garbage nhấn âm 1."}, {"level": 1, "tag": "WORD STRESS", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "question": "Question 4.", "options": ["electrical", "optimistic", "priority", "community"], "correct": 1, "explanation": "optimistic nhấn âm 3; electrical, priority, community nhấn âm 2."}, {"level": 1, "tag": "GRAMMAR & VOCABULARY", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 5. Our tour guide gave us a list of local tourist _____, including museums, parks, and historical sites.", "options": ["attractions", "buildings", "situations", "schedules"], "correct": 0, "explanation": "tourist attractions: điểm tham quan."}, {"level": 1, "tag": "GRAMMAR & VOCABULARY", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 6. The visitors didn’t know how _____ to the traditional craft village.", "options": ["got", "getting", "to get", "get"], "correct": 2, "explanation": "know how to get: biết cách đi tới."}, {"level": 1, "tag": "GRAMMAR & VOCABULARY", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 7. If we _____ renewable energy sources, we _____ our carbon footprints.", "options": ["used – won’t reduce", "will use – reduce", "are using – reducing", "use – will reduce"], "correct": 3, "explanation": "Điều kiện loại 1: If + hiện tại, will + V."}, {"level": 1, "tag": "GRAMMAR & VOCABULARY", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 8. Phuong is having a conversation with Amelia.<br><br>Phuong: “Would you mind telling me something about Ben Thanh Market!” - Amelia: “_____”", "options": ["No, I wouldn’t. You can ask someone else.", "Sure. I can buy a lot of things there.", "You’re welcome!", "Not at all. It’s the largest market in the city."], "correct": 3, "explanation": "Would you mind...? → Not at all (đồng ý) + thông tin."}, {"level": 1, "tag": "GRAMMAR & VOCABULARY", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 9. Every road in the city is packed with cars and motorbikes during the _____", "options": ["downtown", "construction site", "congested road", "rush hour"], "correct": 3, "explanation": "rush hour: giờ cao điểm."}, {"level": 1, "tag": "GRAMMAR & VOCABULARY", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 10. Cultural events to help people from different backgrounds _____ each other better.", "options": ["turn down", "break up with", "get on with", "argue with"], "correct": 2, "explanation": "get on with: hoà hợp với nhau."}, {"level": 1, "tag": "GRAMMAR & VOCABULARY", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 11. The more I got to know Tom, _____ I liked him.", "options": ["least", "the less", "the least", "the fewer"], "correct": 1, "explanation": "The more..., the less...: càng biết càng ít thích."}, {"level": 1, "tag": "GRAMMAR & VOCABULARY", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 12. Many teens struggle to get enough sleep. A good _____ to this problem could be setting a regular sleep schedule and sticking to it.", "options": ["solve", "solving", "solution", "solutions"], "correct": 2, "explanation": "a good solution to this problem: giải pháp (danh từ số ít sau a)."}, {"level": 2, "tag": "CLOZE – NOTICE", "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", "question": "Question 13. Choose the best option for blank (13).", "options": ["over", "for", "into", "on"], "correct": 1, "explanation": "make time for sth: dành thời gian cho.", "passage": "MENTAL WELLNESS\n1. Make time (13) _____ self-care activities that relax and rejuvenate you.\n2. Avoid (14) _____ excessive screen time, especially before bed.\n3. (15) _____ to your thoughts and emotions without judgment.\n4. If you're feeling overwhelmed, see a therapist or (16) _____.", "highlight": "(13)"}, {"level": 2, "tag": "CLOZE – NOTICE", "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", "question": "Question 14. Choose the best option for blank (14).", "options": ["x (no article)", "a", "an", "the"], "correct": 0, "explanation": "excessive screen time không đếm được, nói chung: không mạo từ.", "passage": "MENTAL WELLNESS\n1. Make time (13) _____ self-care activities that relax and rejuvenate you.\n2. Avoid (14) _____ excessive screen time, especially before bed.\n3. (15) _____ to your thoughts and emotions without judgment.\n4. If you're feeling overwhelmed, see a therapist or (16) _____.", "highlight": "(14)"}, {"level": 2, "tag": "CLOZE – NOTICE", "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", "question": "Question 15. Choose the best option for blank (15).", "options": ["Watch", "Refer", "Listen", "Look"], "correct": 2, "explanation": "listen to your thoughts: lắng nghe suy nghĩ.", "passage": "MENTAL WELLNESS\n1. Make time (13) _____ self-care activities that relax and rejuvenate you.\n2. Avoid (14) _____ excessive screen time, especially before bed.\n3. (15) _____ to your thoughts and emotions without judgment.\n4. If you're feeling overwhelmed, see a therapist or (16) _____.", "highlight": "(15)"}, {"level": 2, "tag": "CLOZE – NOTICE", "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", "question": "Question 16. Choose the best option for blank (16).", "options": ["commuter", "artisan", "counsellor", "officer"], "correct": 2, "explanation": "counsellor: chuyên viên tư vấn tâm lý.", "passage": "MENTAL WELLNESS\n1. Make time (13) _____ self-care activities that relax and rejuvenate you.\n2. Avoid (14) _____ excessive screen time, especially before bed.\n3. (15) _____ to your thoughts and emotions without judgment.\n4. If you're feeling overwhelmed, see a therapist or (16) _____.", "highlight": "(16)"}, {"level": 2, "tag": "TEXT ORDER", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.", "question": "Question 17. Put the sentences (a-c) in the correct order, then fill in the blank to make a logical text.<br>A balanced diet plays an important part in leading a healthy lifestyle for teens; however, _____<br>a. Many teens prefer fast food and sugary snacks over healthier options.<br>b. Therefore, they must be aware of their diet and try to have more fruits and vegetables.<br>c. This can lead to health issues such as obesity and poor concentration.", "options": ["a-c-b", "b-a-c", "c-b-a", "b-c-a"], "correct": 0, "explanation": "a (thích đồ ăn nhanh) → c (This: gây bệnh) → b (Therefore: phải chú ý ăn uống)."}, {"level": 2, "tag": "ENDING SENTENCE", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.", "question": "Question 18. Choose the sentence that can end the text (in Question 17) most appropriately.", "options": ["Consequently, many teens face health problems during their teenage years.", "Finally, schools should provide better nutrition education for students.", "In the end, a healthy lifestyle contributes significantly to their overall happiness.", "First, they need to find time for exercise and healthy eating."], "correct": 2, "explanation": "Câu kết khái quát: lối sống lành mạnh giúp các em hạnh phúc."}, {"level": 2, "tag": "CLOZE PASSAGE", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "question": "Question 19. Choose the best option for blank (19).", "options": ["lifelong", "living", "lively", "liveable"], "correct": 3, "explanation": "a liveable place: nơi đáng sống.", "passage": "The local newspaper carried out a survey with city dwellers about how to make the city a more (19) _____ place. Most participants in the survey talked about the city’s traffic. First, they wanted stricter (20) _____ to stop drivers from ignoring traffic lights and breaking speed limits. This would help reduce road accidents. (21) _____, they hoped their city would improve its traffic system. For example, buses should be clean and have air conditioners. There should be bus lines that reach almost all areas in the city, so it would be easy for people to (22) _____. They said that good public transport could (23) _____ and save the city money. The local authority wouldn't need to construct new parking lots and widen roads to cater for the increasing number of private cars. Finally, the survey participants suggested the local authority build traffic apps. The apps could recommend to drivers the best routes to avoid traffic congestion. The (24) _____ the government started implementing these, the more convenient it would be to travel around the city.", "highlight": "(19)"}, {"level": 2, "tag": "CLOZE PASSAGE", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "question": "Question 20. Choose the best option for blank (20).", "options": ["traffic laws", "traffic jam", "traffic congestion", "traffic vehicles"], "correct": 0, "explanation": "stricter traffic laws: luật giao thông nghiêm hơn.", "passage": "The local newspaper carried out a survey with city dwellers about how to make the city a more (19) _____ place. Most participants in the survey talked about the city’s traffic. First, they wanted stricter (20) _____ to stop drivers from ignoring traffic lights and breaking speed limits. This would help reduce road accidents. (21) _____, they hoped their city would improve its traffic system. For example, buses should be clean and have air conditioners. There should be bus lines that reach almost all areas in the city, so it would be easy for people to (22) _____. They said that good public transport could (23) _____ and save the city money. The local authority wouldn't need to construct new parking lots and widen roads to cater for the increasing number of private cars. Finally, the survey participants suggested the local authority build traffic apps. The apps could recommend to drivers the best routes to avoid traffic congestion. The (24) _____ the government started implementing these, the more convenient it would be to travel around the city.", "highlight": "(20)"}, {"level": 2, "tag": "CLOZE PASSAGE", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "question": "Question 21. Choose the best option for blank (21).", "options": ["However", "Therefore", "In addition", "Otherwise"], "correct": 2, "explanation": "In addition: thêm một mong muốn.", "passage": "The local newspaper carried out a survey with city dwellers about how to make the city a more (19) _____ place. Most participants in the survey talked about the city’s traffic. First, they wanted stricter (20) _____ to stop drivers from ignoring traffic lights and breaking speed limits. This would help reduce road accidents. (21) _____, they hoped their city would improve its traffic system. For example, buses should be clean and have air conditioners. There should be bus lines that reach almost all areas in the city, so it would be easy for people to (22) _____. They said that good public transport could (23) _____ and save the city money. The local authority wouldn't need to construct new parking lots and widen roads to cater for the increasing number of private cars. Finally, the survey participants suggested the local authority build traffic apps. The apps could recommend to drivers the best routes to avoid traffic congestion. The (24) _____ the government started implementing these, the more convenient it would be to travel around the city.", "highlight": "(21)"}, {"level": 2, "tag": "CLOZE PASSAGE", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "question": "Question 22. Choose the best option for blank (22).", "options": ["get away", "move in", "come back", "get around"], "correct": 3, "explanation": "get around: đi lại quanh thành phố.", "passage": "The local newspaper carried out a survey with city dwellers about how to make the city a more (19) _____ place. Most participants in the survey talked about the city’s traffic. First, they wanted stricter (20) _____ to stop drivers from ignoring traffic lights and breaking speed limits. This would help reduce road accidents. (21) _____, they hoped their city would improve its traffic system. For example, buses should be clean and have air conditioners. There should be bus lines that reach almost all areas in the city, so it would be easy for people to (22) _____. They said that good public transport could (23) _____ and save the city money. The local authority wouldn't need to construct new parking lots and widen roads to cater for the increasing number of private cars. Finally, the survey participants suggested the local authority build traffic apps. The apps could recommend to drivers the best routes to avoid traffic congestion. The (24) _____ the government started implementing these, the more convenient it would be to travel around the city.", "highlight": "(22)"}, {"level": 2, "tag": "CLOZE PASSAGE", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "question": "Question 23. Choose the best option for blank (23).", "options": ["keep the city clean", "keep cleaning the city", "keep the city is clean", "keep the city is cleaning"], "correct": 0, "explanation": "keep + O + adj: keep the city clean.", "passage": "The local newspaper carried out a survey with city dwellers about how to make the city a more (19) _____ place. Most participants in the survey talked about the city’s traffic. First, they wanted stricter (20) _____ to stop drivers from ignoring traffic lights and breaking speed limits. This would help reduce road accidents. (21) _____, they hoped their city would improve its traffic system. For example, buses should be clean and have air conditioners. There should be bus lines that reach almost all areas in the city, so it would be easy for people to (22) _____. They said that good public transport could (23) _____ and save the city money. The local authority wouldn't need to construct new parking lots and widen roads to cater for the increasing number of private cars. Finally, the survey participants suggested the local authority build traffic apps. The apps could recommend to drivers the best routes to avoid traffic congestion. The (24) _____ the government started implementing these, the more convenient it would be to travel around the city.", "highlight": "(23)"}, {"level": 2, "tag": "CLOZE PASSAGE", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "question": "Question 24. Choose the best option for blank (24).", "options": ["the sooner", "the later", "the more", "the less"], "correct": 0, "explanation": "The sooner..., the more convenient...: càng sớm càng thuận tiện.", "passage": "The local newspaper carried out a survey with city dwellers about how to make the city a more (19) _____ place. Most participants in the survey talked about the city’s traffic. First, they wanted stricter (20) _____ to stop drivers from ignoring traffic lights and breaking speed limits. This would help reduce road accidents. (21) _____, they hoped their city would improve its traffic system. For example, buses should be clean and have air conditioners. There should be bus lines that reach almost all areas in the city, so it would be easy for people to (22) _____. They said that good public transport could (23) _____ and save the city money. The local authority wouldn't need to construct new parking lots and widen roads to cater for the increasing number of private cars. Finally, the survey participants suggested the local authority build traffic apps. The apps could recommend to drivers the best routes to avoid traffic congestion. The (24) _____ the government started implementing these, the more convenient it would be to travel around the city.", "highlight": "(24)"}, {"level": 3, "tag": "CLOSEST MEANING", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "question": "Question 25. \"Where can I borrow those reference books?\" Trang asked.", "options": ["Trang was not sure where can she borrow those reference books.", "Trang was not sure where borrow those reference books.", "Trang was not sure where can borrow those reference books.", "Trang was not sure where to borrow those reference books."], "correct": 3, "explanation": "Câu hỏi where can I → where to borrow."}, {"level": 3, "tag": "CLOSEST MEANING", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "question": "Question 26. Wise time management can help teens perform better at school.", "options": ["Teens can learn to manage time better at school.", "If teens want to perform well, they should spend more time at school.", "If teens spend time wisely, they can have better performance at school.", "Most schools manage their students wisely so that they perform better."], "correct": 2, "explanation": "Quản lý thời gian khôn ngoan = spend time wisely → học tốt hơn."}, {"level": 3, "tag": "SENTENCE BUILDING", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "question": "Question 27. The exam / difficult / the students / become / hard-working", "options": ["The more difficult is the exam, the more hard-working the students become.", "The more difficult the exam is, the hard-working the students become.", "The most difficult the exam is, the more hard-working the students become.", "The more difficult the exam is, the more hard-working the students become."], "correct": 3, "explanation": "The more difficult the exam is, the more hard-working..."}, {"level": 3, "tag": "SENTENCE BUILDING", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "question": "Question 28. The smell / freshly baked cookies / remind me / my grandmother / kitchen.", "options": ["The smell of freshly baked cookies reminds me of my grandmother's kitchen.", "The smell of freshly baked cookies reminds me with my grandmother's kitchen.", "The smell of freshly baked cookies remind me of my grandmother's kitchen.", "The smell of freshly baked cookies reminds me on my grandmother's kitchen."], "correct": 0, "explanation": "remind sb of sth; smell (số ít) reminds."}, {"level": 3, "tag": "SIGNS & NOTICES", "instruction": "Read the following sign or notice and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 29. What does the sign say?", "options": ["All drivers have to stop now.", "Drivers can drive faster here.", "Drivers must turn on their lights.", "Drivers must be careful."], "correct": 3, "explanation": "Biển cảnh báo đèn giao thông phía trước: tài xế phải cẩn thận.", "notice": "<div style='text-align:center'><svg width='210' height='190' viewBox='0 0 100 90'><polygon points='50,5 96,86 4,86' fill='#ffd23f' stroke='#1b1b1b' stroke-width='5' stroke-linejoin='round'/><text x='50' y='74' text-anchor='middle' font-size='36'>🚦<\/text><\/svg><div style='font:800 1.35rem Arial,sans-serif;color:#1b2a4a;background:#ffd23f;display:inline-block;padding:.25em .8em;border-radius:10px;border:3px solid #1b1b1b;margin-top:.3em'>TRAFFIC LIGHTS AHEAD<\/div><div style='font:600 1.05rem Arial,sans-serif;color:#1b2a4a;background:#fff;display:inline-block;padding:.2em .6em;border-radius:8px;margin-top:.3em'>Slow down<\/div><\/div>"}, {"level": 3, "tag": "SIGNS & NOTICES", "instruction": "Read the following sign or notice and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 30. What does the notice say?", "options": ["You should ask the receptionist how to use the computers.", "Only people who work at the library can use the computers.", "If you join the library membership, you can use the computers.", "You can use the computers to find out about becoming a member."], "correct": 2, "explanation": "Máy tính chỉ dành cho hội viên thư viện.", "notice": "<div style='background:#fffbe6;color:#1b2a4a;border:5px solid #1d4ed8;border-radius:16px;padding:16px 22px;text-align:center;max-width:480px;margin:auto;font-family:Arial,sans-serif'><div style='font-size:1.5rem;font-weight:800;letter-spacing:.03em;margin-bottom:.35em'>LIBRARY COMPUTERS<\/div><div style='font-size:1.15rem;font-weight:600;margin:.25em 0'>These computers are for library members only.<\/div><div style='font-size:1.15rem;font-weight:600;margin:.25em 0'>Not a member yet? Ask at reception to join.<\/div><\/div>"}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "question": "Question 31. The word <span class=\"tgt-word\">drawbacks<\/span> in paragraph 2 is OPPOSITE in meaning to _____.", "options": ["chances", "effects", "benefits", "disadvantages"], "correct": 2, "explanation": "drawbacks (bất lợi) trái nghĩa benefits (lợi ích).", "passage": "Twenty years ago, people tried to leave the suburbs for cities but nowadays many people are less likely to make such a move. They say that compared to suburban areas, city life has many drawbacks. The high cost of living is the first disadvantage. The bigger the city is, the higher the living cost is.\nAccommodation and petrol are expensive. Food and drinks are also pricey. Apart from that, city people seem to suffer from more noise and air pollution. The densely populated neighbourhoods, busy traffic, and big construction sites make cities noisy and dusty. These are harmful to people's health, such as increasing their stress levels, disturbing their sleep and making them suffer from breathing problems.\nLack of space is another drawback of city life. House prices are high in the city, so people tend to live in smaller houses or in apartment blocks. Many cities lack spaces for outdoor activities; therefore, teenagers often hang out at shopping malls or in entertainment complexes instead of doing sports outdoors. The cities’ authorities are trying to overcome these problems. However, they still have a long way to go before they can reduce living costs and pollution, and increase green space to make all cities in the world more liveable places.", "evidence": ["They say that compared to suburban areas, city life has many drawbacks."], "target": "drawbacks"}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "question": "Question 32. The word <span class=\"tgt-word\">pricey<\/span> in paragraph 2 is CLOSEST in meaning to _____.", "options": ["cheap", "costly", "affordable", "difficult"], "correct": 1, "explanation": "pricey = costly (đắt).", "passage": "Twenty years ago, people tried to leave the suburbs for cities but nowadays many people are less likely to make such a move. They say that compared to suburban areas, city life has many drawbacks. The high cost of living is the first disadvantage. The bigger the city is, the higher the living cost is.\nAccommodation and petrol are expensive. Food and drinks are also pricey. Apart from that, city people seem to suffer from more noise and air pollution. The densely populated neighbourhoods, busy traffic, and big construction sites make cities noisy and dusty. These are harmful to people's health, such as increasing their stress levels, disturbing their sleep and making them suffer from breathing problems.\nLack of space is another drawback of city life. House prices are high in the city, so people tend to live in smaller houses or in apartment blocks. Many cities lack spaces for outdoor activities; therefore, teenagers often hang out at shopping malls or in entertainment complexes instead of doing sports outdoors. The cities’ authorities are trying to overcome these problems. However, they still have a long way to go before they can reduce living costs and pollution, and increase green space to make all cities in the world more liveable places.", "evidence": ["Food and drinks are also pricey."], "target": "pricey"}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "question": "Question 33. What is the passage mainly about?", "options": ["The reasons for moving to the suburbs.", "The many disadvantages of city life.", "The high cost of living in cities.", "The causes of pollution in cities."], "correct": 1, "explanation": "Bài nêu nhiều bất lợi của cuộc sống thành phố.", "passage": "Twenty years ago, people tried to leave the suburbs for cities but nowadays many people are less likely to make such a move. They say that compared to suburban areas, city life has many drawbacks. The high cost of living is the first disadvantage. The bigger the city is, the higher the living cost is.\nAccommodation and petrol are expensive. Food and drinks are also pricey. Apart from that, city people seem to suffer from more noise and air pollution. The densely populated neighbourhoods, busy traffic, and big construction sites make cities noisy and dusty. These are harmful to people's health, such as increasing their stress levels, disturbing their sleep and making them suffer from breathing problems.\nLack of space is another drawback of city life. House prices are high in the city, so people tend to live in smaller houses or in apartment blocks. Many cities lack spaces for outdoor activities; therefore, teenagers often hang out at shopping malls or in entertainment complexes instead of doing sports outdoors. The cities’ authorities are trying to overcome these problems. However, they still have a long way to go before they can reduce living costs and pollution, and increase green space to make all cities in the world more liveable places.", "evidence": ["city life has many drawbacks", "Lack of space is another drawback of city life."]}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "question": "Question 34. Why does the author mention “accommodation, petrol, food, and drinks\" in paragraph 2?", "options": ["To give examples of high living costs.", "To explain how convenient city life is.", "To describe what city people often lack.", "To suggest city people save money."], "correct": 0, "explanation": "Đây là ví dụ cho chi phí sinh hoạt cao.", "passage": "Twenty years ago, people tried to leave the suburbs for cities but nowadays many people are less likely to make such a move. They say that compared to suburban areas, city life has many drawbacks. The high cost of living is the first disadvantage. The bigger the city is, the higher the living cost is.\nAccommodation and petrol are expensive. Food and drinks are also pricey. Apart from that, city people seem to suffer from more noise and air pollution. The densely populated neighbourhoods, busy traffic, and big construction sites make cities noisy and dusty. These are harmful to people's health, such as increasing their stress levels, disturbing their sleep and making them suffer from breathing problems.\nLack of space is another drawback of city life. House prices are high in the city, so people tend to live in smaller houses or in apartment blocks. Many cities lack spaces for outdoor activities; therefore, teenagers often hang out at shopping malls or in entertainment complexes instead of doing sports outdoors. The cities’ authorities are trying to overcome these problems. However, they still have a long way to go before they can reduce living costs and pollution, and increase green space to make all cities in the world more liveable places.", "evidence": ["The high cost of living is the first disadvantage.", "Accommodation and petrol are expensive."]}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "question": "Question 35. What does the word <span class=\"tgt-word\">them<\/span> in paragraph 2 refer to?", "options": ["bad effects", "stress levels", "city people", "construction sites"], "correct": 2, "explanation": "them = city people (người sống ở thành phố).", "passage": "Twenty years ago, people tried to leave the suburbs for cities but nowadays many people are less likely to make such a move. They say that compared to suburban areas, city life has many drawbacks. The high cost of living is the first disadvantage. The bigger the city is, the higher the living cost is.\nAccommodation and petrol are expensive. Food and drinks are also pricey. Apart from that, city people seem to suffer from more noise and air pollution. The densely populated neighbourhoods, busy traffic, and big construction sites make cities noisy and dusty. These are harmful to people's health, such as increasing their stress levels, disturbing their sleep and making them suffer from breathing problems.\nLack of space is another drawback of city life. House prices are high in the city, so people tend to live in smaller houses or in apartment blocks. Many cities lack spaces for outdoor activities; therefore, teenagers often hang out at shopping malls or in entertainment complexes instead of doing sports outdoors. The cities’ authorities are trying to overcome these problems. However, they still have a long way to go before they can reduce living costs and pollution, and increase green space to make all cities in the world more liveable places.", "evidence": ["city people seem to suffer from more noise and air pollution", "making them suffer from breathing problems"], "target": "them", "targetIn": "These are harmful to people's health, such as increasing their stress levels, disturbing their sleep and making them suffer from breathing problems."}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "question": "Question 36. Which of the following is NOT mentioned about city authorities?", "options": ["They are trying to find solutions to city problems.", "They all want to solve problems for all the world’s cities.", "They hope to reduce the costs of living in cities.", "They reduced pollution levels in cities by half every year."], "correct": 3, "explanation": "Bài không nói chính quyền đã giảm ô nhiễm một nửa mỗi năm.", "passage": "Twenty years ago, people tried to leave the suburbs for cities but nowadays many people are less likely to make such a move. They say that compared to suburban areas, city life has many drawbacks. The high cost of living is the first disadvantage. The bigger the city is, the higher the living cost is.\nAccommodation and petrol are expensive. Food and drinks are also pricey. Apart from that, city people seem to suffer from more noise and air pollution. The densely populated neighbourhoods, busy traffic, and big construction sites make cities noisy and dusty. These are harmful to people's health, such as increasing their stress levels, disturbing their sleep and making them suffer from breathing problems.\nLack of space is another drawback of city life. House prices are high in the city, so people tend to live in smaller houses or in apartment blocks. Many cities lack spaces for outdoor activities; therefore, teenagers often hang out at shopping malls or in entertainment complexes instead of doing sports outdoors. The cities’ authorities are trying to overcome these problems. However, they still have a long way to go before they can reduce living costs and pollution, and increase green space to make all cities in the world more liveable places.", "evidence": ["The cities’ authorities are trying to overcome these problems.", "reduce living costs and pollution", "make all cities in the world more liveable places"]}, {"level": 4, "tag": "⚡ BOSS – MISSING PHRASES ⚡", "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "question": "Question 37. Choose the phrase/sentence that fits blank (37).", "options": ["it is the birthplace of the conical hat in Hue", "passed down from generation to generation", "ironing the leaves, making the frames, etc", "poems and paintings of Hue"], "correct": 0, "explanation": "Tay Ho nổi tiếng nhất vì là nơi khai sinh nón lá Huế.", "passage": "When you think about the conical hat, the first thing you think of is the region of Hue. Conical hat making has been a traditional craft there for hundreds of years, and there are many craft villages like Da Le, Phu Cam, and Doc So. However, Tay Ho is the most famous because (37) _____. It is a village on the bank of the Nhu Y River, 12 km from Hue City.\nA conical hat may look simple, but artisans have to follow 15 stages, from going to the forest to collect leaves to (38) _____. Hue’s conical hats always have two layers of leaves. Craftsmen must be skilful to make the two layers very thin. What is special is that they then add (39) _____ between the two layers, creating the famous bai tho or poetic conical hats.\nConical hat making in the village has been (40) _____ because everybody, young or old, can take part in the process. It is a well-known handicraft, not only in Viet Nam, but all around the world.", "highlight": "(37)", "evidence": ["However, Tay Ho is the most famous"]}, {"level": 4, "tag": "⚡ BOSS – MISSING PHRASES ⚡", "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "question": "Question 38. Choose the phrase/sentence that fits blank (38).", "options": ["it is the birthplace of the conical hat in Hue", "passed down from generation to generation", "ironing the leaves, making the frames, etc", "poems and paintings of Hue"], "correct": 2, "explanation": "from collecting leaves to ironing leaves, making frames: liệt kê các công đoạn.", "passage": "When you think about the conical hat, the first thing you think of is the region of Hue. Conical hat making has been a traditional craft there for hundreds of years, and there are many craft villages like Da Le, Phu Cam, and Doc So. However, Tay Ho is the most famous because (37) _____. It is a village on the bank of the Nhu Y River, 12 km from Hue City.\nA conical hat may look simple, but artisans have to follow 15 stages, from going to the forest to collect leaves to (38) _____. Hue’s conical hats always have two layers of leaves. Craftsmen must be skilful to make the two layers very thin. What is special is that they then add (39) _____ between the two layers, creating the famous bai tho or poetic conical hats.\nConical hat making in the village has been (40) _____ because everybody, young or old, can take part in the process. It is a well-known handicraft, not only in Viet Nam, but all around the world.", "highlight": "(38)", "evidence": ["artisans have to follow 15 stages, from going to the forest to collect leaves"]}, {"level": 4, "tag": "⚡ BOSS – MISSING PHRASES ⚡", "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "question": "Question 39. Choose the phrase/sentence that fits blank (39).", "options": ["it is the birthplace of the conical hat in Hue", "passed down from generation to generation", "ironing the leaves, making the frames, etc", "poems and paintings of Hue"], "correct": 3, "explanation": "add poems and paintings between the layers → nón bài thơ.", "passage": "When you think about the conical hat, the first thing you think of is the region of Hue. Conical hat making has been a traditional craft there for hundreds of years, and there are many craft villages like Da Le, Phu Cam, and Doc So. However, Tay Ho is the most famous because (37) _____. It is a village on the bank of the Nhu Y River, 12 km from Hue City.\nA conical hat may look simple, but artisans have to follow 15 stages, from going to the forest to collect leaves to (38) _____. Hue’s conical hats always have two layers of leaves. Craftsmen must be skilful to make the two layers very thin. What is special is that they then add (39) _____ between the two layers, creating the famous bai tho or poetic conical hats.\nConical hat making in the village has been (40) _____ because everybody, young or old, can take part in the process. It is a well-known handicraft, not only in Viet Nam, but all around the world.", "highlight": "(39)", "evidence": ["creating the famous bai tho or poetic conical hats"]}, {"level": 4, "tag": "⚡ BOSS – MISSING PHRASES ⚡", "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "question": "Question 40. Choose the phrase/sentence that fits blank (40).", "options": ["it is the birthplace of the conical hat in Hue", "passed down from generation to generation", "ironing the leaves, making the frames, etc", "poems and paintings of Hue"], "correct": 1, "explanation": "has been passed down ... because everybody, young or old, can take part.", "passage": "When you think about the conical hat, the first thing you think of is the region of Hue. Conical hat making has been a traditional craft there for hundreds of years, and there are many craft villages like Da Le, Phu Cam, and Doc So. However, Tay Ho is the most famous because (37) _____. It is a village on the bank of the Nhu Y River, 12 km from Hue City.\nA conical hat may look simple, but artisans have to follow 15 stages, from going to the forest to collect leaves to (38) _____. Hue’s conical hats always have two layers of leaves. Craftsmen must be skilful to make the two layers very thin. What is special is that they then add (39) _____ between the two layers, creating the famous bai tho or poetic conical hats.\nConical hat making in the village has been (40) _____ because everybody, young or old, can take part in the process. It is a well-known handicraft, not only in Viet Nam, but all around the world.", "highlight": "(40)", "evidence": ["because everybody, young or old, can take part in the process"]}]}</script>
+<script>
+/* ===== CORE ENGINE (shared by all 4 themes) — inlined by scripts/build_game.py ===== */
+const DATA = JSON.parse(document.getElementById('game-data').textContent);
+const META = DATA.meta || {};
+const QUESTIONS = DATA.questions || [];
+
+/* ---------- helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const fmtTime = (sec) => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+const shuffle = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+/* Levels: derived from meta.levels or from the "level" values in the questions */
+function getLevels() {
+  if (META.levels && META.levels.length) return META.levels;
+  const ids = [...new Set(QUESTIONS.map(q => q.level))].sort((a, b) => a - b);
+  return ids.map(id => ({ id, name: 'Level ' + id, desc: '' }));
+}
+const LEVELS = getLevels();
+const levelInfo = (id) => LEVELS.find(l => l.id === id) || { id, name: 'Level ' + id, desc: '' };
+const questionsOfLevel = (id) => QUESTIONS.filter(q => q.level === id);
+const isBossLevel = (id) => { const l = levelInfo(id); return !!l.boss || (id === LEVELS[LEVELS.length - 1].id && LEVELS.length > 1 && META.lastLevelIsBoss !== false); };
+
+/* A question's options, optionally shuffled while remembering the correct one */
+function buildOptions(q) {
+  const items = q.options.map((t, i) => ({ text: t, correct: i === q.correct }));
+  return (META.shuffleOptions && !q.noShuffle) ? shuffle(items) : items; // q.noShuffle: options referenced by letter in the passage (missing-phrase blocks)
+}
+
+/* Marks the target token (e.g. "(3)") inside a reading passage */
+function passageHtml(q, markClass) {
+  if (!q.passage) return '';
+  let html = escapeHtml(q.passage).replace(/\n/g, '<br>');
+  if (q.highlight) {
+    const re = new RegExp('(' + escapeHtml(q.highlight).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'g');
+    html = html.replace(re, '<mark class="' + (markClass || 'hl') + '">$1</mark>');
+  }
+  if (q.target) { // word under question: bold + coloured in the passage; q.targetIn = exact context sentence (e.g. "in paragraph 2")
+    const re = new RegExp('\\b(' + escapeHtml(q.target).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'g');
+    const wrap = (t) => t.replace(re, '<b class="tgt-word">$1</b>');
+    if (q.targetIn) { const ctx = escapeHtml(q.targetIn).replace(/\n/g, '<br>'), k = html.indexOf(ctx); if (k > -1) html = html.slice(0, k) + wrap(ctx) + html.slice(k + ctx.length); }
+    else html = wrap(html);
+  }
+  return html;
+}
+
+/* After an answer is revealed: highlight the evidence sentence(s) in the passage in yellow (q.evidence = string | string[]) */
+function showEvidence(q, el) {
+  if (!q.evidence || !el) return;
+  const list = Array.isArray(q.evidence) ? q.evidence : [q.evidence];
+  let first = null;
+  list.forEach(e => {
+    const re = new RegExp([...escapeHtml(e)].map(ch => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:<[^>]*>)*'));
+    el.innerHTML = el.innerHTML.replace(re, m => '<mark class="evd">' + m + '</mark>');
+  });
+  first = el.querySelector('mark.evd');
+  if (first) setTimeout(() => first.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+}
+
+/* Rank by accuracy; ranks = [[min, label], ...] sorted descending */
+function rankFor(acc, ranks) { for (const [min, label] of ranks) if (acc >= min) return label; return ranks[ranks.length - 1][1]; }
+
+/* Knowledge-review list (shared markup; each theme styles .rv-*) */
+function renderReview(container, items, perfectText) {
+  container.innerHTML = '';
+  if (!items.length) { container.innerHTML = '<div class="rv-perfect">' + perfectText + '</div>'; return; }
+  items.forEach((it, i) => {
+    const d = document.createElement('div');
+    d.className = 'rv-item';
+    d.innerHTML = '<div class="rv-q"><b>' + (i + 1) + '.</b> ' + it.q + '</div>' +
+      (it.yours ? '<div class="rv-yours">✗ Your answer: <s>' + it.yours + '</s></div>' : '') +
+      '<div class="rv-correct">✓ Correct answer: ' + it.correct + '</div>' +
+      '<div class="rv-note">💡 ' + (it.note || '') + '</div>';
+    container.appendChild(d);
+  });
+}
+
+/* ---------- sound (Web Audio, no files needed) ---------- */
+const Sound = {
+  ctx: null, muted: false, timer: null, step: 0,
+  init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); },
+  tone(f, type, dur, vol) {
+    if (this.muted) return; this.init();
+    try {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain(), t = this.ctx.currentTime;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(vol || 0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.15));
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + (dur || 0.15));
+    } catch (e) { }
+  },
+  seq(notes, gap, type, dur, vol) { notes.forEach((f, i) => setTimeout(() => this.tone(f, type, dur, vol), i * gap)); },
+  correct() { this.seq([523.25, 659.25, 783.99], 85, 'sine', 0.2, 0.16); },
+  wrong() { this.seq([220, 165], 130, 'triangle', 0.28, 0.14); },
+  levelUp() { this.seq([440, 554.37, 659.25, 880], 100, 'triangle', 0.22, 0.14); },
+  win() { this.seq([523.25, 659.25, 783.99, 1046.5], 150, 'sine', 0.35, 0.16); },
+  click() { this.tone(700, 'sine', 0.06, 0.08); },
+  /* gentle looping background (kind: 'beat' | 'calm') – kept quiet on purpose */
+  startBgm(kind) {
+    if (this.timer || this.muted) return; this.init(); this.step = 0;
+    const calm = [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 392.0, 349.23];
+    const bass = [130.81, 130.81, 164.81, 146.83];
+    if (kind === 'beat') {
+      this.timer = setInterval(() => {
+        if (this.muted) return;
+        if (this.step % 2 === 0) this.tone(85, 'sine', 0.08, 0.1);
+        this.tone(1300, 'square', 0.03, 0.012);
+        if (this.step % 4 === 0) this.tone(bass[Math.floor(this.step / 4) % 4], 'triangle', 0.2, 0.08);
+        this.step = (this.step + 1) % 16;
+      }, 240);
+    } else {
+      this.timer = setInterval(() => { if (!this.muted) this.tone(calm[this.step++ % calm.length], 'sine', 0.3, 0.03); }, 450);
+    }
+  },
+  stopBgm() { if (this.timer) { clearInterval(this.timer); this.timer = null; } },
+  toggle(kind) { this.muted = !this.muted; if (this.muted) this.stopBgm(); else this.startBgm(kind); return this.muted; }
+};
+
+
+/* ---------- Time spent per question (until the answer is chosen; time away from the page is not counted) ---------- */
+const QTime = (() => {
+  const T = { t: {}, done: {}, cur: -1, since: 0 };
+  const flush = () => { if (T.cur >= 0 && T.since && !T.done[T.cur]) T.t[T.cur] = (T.t[T.cur] || 0) + (Date.now() - T.since) / 1000; T.since = 0; };
+  T.reset = () => { T.t = {}; T.done = {}; T.cur = -1; T.since = 0; };
+  T.show = (i) => { flush(); T.cur = i; T.since = document.visibilityState === 'hidden' ? 0 : Date.now(); };
+  T.answered = (i) => { if (i === T.cur) flush(); T.done[i] = true; };
+  T.stop = () => flush();
+  T.list = (n, ans) => Array.from({ length: n }, (_, i) => ans[i] ? Math.round((T.t[i] || 0) * 10) / 10 : -1); // -1 = not answered
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); else if (T.cur >= 0 && !T.done[T.cur]) T.since = Date.now(); });
+  return T;
+})();
+
+/* ---------- Anti-cheating guard (exam mode): detects leaving the page, blocks copy/paste/right-click, reports to the Sheet ---------- */
+const Guard = (() => {
+  const G = { quietUntil: 0, active: false, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: null };
+  let toastEl = null, hideT = null;
+  const say = (txt) => {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99998;padding:10px 18px;border-radius:14px;background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;font:700 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center'; document.body.appendChild(toastEl); }
+    toastEl.textContent = txt; toastEl.style.display = 'block'; clearTimeout(hideT); hideT = setTimeout(() => toastEl.style.display = 'none', 5000);
+  };
+  const leave = () => { if (!G.active || G.since || Date.now() < G.quietUntil) return; G.since = Date.now(); G.leaves++; };
+  const back = () => {
+    if (!G.active || !G.since || document.visibilityState !== 'visible' || !document.hasFocus()) return;
+    G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0;
+    say('⚠️ Hệ thống đã ghi nhận bạn rời khỏi bài làm (lần ' + G.leaves + ', ' + fmtTime(G.away) + '). Việc này được báo cho giáo viên.');
+    if (META.maxLeaves && G.leaves >= META.maxLeaves && G.onLimit) { const f = G.onLimit; G.onLimit = null; say('⛔ Bạn đã rời khỏi bài làm quá ' + META.maxLeaves + ' lần – bài được nộp tự động.'); setTimeout(f, 1200); }
+  };
+  const block = (e, why) => { if (!G.active) return; const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return; e.preventDefault(); G.blocked++; say('🚫 Không được sao chép / dùng chuột phải trong khi làm bài (' + why + ').'); };
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? leave() : back());
+  window.addEventListener('blur', leave); window.addEventListener('focus', () => setTimeout(back, 50));
+  ['copy', 'cut', 'paste', 'dragstart'].forEach(ev => document.addEventListener(ev, e => block(e, ev)));
+  document.addEventListener('contextmenu', e => block(e, 'chuột phải'));
+  document.addEventListener('keydown', e => {
+    if (!G.active) return; const k = e.key.toLowerCase(), m = e.ctrlKey || e.metaKey;
+    if ((m && ['c', 'x', 'v', 'a', 'p', 's', 'u'].includes(k)) || k === 'f12' || (m && e.shiftKey && ['i', 'j', 'c'].includes(k))) block(e, 'phím tắt');
+  });
+  G.mute = (ms) => { G.quietUntil = Date.now() + (ms || 1000); G.since = 0; }; // ignore blur/focus noise caused by our own confirm() dialogs
+  G.begin = (onLimit) => {
+    Object.assign(G, { active: true, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: onLimit || null });
+    document.body.classList.add('guard-on');
+    if (!document.getElementById('guard-css')) { const st = document.createElement('style'); st.id = 'guard-css'; st.textContent = 'body.guard-on,body.guard-on *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}body.guard-on input,body.guard-on textarea{-webkit-user-select:text!important;user-select:text!important}'; document.head.appendChild(st); }
+    say('🔒 Chế độ làm bài nghiêm túc: mỗi lần chuyển tab/cửa sổ hoặc sao chép đều được ghi lại và báo cho giáo viên.');
+  };
+  G.end = () => {
+    if (G.last) return G.last;
+    if (G.active && G.since) { G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0; }
+    G.active = false; document.body.classList.remove('guard-on');
+    return G.last = { leaves: G.leaves, away: G.away, blocked: G.blocked };
+  };
+  return G;
+})();
+
+/* ---------- Nối với web "Tiếng Anh cùng cô Thủy" (giao thức v1) ----------
+   Web mở bài trong khung kèm ?po=<địa chỉ web>. Trò nhận tên, lớp từ web và gửi điểm về.
+   Điểm thang 10, tính LẦN NỘP ĐẦU (taskId "CK"), làm lại chỉ để luyện. */
+const Web = (() => {
+  const PO = new URLSearchParams(location.search).get('po') || '';
+  const local = location.protocol === 'file:' && PO === 'file'; /* chỉ để thử với mock-web.html trên máy */
+  const on = window.parent !== window && (/^https?:\/\//.test(PO) || local);
+  const W = { on, aid: '' }; let wait = null;
+  const post = (m) => { if (on) window.parent.postMessage(Object.assign({ v: 1 }, m), local ? '*' : PO); };
+  const waits = {};
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.value = v || ''; };
+  window.addEventListener('message', (e) => {
+    if (!on || e.source !== window.parent || e.origin !== (local ? 'null' : PO)) return;
+    const m = e.data; if (!m || m.v !== 1) return;
+    if (m.reqId && waits[m.reqId] && waits[m.reqId].type === m.type) { const w = waits[m.reqId]; delete waits[m.reqId]; clearTimeout(w.t); w.ok(m); }
+    if (m.type === 'GAME_INIT') { W.aid = String(m.attemptId || ''); const st = m.student || {}; set('stName', st.displayName); set('stClass', st.className); }
+    if (m.type === 'GAME_ACK' && wait && m.submitId === wait.id) {
+      if (m.ok) { wait.say('✅ Đã gửi điểm cho cô giáo' + (m.late ? ' (nộp muộn)' : ''), 'ok'); wait = null; }
+      else if (m.retry) wait.say('📶 Chưa có mạng – giữ trang này, điểm sẽ tự gửi.', 'wait');
+      else { wait.say('⚠️ ' + (m.message || 'Web chưa nhận điểm'), 'bad'); wait = null; }
+    }
+  });
+  let n = 0; const hello = () => { if (!W.aid && n++ < 12) { post({ type: 'GAME_READY' }); setTimeout(hello, 800); } };
+  if (on) hello();
+  W.home = () => post({ type: 'GAME_HOME' });
+  W.post = (m) => post(Object.assign({ attemptId: W.aid }, m));
+  W.req = (type, data, reply) => new Promise((ok, no) => { if (!on) return no(new Error('off')); const reqId = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); waits[reqId] = { type: reply, ok, t: setTimeout(() => { delete waits[reqId]; no(new Error('timeout')); }, 8000) }; post(Object.assign({ type, reqId, attemptId: W.aid }, data)); });
+  W.send = (r, say) => {
+    if (!on) { say('⚠️ Đang mở ngoài web: điểm KHÔNG gửi về cô.', 'bad'); return; }
+    const sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const payload = { taskId: 'CK', level: 'L1', score: r.score10 != null ? r.score10 : Math.round(r.right / r.N * 1000) / 100, max: 10, seconds: r.secs, ghost: r.ghost || undefined, answers: ('Đúng ' + r.right + '/' + r.N + ((r.wrongList || []).length ? '. Sai/chưa làm: ' + r.wrongList.join(', ') : '') + (r.extra ? '. Bài gõ tay: ' + r.extra : '')).slice(0, 1800) };
+    let tries = 0; wait = { id: sid, say }; say('⏳ Đang gửi điểm cho cô giáo…', 'wait');
+    (function go() {
+      if (!wait || wait.id !== sid) return;
+      if (++tries > 8) { say('⚠️ Chưa gửi được điểm. Kiểm tra mạng và báo cô.', 'bad'); return; }
+      if (W.aid) post({ type: 'GAME_SUBMIT', attemptId: W.aid, submitId: sid, payload }); else post({ type: 'GAME_READY' });
+      setTimeout(go, W.aid ? 3000 * tries : 1000);
+    })();
+  };
+  return W;
+})();
+
+/* ---------- Lưu bài làm dở: chỉ cho đề cương (META.revision). Lưu trên chính máy đang làm, xoá khi nộp ---------- */
+const Draft = (() => {
+  const D = { on: !!META.revision }; let key = '', last = null;
+  const sig = () => { let h = 7; for (const c of JSON.stringify(QUESTIONS)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
+  const val = (id) => (document.getElementById(id) || {}).value || '';
+  D.save = (S) => {
+    if (!D.on || !key || !S.ans) return; last = S;
+    try { localStorage.setItem(key, JSON.stringify({ S: Object.assign({}, S, { skipped: [...S.skipped], opts: undefined, used: Math.round((Date.now() - S.t0) / 1000) }), q: { t: QTime.t, done: QTime.done }, g: { leaves: Guard.leaves, away: Guard.away, blocked: Guard.blocked } })); } catch (e) { }
+  };
+  /* gọi ngay sau khi tạo trạng thái mới: chép bài cũ (nếu có) vào S, trả về số câu đã làm */
+  D.load = (S) => {
+    if (!D.on) return 0;
+    key = 'gs-draft:' + sig() + ':' + val('stName') + ':' + val('stClass'); last = null;
+    let d = null; try { d = JSON.parse(localStorage.getItem(key)); } catch (e) { }
+    if (!d || !d.S || !(d.S.t > 0)) return 0;
+    const used = d.S.used || 0; delete d.S.used;
+    Object.assign(S, d.S, { skipped: new Set(d.S.skipped), t0: Date.now() - used * 1000 });
+    Object.assign(QTime.t, d.q.t); Object.assign(QTime.done, d.q.done); Object.assign(Guard, d.g);
+    return Object.keys(S.ans).length;
+  };
+  D.clear = () => { if (key) try { localStorage.removeItem(key); } catch (e) { } key = ''; last = null; };
+  window.addEventListener('pagehide', () => { if (last) D.save(last); });
+  return D;
+})();
+const draftRule = () => Draft.on ? ' 💾 Bài được tự lưu: có thể thoát ra, lần sau mở lại trên cùng máy để làm tiếp.' : '';
+
+/* Đề dài: trên điện thoại bảng số câu cuộn trong khung thấp để không đẩy câu hỏi xuống xa */
+if (QUESTIONS.length > 40) { const st = document.createElement('style'); st.textContent = '@media(max-width:900px){.nvbox{max-height:176px!important;overflow-y:auto!important;overscroll-behavior:contain;padding:3px!important;align-content:start}}'; document.head.appendChild(st); }
+function showCurrent(el) { const b = el.querySelector('.nv.cur'); el.classList.add('nvbox'); if (!b) return; const r = b.getBoundingClientRect(), p = el.getBoundingClientRect(); if (r.top < p.top || r.bottom > p.bottom) el.scrollTop += r.top - p.top - (p.height - r.height) / 2; }
+
+/* Điện thoại: chọn câu xong thì đưa thẳng tới câu hỏi */
+function toQuestion() { if (innerWidth > 900) return; const e = ['qn', 'qTag', 'exb', 'hz'].map(i => document.getElementById(i)).find(Boolean); if (e) e.scrollIntoView({ block: 'start' }); }
+
+/* ---------- Đề cương: bảng số chia theo cụm kiến thức (q.group), bấm cụm nào chỉ hiện số câu của cụm đó ---------- */
+const groupOf = (q) => q.group || levelInfo(q.level).name.replace(/^Level \d+\s*:?\s*/i, '').replace(/^BOSS\s*[–—:-]\s*/i, '');
+function groupTabs(el, order, ans, cur, go) {
+  if (!META.revision) return;
+  const names = [...new Set(order.map(groupOf))]; if (names.length < 2) return;
+  let bar = el.parentNode.querySelector('.grpbar');
+  if (!bar) { bar = document.createElement('div'); bar.className = 'grpbar'; bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px'; el.parentNode.insertBefore(bar, el); }
+  const active = groupOf(order[cur]);
+  [...el.children].forEach((b, i) => b.style.display = groupOf(order[i]) === active ? '' : 'none');
+  bar.innerHTML = '';
+  names.forEach(n => {
+    const ids = order.map((q, i) => i).filter(i => groupOf(order[i]) === n), done = ids.filter(i => ans[i]).length;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'grp' + (n === active ? ' on' : '');
+    b.style.cssText = 'font:700 13px/1.3 system-ui,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;border:2px solid ' + (n === active ? '#fbbf24;background:#fbbf24;color:#1c1917' : 'rgba(148,163,184,.6);background:rgba(148,163,184,.14);color:inherit');
+    b.textContent = n + ' · ' + done + '/' + ids.length + (done === ids.length ? ' ✓' : '');
+    b.onclick = () => { const to = ids.find(i => !ans[i]); go(to === undefined ? ids[0] : to); if (innerWidth <= 900) setTimeout(() => el.parentNode.querySelector('.grpbar').scrollIntoView({ block: 'start' }), 450); };
+    bar.appendChild(b);
+  });
+}
+
+/* Hộp hỏi trong trang: khung của web chặn confirm()/alert() của trình duyệt */
+function askBox(text, yes) {
+  const o = document.createElement('div');
+  o.id = 'ask-box'; o.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML = '<div style="background:#fff;color:#111;border-radius:18px;padding:22px;max-width:420px;width:100%;text-align:center;font:700 18px/1.5 system-ui,sans-serif"><p style="white-space:pre-line;margin:0 0 16px"></p><button data-a="no" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #94a3b8;background:#fff;color:#111;cursor:pointer">Làm tiếp</button><button data-a="yes" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #15803d;background:#15803d;color:#fff;cursor:pointer">Nộp bài</button></div>';
+  o.querySelector('p').textContent = text;
+  o.onclick = (e) => { const a = e.target.dataset.a; if (!a) return; o.remove(); if (a === 'yes') yes(); };
+  const old = document.getElementById('ask-box'); if (old) old.remove();
+  document.body.appendChild(o);
+}
+
+/* ---------- Report to Google Sheet (optional: only when META.sheetUrl is set by build_game.py) ---------- */
+const Report = (() => {
+  const KEY = 'gs-queue-' + (META.sheetUrl || '').slice(-12), R = {};
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
+  const save = (q) => { try { localStorage.setItem(KEY, JSON.stringify(q)); } catch (e) { } };
+  const badge = (txt, cls) => {
+    let b = document.getElementById('rpt-badge');
+    if (!b) { b = document.createElement('div'); b.id = 'rpt-badge'; b.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;padding:9px 18px;border-radius:999px;font:700 15px/1.3 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:92vw;text-align:center'; document.body.appendChild(b); }
+    b.textContent = txt; b.style.background = cls === 'ok' ? '#dcfce7' : cls === 'wait' ? '#fef3c7' : '#fee2e2'; b.style.color = cls === 'ok' ? '#166534' : cls === 'wait' ? '#92400e' : '#991b1b'; b.style.display = 'block';
+    clearTimeout(b._h); if (cls === 'ok') b._h = setTimeout(() => b.style.display = 'none', 6000);
+  };
+  const post = (rec) => fetch(META.sheetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec) });
+  R.flush = async (quiet) => {
+    if (!META.sheetUrl) return;
+    let q = load(); if (!q.length) return;
+    const left = [];
+    for (const rec of q) { try { await post(rec); } catch (e) { left.push(rec); } }
+    save(left);
+    if (!quiet) left.length ? badge('📶 Chưa có mạng – bài làm đã được lưu, sẽ tự gửi cho cô khi có mạng.', 'wait') : badge('✅ Đã gửi kết quả cho cô giáo!', 'ok');
+  };
+  /* r = result from the game; name/class are read from the start screen inputs (#stName, #stClass) */
+  R.send = (r) => {
+    const ask = document.getElementById('ask-box'); if (ask) ask.remove();
+    if (Web.on || !META.sheetUrl) Web.send(r, badge);
+    if (!META.sheetUrl) return;
+    const v = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+    const rec = { token: META.sheetToken || '', id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      school: META.school || '', grade: META.grade ? 'Khối ' + META.grade : (META.gradeLabel || ''), term: META.term || '', test: META.reportName || META.title || document.title,
+      name: v('stName') || 'Không tên', cls: v('stClass'), score: r.score, combo: r.maxCombo, right: r.right, N: r.N, un: r.un, secs: r.secs, wrong: r.wrongList || [], qt: r.qt || [], leaves: (r.guard || {}).leaves || 0, awaySecs: (r.guard || {}).away || 0, blocked: (r.guard || {}).blocked || 0 };
+    const q = load(); q.push(rec); save(q); badge('⏳ Đang gửi kết quả cho cô giáo…', 'wait'); R.flush();
+  };
+  window.addEventListener('online', () => R.flush(true)); setTimeout(() => R.flush(true), 1500);
+  return R;
+})();
+
+// Cover title: line 1 = school / game name, line 2 = "Grade n" (never wrap "Grade 9" alone), everything centred.
+function coverTitle(el, title, upper) {
+  const t = String(title || ''), m = t.match(/^(.*?)\s*[–—-]\s*(Grade\s*\d+)\s*$/i);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), f = s => upper ? s.toUpperCase() : s;
+  el.style.textAlign = 'center';
+  el.innerHTML = m ? '<span style="display:block">' + esc(f(m[1])) + '</span><span style="display:block;font-size:.8em;margin-top:.15em">' + esc(f(m[2])) + '</span>' : esc(f(t));
+}
+
+/* ---------- THÁCH ĐẤU BẠN qua web "Tiếng Anh cùng cô Thủy" (1/2027) ----------
+   Cùng giao thức với chế độ Race a Friend của game đua Happy Racing: GAME_RIVALS_REQ/GAME_RIVALS, GAME_CHALLENGE, GAME_CHALLENGE_RESULT, payload.ghost.
+   Chỉ hiện khi game mở trong web của cô (Web.on). META.duel = 'race' (đua bóng: đếm số câu đã làm của mình và của bạn theo đúng nhịp giờ của bạn)
+   hoặc 'score' (so điểm: mục tiêu là điểm và giờ của bạn). "Bóng" chỉ có thời gian từng câu, không có đáp án đã chọn, nên không lộ đáp án. */
+const Duel = (() => {
+  const D = { list: null, rival: null, to: null, t0: 0, marks: [], live: false, timer: 0 };
+  const KIND = META.duel === 'race' ? 'race' : 'score';
+  const N = () => QUESTIONS.length;
+  const esc = escapeHtml, tm = (s) => s ? fmtTime(Math.round(s)) : '';
+  const me = () => ((document.getElementById('stName') || {}).value || '').trim();
+  let css = false;
+  const style = () => {
+    if (css) return; css = true; const st = document.createElement('style');
+    st.textContent = '#duelBtn{position:fixed;left:12px;bottom:12px;z-index:99990;font:800 15px/1.2 system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:3px solid #fde047;background:linear-gradient(135deg,#f97316,#db2777);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}' +
+      '#duelBtn:hover{filter:brightness(1.08)}#duelBtn.set{background:linear-gradient(135deg,#16a34a,#0891b2)}' +
+      '#duelBox{position:fixed;top:0;left:0;right:0;bottom:0;z-index:99995;background:rgba(2,6,23,.72);display:flex;align-items:center;justify-content:center;padding:14px}' +
+      '#duelBox .dl{background:#0f172a;color:#f8fafc;border:3px solid #fde047;border-radius:22px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:18px 18px 14px;font:600 17px/1.45 system-ui,sans-serif}' +
+      '#duelBox h2{margin:0 0 4px;font:900 26px/1.2 system-ui,sans-serif;color:#fde047}#duelBox h3{margin:14px 0 6px;font:800 17px/1.3 system-ui,sans-serif;color:#67e8f9}' +
+      '#duelBox .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;margin:5px 0;border-radius:12px;background:#1e293b}' +
+      '#duelBox .row.on{outline:3px solid #4ade80}#duelBox button{font:800 15px/1.2 system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:0;cursor:pointer;background:#fde047;color:#1c1917}' +
+      '#duelBox select{width:100%;font:700 16px system-ui,sans-serif;padding:9px;border-radius:10px;border:2px solid #67e8f9;background:#020617;color:#fff}' +
+      '#duelBox .empty{color:#cbd5e1;font-weight:600}#duelBox .pick{margin:12px 0 4px;padding:10px;border-radius:12px;background:#052e16;color:#bbf7d0}' +
+      '#duelBox .foot{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}#duelBox .foot .no{background:#334155;color:#fff}' +
+      '#duelChip{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;white-space:nowrap;opacity:.96;z-index:99990;font:800 16px/1.3 system-ui,sans-serif;padding:9px 14px;border-radius:16px;background:rgba(15,23,42,.92);color:#fff;border:3px solid #fde047;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;max-width:70vw}' +
+      '#duelChip .me{color:#4ade80}#duelChip .fr{color:#f9a8d4}#duelChip.ahead{border-color:#4ade80}#duelChip.behind{border-color:#f472b6}' +
+      '#duelEnd{position:fixed;top:0;left:0;right:0;bottom:0;z-index:99996;background:rgba(2,6,23,.7);display:flex;align-items:center;justify-content:center;padding:16px}' +
+      '#duelEnd .dl{background:#0f172a;color:#fff;border:4px solid #fde047;border-radius:24px;max-width:460px;width:100%;text-align:center;padding:22px;font:700 18px/1.5 system-ui,sans-serif}' +
+      '#duelEnd .big{font-size:64px;line-height:1}#duelEnd h2{margin:8px 0;font:900 28px/1.25 system-ui,sans-serif;color:#fde047}#duelEnd .vs{display:flex;justify-content:center;gap:14px;margin:12px 0}' +
+      '#duelEnd .vs div{background:#1e293b;border-radius:14px;padding:10px 14px;min-width:130px}#duelEnd .vs b{display:block;font-size:26px}#duelEnd button{margin-top:10px;font:800 17px system-ui,sans-serif;padding:10px 22px;border-radius:999px;border:0;background:#fde047;color:#1c1917;cursor:pointer}';
+    document.head.appendChild(st);
+  };
+  const el = (id, tag) => { let e = document.getElementById(id); if (!e) { e = document.createElement(tag || 'div'); e.id = id; document.body.appendChild(e); } return e; };
+
+  /* nút "Thách đấu bạn" ở góc màn hình đầu (ẩn khi đang làm bài) */
+  const btn = () => {
+    if (!Web.on) return; style(); const b = el('duelBtn', 'button'); b.type = 'button'; b.hidden = D.live;
+    b.className = D.rival || D.to ? 'set' : '';
+    b.textContent = D.rival ? '👻 Đấu với ' + D.rival.name + ' ✓' : D.to ? '⚔️ Thách ' + D.to.name + ' ✓' : '⚔️ Thách đấu bạn';
+    b.onclick = open;
+  };
+  const pickLine = () => D.rival ? '👻 Bạn sẽ đấu với <b>' + esc(D.rival.name) + '</b>' + (D.rival.score != null ? ' (' + D.rival.score + '/10' + (D.rival.seconds ? ', ' + tm(D.rival.seconds) : '') + ')' : '') + (D.to ? ' và gửi lời thách lại.' : '.') + ' Bấm Xong rồi bắt đầu chơi như bình thường.'
+    : D.to ? '⚔️ Bạn thách <b>' + esc(D.to.name) + '</b>. Làm xong bài, game gửi lời thách kèm "bóng" của bạn cho bạn ấy.' : 'Chọn một bạn để đấu. Không chọn thì chơi một mình như bình thường.';
+  function render() {
+    const box = el('duelBox'), L = D.list || {}, m = me();
+    const ch = (L.challenges || []).map((c, i) => '<div class="row' + (D.rival && D.rival.challengeId === c.challengeId ? ' on' : '') + '"><span>⚔️ <b>' + esc(c.from.name) + '</b> thách bạn · ' + (c.score != null ? c.score + '/10' : '') + (c.seconds ? ' · ' + tm(c.seconds) : '') + '</span><button type="button" data-ch="' + i + '">Nhận</button></div>').join('');
+    const rivals = (L.rivals || []).filter(r => r.name !== m);
+    const rv = rivals.map((r, i) => '<div class="row' + (D.rival && !D.rival.challengeId && D.rival.name === r.name ? ' on' : '') + '"><span>👻 <b>' + esc(r.name) + '</b> · ' + r.score + '/10 · ' + tm(r.seconds) + '</span><button type="button" data-rv="' + i + '">Đấu</button></div>').join('') || '<p class="empty">Chưa bạn nào làm xong đề này. Hãy thách một bạn!</p>';
+    const mates = (L.classmates || []).filter(x => x.name !== m);
+    const sel = mates.length ? '<select id="duelMate" aria-label="Chọn bạn để thách"><option value="">Chọn một bạn trong lớp…</option>' + mates.map((x, i) => '<option value="' + i + '"' + (D.to && D.to.id === x.id ? ' selected' : '') + '>' + esc(x.name) + (x.done ? ' ✓' : '') + '</option>').join('') + '</select>' : '';
+    box.innerHTML = '<div class="dl" role="dialog" aria-label="Thách đấu bạn"><h2>⚔️ Challenge a friend</h2><div class="empty">' + (KIND === 'race' ? 'Đua từng câu với "bóng" của bạn: ô nhỏ dưới màn hình cho biết ai đang nhanh hơn. Cuối bài so điểm, bằng điểm thì so thời gian.' : 'Vượt điểm của bạn: cuối bài so điểm, bằng điểm thì ai làm nhanh hơn thắng.') + '</div>' +
+      (ch ? '<h3>Lời thách gửi bạn</h3>' + ch : '') + '<h3>Bạn đã làm xong đề</h3>' + rv + (sel ? '<h3>Thách một bạn</h3>' + sel : '') +
+      '<p class="pick">' + pickLine() + '</p><div class="foot"><button type="button" class="no" data-x="clear">Chơi một mình</button><button type="button" data-x="ok">Xong</button></div></div>';
+    box.querySelectorAll('[data-ch]').forEach(x => x.onclick = () => { const c = L.challenges[+x.dataset.ch]; D.rival = { name: c.from.name, ghost: c.ghost, score: c.score, seconds: c.seconds, challengeId: c.challengeId }; D.to = null; render(); });
+    box.querySelectorAll('[data-rv]').forEach(x => x.onclick = () => { const r = rivals[+x.dataset.rv]; D.rival = { name: r.name, ghost: r.ghost, score: r.score, seconds: r.seconds }; D.to = null; render(); });
+    const sm = document.getElementById('duelMate'); if (sm) sm.onchange = () => { if (sm.value === '') { D.to = null; render(); return; } const x = mates[+sm.value]; D.to = { id: x.id, name: x.name }; const done = (L.rivals || []).find(r => r.id === x.id); D.rival = done ? { name: done.name, ghost: done.ghost, score: done.score, seconds: done.seconds } : null; render(); };
+    box.querySelector('[data-x="clear"]').onclick = () => { D.rival = D.to = null; close(); };
+    box.querySelector('[data-x="ok"]').onclick = close;
+    box.onclick = (e) => { if (e.target === box) close(); };
+  }
+  function open() {
+    style(); const box = el('duelBox'); box.hidden = false;
+    if (D.list) { render(); return; }
+    box.innerHTML = '<div class="dl"><h2>⚔️ Challenge a friend</h2><p class="empty">⏳ Đang tải danh sách lớp…</p></div>';
+    Web.req('GAME_RIVALS_REQ', {}, 'GAME_RIVALS').then(m => { D.list = m || {}; render(); })
+      .catch(() => { box.innerHTML = '<div class="dl"><h2>⚔️ Challenge a friend</h2><p class="empty">⚠️ Web chưa gửi danh sách lớp. Thử lại sau nhé.</p><div class="foot"><button type="button" data-x="ok">Đóng</button></div></div>'; box.querySelector('[data-x="ok"]').onclick = close; });
+  }
+  function close() { const box = document.getElementById('duelBox'); if (box) box.hidden = true; btn(); }
+
+  /* thời điểm bóng trả lời từng câu (giây tính từ lúc bắt đầu) */
+  const plan = () => { const g = D.rival && D.rival.ghost; if (!g || !g.qs) return []; let acc = 0; return g.qs.filter(x => x && x.t >= 0).map(x => (acc += x.t)); };
+  function chip() {
+    const c = el('duelChip'); style();
+    if (!D.live || !(D.rival || D.to)) { c.hidden = true; return; }
+    c.hidden = false; const e = (Date.now() - D.t0) / 1000;
+    if (!D.rival) { c.className = ''; c.innerHTML = '⚔️ Thách <span class="fr">' + esc(D.to.name) + '</span>: làm xong sẽ gửi lời thách'; return; }
+    if (KIND === 'race' && D.plan.length) {
+      const mine = D.marks.length, fr = D.plan.filter(t => t <= e).length;
+      c.className = mine > fr ? 'ahead' : mine < fr ? 'behind' : '';
+      c.innerHTML = '⚔️ <span class="me">Bạn ' + mine + '/' + N() + '</span> · <span class="fr">👻 ' + esc(D.rival.name) + ' ' + fr + '/' + N() + '</span>';
+    } else {
+      c.className = ''; c.innerHTML = '⚔️ Vượt <span class="fr">' + esc(D.rival.name) + '</span>: ' + (D.rival.score != null ? D.rival.score + '/10' : '') + (D.rival.seconds ? ' · ' + tm(D.rival.seconds) : '');
+    }
+  }
+  D.begin = () => {
+    D.live = true; D.t0 = Date.now(); D.marks = []; D.plan = plan(); clearInterval(D.timer);
+    const b = document.getElementById('duelBtn'); if (b) b.hidden = true;
+    if (D.rival || D.to) { chip(); D.timer = setInterval(chip, 1000); }
+  };
+  D.open = open; /* dùng khi thử trên trang giả lập */
+  D.answered = () => { if (D.live) { D.marks.push(Date.now()); chip(); } };
+
+  /* bóng của chính mình gửi kèm bài nộp: thời gian từng câu theo thứ tự làm */
+  D.ghost = (r) => {
+    const n = r.N || N(), wrong = new Set(r.wrongList || []); let qs;
+    if (Array.isArray(r.qt) && r.qt.length) qs = r.qt.map((t, k) => t < 0 ? { t: -1, ok: -1 } : { t: Math.round(t * 10) / 10, ok: wrong.has('Q' + (k + 1)) ? 0 : 1 });
+    else if (D.marks.length) { let p = D.t0; qs = D.marks.map(x => { const t = Math.round((x - p) / 100) / 10; p = x; return { t, ok: -2 }; }); }
+    else { const t = Math.round((r.secs || 0) / n * 10) / 10; qs = Array.from({ length: n - (r.un || 0) }, () => ({ t, ok: -2 })); }
+    while (qs.length < n) qs.push({ t: -1, ok: -1 });
+    return { v: 1, n, right: r.right, secs: r.secs, order: 'play', qs: qs.slice(0, n) };
+  };
+  function verdict(r, R) {
+    const s10 = Math.round(r.right / r.N * 1000) / 100;
+    const fr = R.ghost && R.ghost.right != null ? R.ghost.right : R.score != null ? Math.round(R.score / 10 * r.N) : null;
+    let big = '🤝', t = 'Hoà với ' + R.name + '!';
+    if (fr == null || r.right > fr || (r.right === fr && R.seconds && r.secs < R.seconds)) { big = '🏆'; t = r.right === fr ? 'Bằng điểm, nhưng bạn nhanh hơn ' + R.name + '!' : 'Bạn thắng ' + R.name + '!'; }
+    else if (r.right < fr || (R.seconds && r.secs > R.seconds)) { big = '💪'; t = r.right === fr ? 'Bằng điểm, ' + R.name + ' nhanh hơn một chút' : R.name + ' thắng lần này. Cố lên!'; }
+    const box = el('duelEnd'); box.hidden = false;
+    box.innerHTML = '<div class="dl"><div class="big">' + big + '</div><h2>' + esc(t) + '</h2><div class="vs"><div>Bạn<b>' + s10 + '/10</b>' + r.right + '/' + r.N + ' · ' + tm(r.secs) + '</div><div>' + esc(R.name) + '<b>' + (R.score != null ? R.score + '/10' : '?') + '</b>' + (fr != null ? fr + '/' + r.N : '') + (R.seconds ? ' · ' + tm(R.seconds) : '') + '</div></div><button type="button">OK</button></div>';
+    box.querySelector('button').onclick = () => box.hidden = true;
+  }
+  /* bọc Report.send: mọi trò đều gửi kết quả cuối qua đây */
+  const sendReal = Report.send;
+  Report.send = (r) => {
+    try { r.ghost = D.ghost(r); } catch (e) { }
+    sendReal(r);
+    const was = D.live; D.live = false; clearInterval(D.timer); chip();
+    if (!Web.on || !was) return btn();
+    const s10 = Math.round(r.right / r.N * 1000) / 100;
+    if (D.rival) { const R = D.rival; setTimeout(() => verdict(r, R), 900); if (D.rival.challengeId) Web.post({ type: 'GAME_CHALLENGE_RESULT', challengeId: D.rival.challengeId, result: { score: s10, right: r.right, n: r.N, seconds: r.secs } }); }
+    if (D.to) { Web.post({ type: 'GAME_CHALLENGE', challenge: { to: D.to.id, toName: D.to.name, score: s10, right: r.right, n: r.N, seconds: r.secs, ghost: r.ghost } }); if (!D.rival) { const box = el('duelEnd'); style(); box.hidden = false; box.innerHTML = '<div class="dl"><div class="big">⚔️</div><h2>Đã gửi lời thách tới ' + esc(D.to.name) + '!</h2><p>Bạn ấy sẽ đấu với "bóng" của bạn: ' + s10 + '/10 · ' + tm(r.secs) + '.</p><button type="button">OK</button></div>'; box.querySelector('button').onclick = () => box.hidden = true; } }
+    D.rival = D.to = null; D.list = null; setTimeout(btn, 1200);
+  };
+  /* móc vào các trò: QTime (DJ, Thành phố, Cứu hoả, Xưởng gốm, Hái quả) và FEED.begin / FEED.mark (Tháp, Ấp trứng, Khu vườn, Tô màu, Thành phố mơ ước) */
+  const qReset = QTime.reset, qAns = QTime.answered;
+  QTime.reset = () => { qReset(); D.begin(); };
+  QTime.answered = (i) => { const had = QTime.done[i]; qAns(i); if (!had) D.answered(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(btn, 300)); else setTimeout(btn, 300);
+  return D;
+})();
+
+
+/* ===== THEME: KNOWLEDGE POTTERY WORKSHOP ===== */
+const S = { glaze: '#D97706', bulge: 1 };
+let order = [], tick = null;
+const SEC = META.secondsPerLevel || {};              // e.g. {"1":35,"2":30,"3":25,"4":20}
+const secsFor = (lv) => SEC[lv] || ({ 1: 35, 2: 30, 3: 25 }[lv] || 20);
+const STAGES = ['Centering Clay', 'Raising Walls', 'Shaping Body', 'Forming Neck', 'Glazing & Firing'];
+
+function show(id) { ['welcome', 'game', 'results'].forEach(s => $(s).classList.toggle('hidden', s !== id)); }
+function initStatic() {
+  $('gTitle').textContent = META.brand || 'Knowledge Pottery Workshop'; $('gSub').textContent = META.subtitle || '';
+  $('wGrade').textContent = META.gradeLabel || 'Grade ' + (META.grade || '');
+  coverTitle($('wTitle'), META.title || 'XƯỞNG GỐM KIẾN THỨC');
+  $('wLead').textContent = META.lead || 'Craft your virtual masterpiece vase by solving ' + QUESTIONS.length + ' English questions across ' + LEVELS.length + ' levels!';
+  $('foot').textContent = (META.brand || 'Knowledge Pottery Workshop') + ' © ' + (META.subtitle || '');
+  if (META.askStudentInfo === false) $('reg').classList.add('hidden');
+}
+
+/* ---- pottery canvas ---- */
+/* Mỗi ván bốc ngẫu nhiên kiểu bình + màu men + hoa văn (cô yêu cầu 23/12) cho học sinh đỡ chán.
+   r = [[độ cao 0..1, bán kính 0..1], ...]; tall = hệ số chiều cao; ear = có quai. */
+const SHAPES = [
+  { r: [[0, .42], [.3, .72], [.55, .66], [.8, .34], [1, .46]] },                                              // lọ hoa
+  { r: [[0, .45], [.2, .75], [.45, .84], [.7, .66], [.86, .4], [1, .48]] },                                   // chum bụng tròn
+  { r: [[0, .46], [.3, .56], [.52, .42], [.68, .17], [.9, .16], [1, .24]] },                                  // bình cổ cao
+  { r: [[0, .22], [.2, .46], [.52, .72], [.72, .58], [.85, .24], [1, .38]], ear: [.62, .9] },                 // bình hai quai
+  { r: [[0, .5], [.1, .28], [.38, .34], [.68, .48], [.88, .62], [1, .84]] },                                  // bình loa kèn
+  { r: [[0, .4], [.2, .72], [.38, .52], [.52, .24], [.68, .46], [.8, .36], [.92, .15], [1, .2]] },            // hồ lô
+  { r: [[0, .34], [.22, .66], [.55, .82], [.82, .86], [1, .92]], tall: .62 },                                 // bát gốm
+  { r: [[0, .36], [.1, .24], [.38, .58], [.66, .76], [.82, .44], [.91, .46], [1, .58]], ear: [.58, .84] },    // đỉnh cổ
+  { r: [[0, .52], [.15, .58], [.5, .5], [.8, .56], [.92, .4], [1, .46]] },                                    // ống đứng
+  { r: [[0, .34], [.18, .74], [.38, .86], [.6, .62], [.74, .24], [.9, .2], [1, .34]], ear: [.46, .82] }       // ấm tròn
+];
+const GLAZES = [['#D97706', 'Terracotta Gold'], ['#2563EB', 'Cobalt Blue'], ['#059669', 'Jade Green'], ['#DC2626', 'Crimson Red'], ['#7C3AED', 'Violet'], ['#DB2777', 'Lotus Pink'], ['#0891B2', 'Turquoise'], ['#CA8A04', 'Amber Yellow'], ['#475569', 'Slate Grey'], ['#9A3412', 'Brick Brown']];
+const PATTERNS = ['rings', 'waves', 'dots', 'zigzag', 'leaves'];
+const mix = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+let lastShape = -1;
+function newPot() {
+  let last = lastShape; try { if (last < 0) last = +(localStorage.getItem('potShape') || -1); } catch (e) { }
+  let k; do k = Math.floor(Math.random() * SHAPES.length); while (k === last);
+  lastShape = k; try { localStorage.setItem('potShape', k); } catch (e) { }
+  const six = mix(GLAZES).slice(0, 6);
+  S.shape = k; S.pattern = PATTERNS[Math.floor(Math.random() * PATTERNS.length)]; S.glaze = six[0][0];
+  $('glz').innerHTML = six.map(c => '<button style="background:' + c[0] + '" title="' + c[1] + '" data-c="' + c[0] + '"></button>').join('');
+  $('glz').querySelectorAll('button').forEach(b => b.onclick = () => { S.glaze = b.dataset.c; drawWheel(); });
+}
+let angle = 0, rafId = null, dragging = false;
+function radiusAt(r, t) { // nội suy mượt (Catmull-Rom) giữa các điểm của kiểu bình
+  let i = 0; while (i < r.length - 2 && t > r[i + 1][0]) i++;
+  const p0 = r[Math.max(0, i - 1)][1], p1 = r[i][1], p2 = r[i + 1][1], p3 = r[Math.min(r.length - 1, i + 2)][1], u = Math.max(0, Math.min(1, (t - r[i][0]) / (r[i + 1][0] - r[i][0])));
+  return .5 * (2 * p1 + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (3 * p1 - p0 - 3 * p2 + p3) * u * u * u);
+}
+function profile(h, w, bulge, shape) { // returns [[halfWidth, y]...] from base to rim (y up = 0..1)
+  const sh = SHAPES[shape] || SHAPES[0], wide = .78 + .4 * (w - .5), pts = [];
+  for (let i = 0; i <= 48; i++) { const t = i / 48; pts.push([Math.max(.1, Math.min(.95, radiusAt(sh.r, t) * wide * (1 + (bulge - 1) * Math.sin(Math.PI * t)))), t * h * (sh.tall || 1)]); }
+  return pts;
+}
+function drawVase(ctx, W, H, o) {
+  ctx.clearRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(W / 2, H * .5, 10, W / 2, H * .5, W * .7); g.addColorStop(0, '#1c1917'); g.addColorStop(1, '#0c0a09'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const baseY = H * .86, maxH = H * .66;
+  ctx.fillStyle = '#44403c'; ctx.beginPath(); ctx.ellipse(W / 2, baseY + 10, W * .36, 12, 0, 0, 7); ctx.fill(); // wheel
+  const sh = SHAPES[o.shape] || SHAPES[0];
+  const pts = profile(o.h, o.w, o.bulge, o.shape).map(p => [p[0] * W * .5, baseY - p[1] * maxH]);
+  if (sh.ear) { ctx.strokeStyle = shade(o.glaze, -20); ctx.lineWidth = W * .028; ctx.lineCap = 'round'; const a = pts[Math.round(sh.ear[0] * 48)], b = pts[Math.round(sh.ear[1] * 48)], out = Math.max(a[0], b[0]) + W * .1; [-1, 1].forEach(d => { ctx.beginPath(); ctx.moveTo(W / 2 + d * a[0] * .96, a[1]); ctx.bezierCurveTo(W / 2 + d * out, a[1] - W * .01, W / 2 + d * out, b[1] - W * .02, W / 2 + d * b[0] * .96, b[1]); ctx.stroke(); }); ctx.lineWidth = 1; }
+  ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(W / 2 - p[0], p[1]) : ctx.moveTo(W / 2 - p[0], p[1]));
+  for (let i = pts.length - 1; i >= 0; i--) ctx.lineTo(W / 2 + pts[i][0], pts[i][1]); ctx.closePath();
+  const gr = ctx.createLinearGradient(W * .2, 0, W * .8, 0); gr.addColorStop(0, shade(o.glaze, -35)); gr.addColorStop(.45, o.glaze); gr.addColorStop(.6, shade(o.glaze, 35)); gr.addColorStop(1, shade(o.glaze, -45));
+  ctx.fillStyle = gr; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.stroke();
+  // miệng bình
+  const rim = pts[pts.length - 1]; ctx.fillStyle = shade(o.glaze, -55); ctx.beginPath(); ctx.ellipse(W / 2, rim[1], rim[0], Math.max(3, rim[0] * .14), 0, 0, 7); ctx.fill(); ctx.strokeStyle = shade(o.glaze, 45); ctx.lineWidth = 2; ctx.stroke();
+  // hoa văn: mỗi câu đúng thêm một dải
+  const bands = Math.min(6, o.deco); ctx.strokeStyle = ctx.fillStyle = 'rgba(254,243,199,.8)'; ctx.lineWidth = 2;
+  for (let b = 0; b < bands; b++) {
+    const p = pts[Math.floor((b + 1) * pts.length / (bands + 2))], rx = p[0], y = p[1], at = k => { const a = Math.PI * k / 12; return [W / 2 - rx * Math.cos(a), y + 5 * Math.sin(a)]; };
+    if (o.pattern === 'dots') { for (let k = 1; k < 12; k++) { const q = at(k); ctx.beginPath(); ctx.arc(q[0], q[1], 2.6, 0, 7); ctx.fill(); } }
+    else if (o.pattern === 'leaves') { for (let k = 1; k < 12; k += 2) { const q = at(k); [-.6, .6].forEach(r => { ctx.beginPath(); ctx.ellipse(q[0] + r * 5, q[1], 6, 2.4, r, 0, 7); ctx.fill(); }); } }
+    else if (o.pattern === 'zigzag' || o.pattern === 'waves') { ctx.beginPath(); ctx.moveTo(...at(0)); for (let k = 1; k <= 12; k++) { const q = at(k), dy = k % 2 ? -5 : 5; if (o.pattern === 'zigzag') ctx.lineTo(q[0], q[1] + dy); else { const m = at(k - .5); ctx.quadraticCurveTo(m[0], m[1] + dy * 1.6, q[0], q[1]); } } ctx.stroke(); }
+    else { ctx.beginPath(); ctx.ellipse(W / 2, y, rx, 5, 0, 0, Math.PI); ctx.stroke(); }
+  }
+  if (o.spin !== undefined) { ctx.strokeStyle = 'rgba(255,255,255,.12)'; const x = W / 2 + Math.sin(o.spin) * (pts[Math.floor(pts.length / 3)][0] * .8); ctx.beginPath(); ctx.moveTo(x, pts[2][1]); ctx.lineTo(x, pts[pts.length - 2][1]); ctx.stroke(); }
+}
+function shade(hex, a) { const n = parseInt(hex.slice(1), 16); const c = v => Math.max(0, Math.min(255, v + a)); return 'rgb(' + c(n >> 16) + ',' + c((n >> 8) & 255) + ',' + c(n & 255) + ')'; }
+function drawWheel() { const c = $('cv'), x = c.getContext('2d'); x.setTransform(c.width / 300, 0, 0, c.width / 300, 0, 0); drawVase(x, 300, 300, { h: S.h, w: S.w, bulge: S.bulge, glaze: S.glaze, deco: S.deco, shape: S.shape, pattern: S.pattern, spin: angle }); }
+function loop() { angle += 0.04; drawWheel(); rafId = requestAnimationFrame(loop); }
+function pt(e) { const r = $('cv').getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return { x: (t.clientX - r.left) / r.width, y: (t.clientY - r.top) / r.height }; }
+function drag(e) { if (!dragging) return; e.preventDefault(); const p = pt(e); S.bulge = Math.max(.6, Math.min(1.4, .6 + Math.abs(p.x - .5) * 3.2)); $('tip').style.opacity = 0; }
+const cvEl = $('cv'); cvEl.addEventListener('mousedown', () => dragging = true); cvEl.addEventListener('touchstart', () => dragging = true, { passive: true });
+window.addEventListener('mouseup', () => dragging = false); window.addEventListener('touchend', () => dragging = false);
+cvEl.addEventListener('mousemove', drag); cvEl.addEventListener('touchmove', drag, { passive: false });
+
+/* ---- game flow: FREE NAVIGATION like a paper test ----
+   - jump to any question at any time (navigator), skip and come back later
+   - once an answer is chosen it is LOCKED (cannot be changed); unanswered questions can still be answered
+   - one total countdown for the whole test (meta.totalMinutes, default 1.5 min / question) */
+const N = QUESTIONS.length;
+const TOTAL = Math.round((META.totalMinutes || 45) * 60);
+const answeredCount = () => Object.keys(S.ans).length;
+function toast(t) { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => e.style.display = 'none', 2600); }
+function reset() { Object.assign(S, { cur: 0, score: 0, combo: 0, maxCombo: 0, right: 0, h: .45, w: .5, bulge: 1, deco: 0, p5050: 1, pTime: 1, p2x: 1, x2idx: -1, ans: {}, skipped: new Set(), optsBy: {}, elim: {}, t: TOTAL, t0: Date.now() }); order = LEVELS.flatMap(l => questionsOfLevel(l.id)); newPot(); }
+function initRules() { $('rules').innerHTML = '📝 <b>Test rules:</b> ' + N + ' questions • ' + Math.round(TOTAL / 60) + ' minutes in total. Do the questions in <b>any order</b> – use the navigator or <b>Skip ↷</b> and come back later. Once you choose an answer it is <b>locked</b>; questions you have not answered can still be answered until you submit or time runs out. 🔒 Switching to another tab/window or copying text is recorded and reported to your teacher.' + draftRule(); }
+
+function startGame() { reset(); QTime.reset(); Guard.begin(() => finish()); Sound.init(); show('game'); if (!rafId) loop(); navBuild(); $('btnSubmit').classList.remove('pulse'); const had = Draft.load(S); if (had) toast('💾 Mở lại bài đang làm dở: đã làm ' + had + '/' + N + ' câu.'); startClock(); renderQ(); QTime.show(S.cur); }
+function startClock() { clearInterval(tick); setT(); tick = setInterval(() => { S.t--; if (S.t % 5 === 0) Draft.save(S); setT(); if (S.t <= 0) { clearInterval(tick); toast("⏰ Time's up! Your test is submitted."); finish(); } }, 1000); }
+function setT() { $('tm').textContent = fmtTime(Math.max(0, S.t)); $('timerBox').classList.toggle('low', S.t <= Math.min(300, TOTAL * .1)); }
+
+function navBuild() { $('nav').innerHTML = order.map((q, i) => '<button class="nv" data-i="' + i + '" title="Question ' + (i + 1) + '">' + (i + 1) + '</button>').join(''); $('nav').querySelectorAll('.nv').forEach(b => b.onclick = () => go(+b.dataset.i)); }
+function navRefresh() { [...$('nav').children].forEach((b, i) => { b.className = 'nv' + (S.ans[i] ? ' done' : S.skipped.has(i) ? ' skip' : '') + (i === S.cur ? ' cur' : ''); }); groupTabs($('nav'), order, S.ans, S.cur, go); showCurrent($('nav')); }
+function header() {
+  const done = !!S.ans[S.cur];
+  $('cb').textContent = 'x' + S.combo; $('sc').textContent = S.score; $('ansCnt').textContent = answeredCount() + ' / ' + N;
+  $('n5050').textContent = S.p5050; $('nTime').textContent = S.pTime; $('n2x').textContent = S.p2x;
+  $('p5050').disabled = S.p5050 <= 0 || done; $('pTime').disabled = S.pTime <= 0; $('p2x').disabled = S.p2x <= 0 || done || S.x2idx === S.cur;
+  navRefresh();
+}
+function go(i) { if (i < 0 || i >= N) return; if (!S.ans[S.cur] && i !== S.cur) S.skipped.add(S.cur); S.cur = i; renderQ(); toQuestion(); QTime.show(i); }
+
+function renderQ() {
+  const i = S.cur, q = order[i], boss = isBossLevel(q.level);
+  $('lvb').textContent = boss ? 'FINAL BOSS STAGE' : levelInfo(q.level).name.replace(/:.*$/, ''); $('lvb').classList.toggle('boss', boss);
+  $('prog').textContent = (i + 1) + ' / ' + N;
+  $('stage').textContent = 'Stage: ' + STAGES[Math.min(STAGES.length - 1, Math.floor(answeredCount() / N * STAGES.length))];
+  $('qn').textContent = 'Question ' + (i + 1) + (q.tag ? ' • ' + q.tag : ''); $('qt').innerHTML = q.question; $('qi').innerHTML = q.instruction || '';
+  const pc = $('passage'); if (q.passage) { $('pt').innerHTML = passageHtml(q, 'pmk'); pc.classList.remove('hidden'); setTimeout(() => { const m = pc.querySelector('mark'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'center' }); else pc.scrollTop = 0; }, 100); } else pc.classList.add('hidden');
+  const nc = $('notice'); if (q.notice) { nc.innerHTML = '<div style="max-width:380px;width:100%">' + q.notice + '</div>'; nc.classList.remove('hidden'); } else nc.classList.add('hidden');
+  if (!S.optsBy[i]) S.optsBy[i] = buildOptions(q);
+  S.opts = S.optsBy[i];
+  $('opts').innerHTML = S.opts.map((o, k) => '<button class="op" data-i="' + k + '"><span>' + (/^[A-D]\.\s/.test(o.text) ? o.text : LETTERS[k] + '. ' + o.text) + '</span><span style="color:#78716c">○</span></button>').join('');
+  $('opts').querySelectorAll('.op').forEach(b => b.onclick = () => pick(+b.dataset.i));
+  $('fbk').classList.add('hidden');
+  if (S.ans[i]) markAnswered(i); else (S.elim[i] || []).forEach(k => { const b = $('opts').children[k]; b.classList.add('gone'); b.disabled = true; });
+  $('btnPrev').disabled = i === 0;
+  $('btnSkip').textContent = S.ans[i] ? 'Next question ➜' : 'Skip ↷ (bỏ qua)';
+  header(); Draft.save(S);
+}
+
+function markAnswered(i) {
+  const q = order[i], a = S.ans[i], bs = $('opts').children, ci = S.opts.findIndex(o => o.correct);
+  [...bs].forEach(b => b.disabled = true);
+  if (a.ok) { bs[a.pick].classList.add('ok'); bs[a.pick].lastChild.textContent = '✔'; }
+  else { bs[a.pick].classList.add('no'); bs[a.pick].lastChild.textContent = '✘'; bs[ci].classList.add('reveal'); }
+  let html = a.ok ? '+' + a.pts + ' Pts! ' + (q.explanation || '') : 'Incorrect. Correct Answer: ' + S.opts[ci].text + '<br><small>' + (q.explanation || '') + '</small>';
+  if (q.evidence) { showEvidence(q, $('pt')); html += '<br><small>📌 Evidence is highlighted in yellow in the passage.</small>'; }
+  html += '<br><small>🔒 This answer is locked.</small>';
+  const f = $('fbk'); f.className = 'fbk ' + (a.ok ? 'ok' : 'no'); f.innerHTML = html;
+}
+
+function pick(oi) {
+  const i = S.cur; if (S.ans[i]) return;
+  const ok = S.opts[oi].correct; let pts = 0;
+  if (ok) {
+    Sound.correct(); pts = 100 + S.combo * 20; if (S.x2idx === i) pts *= 2;
+    S.score += pts; S.combo++; S.maxCombo = Math.max(S.maxCombo, S.combo); S.right++;
+    S.h = Math.min(1, S.h + .55 / N); S.w = Math.min(1, S.w + .5 / N); S.deco++;
+  } else { Sound.wrong(); S.combo = 0; }
+  S.ans[i] = { pick: oi, ok, pts }; S.skipped.delete(i); QTime.answered(i);
+  markAnswered(i); $('btnSkip').textContent = 'Next question ➜'; header(); Draft.save(S);
+  if (answeredCount() === N) { $('btnSubmit').classList.add('pulse'); toast('✅ All questions answered – press Submit (Nộp bài)!'); }
+}
+
+function nextOpen() { for (let k = 1; k <= N; k++) { const j = (S.cur + k) % N; if (!S.ans[j]) return j; } return -1; }
+function skipOrNext() {
+  const j = nextOpen();
+  if (j < 0) { toast('You have answered every question – press Submit (Nộp bài).'); return; }
+  if (j === S.cur) { toast('This is your only unanswered question.'); return; }
+  go(j);
+}
+function submit() {
+  const un = N - answeredCount();
+  if (un > 0) { askBox('Bạn còn ' + un + ' câu chưa làm. Nộp bài ngay?\nYou still have ' + un + ' unanswered question(s). Submit now?', () => finish()); return; }
+  finish();
+}
+
+function finish() {
+  Draft.clear(); const guard = Guard.end(); clearInterval(tick); Sound.stopBgm(); Sound.win(); show('results');
+  const secs = Math.floor((Date.now() - S.t0) / 1000), wrong = Object.values(S.ans).filter(a => !a.ok).length, un = N - answeredCount();
+  const missed = [];
+  order.forEach((q, i) => { const a = S.ans[i]; if (a && a.ok) return; const o = S.optsBy[i] || buildOptions(q), ci = o.findIndex(x => x.correct); missed.push({ q: q.question + (q.passage && q.highlight ? ' ' + q.highlight : ''), yours: a ? o[a.pick].text : '(not answered)', correct: o[ci].text, note: q.explanation }); });
+  $('rWho').textContent = S.name ? S.name + (S.cls ? ' - ' + S.cls : '') : 'Student'; $('rSc').textContent = S.score + ' pts'; $('rTm').textContent = fmtTime(secs);
+  $('rOk').textContent = S.right + ' / ' + N; $('rNo').textContent = wrong; $('rUn').textContent = un; $('rCb').textContent = 'x' + S.maxCombo; $('rAc').textContent = Math.round(S.right / N * 100) + '%';
+  drawVase($('vase').getContext('2d'), 260, 260, { h: S.h, w: S.w, bulge: S.bulge, glaze: S.glaze, deco: S.deco, shape: S.shape, pattern: S.pattern });
+  QTime.stop(); Report.send({ guard, qt: QTime.list(N, S.ans), score: S.score, maxCombo: S.maxCombo, right: S.right, N, un, secs, wrongList: order.map((q, i) => (S.ans[i] && S.ans[i].ok) ? null : 'Q' + (i + 1)).filter(Boolean) });
+  renderReview($('rv'), missed, '🎉 A flawless masterpiece — no mistakes to review!');
+}
+function home() { clearInterval(tick); Sound.stopBgm(); show('welcome'); }
+
+$('btnStart').onclick = () => { S.name = $('stName').value.trim(); S.cls = $('stClass').value.trim(); startGame(); };
+$('btnAgain').onclick = startGame; $('btnHome').onclick = $('btnHome2').onclick = $('brand').onclick = home;
+$('btnPrev').onclick = () => go(S.cur - 1); $('btnSkip').onclick = skipOrNext; $('btnSubmit').onclick = submit;
+$('btnAudio').onclick = () => { if (Sound.timer) Sound.stopBgm(); else { Sound.muted = false; Sound.startBgm('calm'); } $('btnAudio').textContent = Sound.timer ? '🔊 Music: On' : '🔇 Music: Off'; };
+$('p5050').onclick = () => { if (S.p5050 <= 0 || S.ans[S.cur]) return; S.p5050--; const ci = S.opts.findIndex(o => o.correct); S.elim[S.cur] = shuffle(S.opts.map((_, i) => i).filter(i => i !== ci)).slice(0, 2); S.elim[S.cur].forEach(i => { const b = $('opts').children[i]; b.classList.add('gone'); b.disabled = true; }); Sound.correct(); header(); };
+$('pTime').onclick = () => { if (S.pTime <= 0) return; S.pTime--; S.t += 120; setT(); Draft.save(S); Sound.correct(); toast('⏳ +2 minutes'); header(); };
+$('p2x').onclick = () => { if (S.p2x <= 0 || S.ans[S.cur]) return; S.p2x--; S.x2idx = S.cur; Sound.correct(); toast('2X points for this question'); header(); Draft.save(S); };
+window.addEventListener('keydown', (e) => {
+  if ($('game').classList.contains('hidden') || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase(), i = ['1', '2', '3', '4'].includes(k) ? +k - 1 : ['a', 'b', 'c', 'd'].indexOf(k);
+  if (i > -1 && S.opts && S.opts[i]) pick(i); else if (e.key === 'ArrowLeft') go(S.cur - 1); else if (e.key === 'ArrowRight') go(S.cur + 1);
+});
+initRules();
+initStatic();
+</script>
+</body>
+</html>

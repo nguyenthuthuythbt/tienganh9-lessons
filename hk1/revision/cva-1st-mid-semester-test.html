@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CVA - 1st Mid-Semester Test – Grade 9</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f172a; --panel:rgba(30,41,59,.88); --card:rgba(15,23,42,.7); --line:#334155;
+  --orange:#fb923c; --amber:#fbbf24; --rose:#fb7185; --cyan:#22d3ee; --green:#34d399;
+  --text:#f8fafc; --dim:#94a3b8;
+  --font:'Nunito',system-ui,sans-serif; --head:'Fredoka','Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+.head{font-family:var(--head)}
+.hidden{display:none!important}
+header{position:sticky;top:0;z-index:30;background:rgba(15,23,42,.93);border-bottom:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#f97316,#dc2626);display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.brand h1{font-family:var(--head);font-size:1.4rem;color:var(--orange);font-weight:700;line-height:1}.brand p{font-size:.75rem;color:var(--dim);font-weight:700}
+.hudbox{display:none;gap:10px}.hudbox.on{display:flex}
+.hc{text-align:center;padding:4px 12px;border-radius:12px;background:rgba(30,41,59,.9);border:1px solid var(--line)}.hc .l{font-size:.62rem;text-transform:uppercase;color:var(--dim);font-weight:800;display:block;letter-spacing:.8px}.hc .v{font-family:var(--head);font-size:1.1rem;font-weight:700}
+.hbtn{white-space:nowrap;padding:8px 14px;border-radius:12px;background:#1e293b;color:#e2e8f0;border:1px solid var(--line);font-weight:800;font-size:.85rem;cursor:pointer;font-family:var(--font)}.hbtn.home{background:rgba(76,5,25,.7);border-color:#9f1239;color:#fecdd3}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.glass{background:var(--panel);border:2px solid rgba(255,255,255,.1);border-radius:26px;backdrop-filter:blur(10px)}
+.home{width:100%;max-width:900px;padding:34px 28px;text-align:center;border-color:rgba(251,146,60,.35);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.pill{display:inline-block;padding:6px 16px;border-radius:30px;background:rgba(251,146,60,.18);border:1px solid rgba(251,146,60,.4);color:#fdba74;font-size:.78rem;font-weight:800;margin-bottom:12px;text-transform:uppercase}
+.home h2{font-family:var(--head);font-size:2.8rem;font-weight:700;background:linear-gradient(90deg,#fbbf24,#fb923c,#fb7185);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
+.home p.lead{color:#e2e8f0;font-size:1.1rem;line-height:1.6;max-width:680px;margin:0 auto 22px}
+.lv4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:22px}
+.lvc{background:var(--card);border:1px solid var(--line);border-left:4px solid;border-radius:16px;padding:12px 14px;text-align:left}
+.lvc .k{font-size:.65rem;text-transform:uppercase;color:var(--dim);font-weight:900;display:block}.lvc .n{font-family:var(--head);font-size:1.05rem;font-weight:700;display:block}.lvc .d{font-size:.8rem;color:#cbd5e1}
+.fg{max-width:420px;margin:0 auto 12px;text-align:left}.fg label{font-size:.8rem;font-weight:800;color:#fdba74;text-transform:uppercase;display:block;margin-bottom:4px}
+.fg input{width:100%;padding:12px 16px;background:#0b1224;border:2px solid var(--line);border-radius:12px;color:#fff;font-size:1.1rem;outline:none;font-family:var(--font);-webkit-user-select:text;user-select:text}.fg input:focus{border-color:var(--orange)}
+.go{margin-top:8px;padding:15px 40px;border-radius:18px;border:0;background:linear-gradient(90deg,#f97316,#f59e0b,#e11d48);color:#fff;font-family:var(--head);font-size:1.6rem;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(249,115,22,.3);transition:.2s}.go:hover{transform:translateY(-3px)}
+#view-game{width:100%;max-width:1000px;display:flex;flex-direction:column;gap:14px}
+.lvbar{padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.lvbadge{padding:4px 12px;border-radius:10px;background:rgba(251,146,60,.18);color:#fdba74;border:1px solid rgba(251,146,60,.4);font-size:.75rem;font-weight:900;text-transform:uppercase}
+.lvtitle{font-family:var(--head);font-size:1.2rem;font-weight:700;margin-left:10px}
+.prg{display:flex;gap:10px;align-items:center;min-width:240px}.prg span{font-size:.75rem;font-weight:800;color:#cbd5e1}
+.prg .t{flex:1;height:14px;background:#1e293b;border-radius:10px;overflow:hidden;border:1px solid var(--line);padding:2px}.prg .t>div{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#fbbf24,#34d399);transition:width .3s}
+.pws{display:flex;gap:8px}.pw{position:relative;padding:8px 10px;border-radius:12px;background:#1e293b;border:1px solid var(--line);font-size:1.25rem;cursor:pointer}.pw:disabled{opacity:.4;cursor:not-allowed}.pw:hover:not(:disabled){border-color:var(--orange)}
+.pw b{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--amber);color:#0f172a;font-size:.68rem;display:flex;align-items:center;justify-content:center}
+.scene{padding:18px;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative;overflow:hidden;gap:12px}
+.banner{width:100%;background:rgba(30,41,59,.95);border:1px solid var(--line);border-radius:16px;padding:10px 14px;text-align:center;color:#a5f3fc;font-weight:700;font-size:1rem}
+.fire{font-size:4.2rem;animation:flick .8s infinite ease-in-out;display:inline-block;transition:.5s}
+.fire.out{animation:none;filter:grayscale(1) opacity(.25);transform:scale(.6)}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-1deg);filter:drop-shadow(0 0 12px rgba(239,68,68,.7))}50%{transform:scale(1.1) rotate(2deg);filter:drop-shadow(0 0 22px rgba(245,158,11,.9))}}
+.qbox{width:100%;background:rgba(15,23,42,.92);border:2px solid rgba(251,146,60,.75);border-radius:20px;padding:20px 22px;text-align:center}
+.qbox .hz{font-size:.78rem;font-weight:900;text-transform:uppercase;color:#fb923c;letter-spacing:1px;margin-bottom:6px}
+.qbox .q{font-family:var(--head);font-size:clamp(1.5rem,3.4vw,2.8rem);font-weight:700;color:#fde68a;line-height:1.35}
+.qbox .q .blank{padding:2px 14px;border-radius:12px;background:rgba(249,115,22,.28);border:2px solid var(--amber);color:#fef08a;font-weight:700;text-decoration:underline;transition:.3s}
+.qbox .q .blank.fixed{background:rgba(16,185,129,.25);border-color:#34d399;color:#a7f3d0;text-decoration:none}
+.passage{width:100%;max-height:180px;overflow-y:auto;background:#0b1224;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;font-size:1.05rem;line-height:1.6;color:#e2e8f0;-webkit-user-select:text;user-select:text}
+.passage mark.pmk{background:var(--amber);color:#1c1400;font-weight:900;padding:1px 6px;border-radius:6px}
+.boss{width:100%;border:1px solid rgba(244,63,94,.5);border-radius:16px;padding:10px 14px;background:rgba(15,23,42,.9)}
+.boss .r{display:flex;justify-content:space-between;font-size:.85rem;font-weight:800;margin-bottom:4px;color:#fda4af}.boss .t{height:14px;border-radius:10px;background:#1e293b;overflow:hidden;border:1px solid var(--line)}.boss .t>div{height:100%;width:100%;background:linear-gradient(90deg,#f59e0b,#f43f5e,#dc2626);transition:width .4s}
+.floatfb{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;z-index:5}
+.floatfb div{font-family:var(--head);font-size:1.9rem;font-weight:700;animation:fl .9s ease-out forwards;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+@keyframes fl{0%{transform:translateY(0) scale(.9);opacity:1}100%{transform:translateY(-70px) scale(1.2);opacity:0}}
+.ctrl{padding:16px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.ctrl .cap{font-size:.75rem;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:#cbd5e1}.ctrl .cap small{color:var(--dim);font-weight:600;text-transform:none;letter-spacing:0}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;width:100%}
+.drop{display:flex;align-items:center;justify-content:center;gap:10px;min-height:78px;padding:12px;border-radius:18px;background:rgba(15,23,42,.7);border:2px solid #475569;color:#fff;font-family:var(--head);font-size:clamp(1.3rem,2.6vw,2.3rem);font-weight:700;cursor:pointer;transition:.15s;text-align:center;line-height:1.2}
+.drop:hover:not(:disabled){background:rgba(34,211,238,.2);border-color:#67e8f9;transform:translateY(-2px)}
+.drop:disabled{cursor:default}.drop.ok{background:rgba(16,185,129,.25);border-color:#34d399}.drop.no{background:rgba(244,63,94,.22);border-color:#fb7185}.drop.gone{opacity:.2}
+.drop i{font-style:normal;font-size:1.6rem}
+.fbk{width:100%;padding:12px 16px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:800;font-size:1.1rem}
+.fbk.ok{background:rgba(6,78,59,.7);border:2px solid #10b981;color:#a7f3d0}.fbk.no{background:rgba(76,5,25,.7);border:2px solid #f43f5e;color:#fecdd3}
+.fbk small{display:block;font-weight:600;font-size:.92rem;margin-top:3px}
+.nxt{padding:10px 24px;border-radius:12px;border:0;background:var(--cyan);color:#052e3a;font-weight:900;font-size:1rem;cursor:pointer;text-transform:uppercase;font-family:var(--font)}
+.res{width:100%;max-width:880px;padding:30px;text-align:center;border-color:rgba(52,211,153,.35)}
+.res .b{display:inline-block;padding:6px 16px;border-radius:30px;background:rgba(16,185,129,.18);color:#6ee7b7;border:1px solid rgba(16,185,129,.4);font-size:.78rem;font-weight:900;text-transform:uppercase;margin-bottom:10px}
+.res h2{font-family:var(--head);font-size:2.4rem;font-weight:700;background:linear-gradient(90deg,#34d399,#5eead4,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}.rb{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}.rb .l{font-size:.7rem;text-transform:uppercase;color:var(--dim);font-weight:900;display:block}.rb .v{font-family:var(--head);font-size:1.5rem;font-weight:700}
+.review{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;margin-bottom:18px}.review h3{font-family:var(--head);color:#fcd34d;font-size:1.15rem;margin-bottom:10px}
+#rv{max-height:260px;overflow-y:auto}.rv-item{background:rgba(30,41,59,.9);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:.95rem}
+.rv-q{font-weight:800}.rv-yours{color:#fb7185;font-size:.88rem}.rv-correct{color:#6ee7b7;font-weight:800;font-size:.9rem}.rv-note{color:#cbd5e1;font-style:italic;font-size:.85rem;margin-top:2px}.rv-perfect{color:#6ee7b7;font-weight:800;padding:10px;text-align:center}
+.ract{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.ract button{padding:13px 30px;border-radius:16px;border:0;font-family:var(--head);font-size:1.2rem;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(90deg,#10b981,#0d9488)}.ract .alt{background:#1e293b;border:1px solid var(--line);color:#e2e8f0}
+footer{text-align:center;padding:8px;font-size:.72rem;color:var(--dim);border-top:1px solid #1e293b;background:rgba(15,23,42,.6)}
+u{color:#fcd34d;font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;background:rgba(252,211,77,.16);border-radius:4px;padding:0 2px}
+.evd{background:#fde047;color:#1c1400;font-weight:800;padding:1px 5px;border-radius:6px;box-shadow:0 0 0 3px rgba(253,224,71,.35)}
+.tgt-word{color:#f472b6;font-weight:900;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+.navc{padding:12px 16px}.navh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;font-size:.82rem;color:#cbd5e1;font-weight:800;margin-bottom:8px}
+.lg{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin:0 4px 0 10px;border:2px solid #fb923c;background:rgba(251,146,60,.15)}.lg.done{background:#14b8a6;border-color:#5eead4}.lg.skip{border:2px dashed #fbbf24;background:transparent}
+.nvg{display:flex;flex-wrap:wrap;gap:6px}
+.nv{width:42px;height:50px;border-radius:12px;border:2px solid #fb923c;background:rgba(251,146,60,.14);color:#fed7aa;font-weight:800;font-size:.8rem;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:0}
+.nv::before{content:'🔥';font-size:1rem}.nv:hover{border-color:#fde68a}
+.nv.done{background:rgba(20,184,166,.28);border-color:#5eead4;color:#ccfbf1}.nv.done::before{content:'💧'}
+.nv.skip{border-style:dashed;border-color:#fbbf24;color:#fde68a}.nv.skip::before{content:'💨'}
+.nv.cur{box-shadow:0 0 0 3px #fff}
+.ctl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%}
+.ctl button{padding:11px 24px;border-radius:12px;font-weight:900;font-size:1rem;cursor:pointer;font-family:var(--font);border:0;text-transform:uppercase}
+.ctl .prev{background:#1e293b;color:#e2e8f0;border:1px solid var(--line)}.ctl .prev:disabled{opacity:.4}.ctl .nxt{background:var(--cyan);color:#052e3a}
+.pw.sub{width:auto;font-size:.8rem;font-weight:900;border-color:#9f1239;color:#fecdd3}.pw.pulse{animation:pls 1s infinite alternate}@keyframes pls{to{box-shadow:0 0 14px #fb7185}}
+.notice{display:flex;justify-content:center;width:100%;background:rgba(0,0,0,.25);border-radius:14px;padding:10px}
+.rulesb{background:rgba(15,23,42,.7);border:1px dashed rgba(251,146,60,.6);border-radius:14px;padding:12px 16px;margin:0 auto 16px;max-width:680px;color:#fed7aa;font-size:.92rem;line-height:1.5;text-align:left}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.97);border:1px solid var(--orange);color:#fdba74;padding:10px 22px;border-radius:30px;font-weight:800;z-index:99;display:none}
+.hc .v.low{color:#ef4444}
+@media(max-width:680px){.hudbox.on{flex-wrap:wrap;justify-content:center;max-width:100%;gap:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">🚒</div><div><h1 id="gTitle"></h1><p id="gSub"></p></div></div>
+  <div class="hudbox" id="hud">
+    <div class="hc"><span class="l">Level</span><span class="v" id="hLv" style="color:var(--amber)"></span></div>
+    <div class="hc"><span class="l">Score</span><span class="v" id="hSc" style="color:var(--green)">0</span></div>
+    <div class="hc"><span class="l">Combo</span><span class="v" id="hCb" style="color:var(--cyan)">x0</span></div>
+    <div class="hc"><span class="l">Answered</span><span class="v" id="hAn"></span></div>
+    <div class="hc"><span class="l">Time left</span><span class="v" id="hTm" style="color:var(--rose)"></span></div>
+  </div>
+  <div style="display:flex;gap:8px"><button class="hbtn" id="btnAudio">🔊 SOUND: ON</button><button class="hbtn home" id="btnHome">🏠 HOME</button></div>
+</header>
+<main>
+<section id="view-home" class="glass home">
+  <div class="pill" id="hPill"></div>
+  <h2 id="hTitle"></h2>
+  <p class="lead" id="hLead"></p>
+  <div class="lv4" id="lvCards"></div>
+  <div class="rulesb" id="rules"></div>
+  <div id="infoBox"><input type="hidden" id="stName"><input type="hidden" id="stClass"></div>
+  <button class="go" id="btnStart">🚀 START RESCUE MISSION</button>
+</section>
+
+<section id="view-game" class="hidden">
+  <div class="glass lvbar">
+    <div style="display:flex;align-items:center;flex-wrap:wrap"><span class="lvbadge" id="lvBadge"></span><h2 class="lvtitle" id="lvTitle"></h2></div>
+    <div class="prg"><span>EXTINGUISHED:</span><div class="t"><div id="pbar"></div></div><span id="ptxt" style="color:var(--amber)"></span></div>
+    <div class="pws">
+      <button class="pw" id="pw5050" title="Foam splash: removes 2 wrong answers">🧯<b id="n5050">1</b></button>
+      <button class="pw" id="pwTime" title="+2 minutes">⏳<b id="nTime">1</b></button>
+      <button class="pw" id="pw2x" title="2X points">⚡<b id="n2x">1</b></button>
+      <button class="pw sub" id="btnSubmit">📤 Submit (Nộp bài)</button>
+    </div>
+  </div>
+  <div class="glass navc"><div class="navh"><span>🗺️ Fire map – go to any fire, any time</span><span><i class="lg done"></i>Extinguished (locked)<i class="lg skip"></i>Skipped<i class="lg"></i>Burning</span></div><div class="nvg" id="nav"></div></div>
+  <div class="glass scene">
+    <div class="banner" id="banner">🎯 Click a water jet — or drag it onto the fire — to put it out!</div>
+    <div class="floatfb" id="floatfb"></div>
+    <div style="text-align:center;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;flex:1;justify-content:center" id="target">
+      <span class="fire" id="fire">🔥</span>
+      <div class="notice hidden" id="notice"></div>
+      <div class="passage hidden" id="passage"></div>
+      <div class="qbox" id="qbox"><div class="hz" id="hz"></div><div class="q" id="qtext"></div></div>
+    </div>
+    <div class="fbk hidden" id="fbk"><span id="fbt"></span></div>
+    <div class="ctl"><button class="prev" id="btnPrev">◀ Previous</button><button class="nxt" id="btnSkip">Skip ↷</button></div>
+  </div>
+  <div class="glass ctrl"><div class="cap">💧 Water Nozzle Controls <small>(click a jet or drag it onto the fire)</small></div><div class="ans" id="ans"></div></div>
+</section>
+
+<section id="view-result" class="glass res hidden">
+  <div class="b">🏆 RESCUE MISSION ACCOMPLISHED</div>
+  <h2 id="rTitle">FIREFIGHTING MISSION REPORT</h2>
+  <p id="rWho" style="color:#cbd5e1"></p>
+  <div class="rg">
+    <div class="rb"><span class="l">🎯 Correct</span><span class="v" style="color:var(--green)" id="rCor"></span></div>
+    <div class="rb"><span class="l">💨 Not answered</span><span class="v" style="color:#94a3b8" id="rUn"></span></div>
+    <div class="rb"><span class="l">🔥 Max Combo</span><span class="v" style="color:var(--cyan)" id="rCb"></span></div>
+    <div class="rb"><span class="l">⭐ Total Score</span><span class="v" style="color:var(--amber)" id="rSc"></span></div>
+    <div class="rb"><span class="l">📈 Accuracy</span><span class="v" style="color:#a78bfa" id="rAc"></span></div>
+    <div class="rb"><span class="l">⏱️ Time</span><span class="v" style="color:var(--rose)" id="rTm"></span></div>
+  </div>
+  <div class="review"><h3>📖 KIẾN THỨC CẦN ÔN LẠI (Knowledge to Review)</h3><div id="rv"></div></div>
+  <div class="ract"><button id="btnAgain">🔄 REPLAY MISSION</button><button class="alt" id="btnHome2">🏠 HOME</button></div>
+</section>
+</main>
+<footer id="foot"></footer>
+
+<script type="application/json" id="game-data">{"meta": {"school": "CVA", "grade": 9, "gradeLabel": "Grade 9", "term": "GKI", "totalMinutes": 60, "levels": [{"id": 1, "name": "Level 1: Sounds & Stress & Grammar", "desc": "Questions 1-12"}, {"id": 2, "name": "Level 2: Notice & Text Order & Cloze", "desc": "Questions 13-24"}, {"id": 3, "name": "Level 3: Rewriting & Sentence Building & Signs", "desc": "Questions 25-30"}, {"id": 4, "name": "Level 4: BOSS – Reading & Missing Phrases", "desc": "Questions 31-40", "boss": true}], "lead": "CVA - 1st Mid-Semester Test – 40 questions in 60 minutes. Do the questions in any order, skip and come back!", "schoolCode": "CVA", "title": "CVA - 1st Mid-Semester Test – Grade 9", "pageTitle": "CVA - 1st Mid-Semester Test – Grade 9", "subtitle": "CVA - 1st Mid-Semester Test • Grade 9", "badge": "CVA - 1ST MID-SEMESTER TEST • GRADE 9", "reportName": "CVA - 1st Mid-Semester Test", "revision": false, "duel": "race", "shuffleOptions": true}, "questions": [{"level": 1, "tag": "PRONUNCIATION", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "question": "Question 1.", "options": ["<u>h<\/u>oliday", "<u>h<\/u>onest", "some<u>h<\/u>ow", "<u>h<\/u>ungry"], "correct": 1, "explanation": "honest có h câm; holiday, somehow, hungry đọc /h/."}, {"level": 1, "tag": "PRONUNCIATION", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "question": "Question 2.", "options": ["<u>ou<\/u>tskirt", "m<u>ou<\/u>th", "b<u>ou<\/u>nce", "c<u>ou<\/u>ntry"], "correct": 3, "explanation": "country đọc /ʌ/; outskirt, mouth, bounce đọc /aʊ/."}, {"level": 1, "tag": "WORD STRESS", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "question": "Question 3.", "options": ["drawback", "football", "compete", "pavement"], "correct": 2, "explanation": "compete nhấn âm 2; drawback, football, pavement nhấn âm 1."}, {"level": 1, "tag": "WORD STRESS", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "question": "Question 4.", "options": ["opinion", "physical", "counsellor", "regular"], "correct": 0, "explanation": "opinion nhấn âm 2; physical, counsellor, regular nhấn âm 1."}, {"level": 1, "tag": "GRAMMAR & VOCABULARY", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 5. Safety should always be the top _____ when conducting any experimental research.", "options": ["priority", "event", "thing", "reason"], "correct": 0, "explanation": "top priority: ưu tiên hàng đầu."}, {"level": 1, "tag": "GRAMMAR & VOCABULARY", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 6. Her instructions are not clear enough. Do you understand _____ to do?", "options": ["why", "what", "who", "where"], "correct": 1, "explanation": "understand what to do: hiểu phải làm gì."}, {"level": 1, "tag": "GRAMMAR & VOCABULARY", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 7. The older she gets, _____ she becomes.", "options": ["more confident", "the confident", "the more confident", "the more confidence"], "correct": 2, "explanation": "The + so sánh hơn..., the + so sánh hơn: the more confident."}, {"level": 1, "tag": "GRAMMAR & VOCABULARY", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 8. If they spend more time reading materials, they _____ understand the topic more.", "options": ["would", "will", "had", "did"], "correct": 1, "explanation": "Câu điều kiện loại 1: If + hiện tại, S + will + V."}, {"level": 1, "tag": "GRAMMAR & VOCABULARY", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 9. When I _____ a classic movie, it transported me back in time.", "options": ["was watching", "were watching", "am watching", "watch"], "correct": 0, "explanation": "Chủ ngữ I, quá khứ tiếp diễn: was watching."}, {"level": 1, "tag": "GRAMMAR & VOCABULARY", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 10. The _____ patrolled the streets to ensure the safety and security of the neighbourhood.", "options": ["firefighter", "delivery person", "electrician", "police officer"], "correct": 3, "explanation": "police officer: cảnh sát tuần tra giữ an ninh."}, {"level": 1, "tag": "GRAMMAR & VOCABULARY", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 11. Alan and Eva are talking about plans for Alan’s birthday party. <br><br>Eva: Do you need help setting up for the party? - Alan: _____", "options": ["It’s alright. I’ll set up for the party later.", "I’m so glad you like the party. Come here", "Yes, please! I need some help with the decoration.", "Not at all. Follow me and I’ll show you."], "correct": 2, "explanation": "Nhận lời giúp đỡ: Yes, please! I need some help..."}, {"level": 1, "tag": "GRAMMAR & VOCABULARY", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 12. The research team plans to _____ a series of experiments to validate their hypothesis.", "options": ["carry out", "carry on", "get out", "do with"], "correct": 0, "explanation": "carry out experiments: tiến hành thí nghiệm."}, {"level": 2, "tag": "CLOZE – NOTICE", "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.", "question": "Question 13. Choose the best option for blank (13).", "options": ["into", "over", "in", "on"], "correct": 2, "explanation": "stay in your room: ở trong phòng.", "passage": "STAYING HEALTHY WHILE TRAVELING\n1. Stay (13) _____ your hotel room if you feel unwell.\n2. Always drink (14) _____ bottled water to avoid getting sick.\n3. (15) _____ to your body’s needs, and get enough rest during your trip.\n4. If you require medical assistance, (16) _____ a doctor immediately.", "highlight": "(13)"}, {"level": 2, "tag": "CLOZE – NOTICE", "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.", "question": "Question 14. Choose the best option for blank (14).", "options": ["x (no article)", "a", "an", "the"], "correct": 0, "explanation": "bottled water không đếm được, nói chung: không mạo từ.", "passage": "STAYING HEALTHY WHILE TRAVELING\n1. Stay (13) _____ your hotel room if you feel unwell.\n2. Always drink (14) _____ bottled water to avoid getting sick.\n3. (15) _____ to your body’s needs, and get enough rest during your trip.\n4. If you require medical assistance, (16) _____ a doctor immediately.", "highlight": "(14)"}, {"level": 2, "tag": "CLOZE – NOTICE", "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.", "question": "Question 15. Choose the best option for blank (15).", "options": ["Look", "Watch", "Refer", "Listen"], "correct": 3, "explanation": "listen to your body: lắng nghe cơ thể.", "passage": "STAYING HEALTHY WHILE TRAVELING\n1. Stay (13) _____ your hotel room if you feel unwell.\n2. Always drink (14) _____ bottled water to avoid getting sick.\n3. (15) _____ to your body’s needs, and get enough rest during your trip.\n4. If you require medical assistance, (16) _____ a doctor immediately.", "highlight": "(15)"}, {"level": 2, "tag": "CLOZE – NOTICE", "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.", "question": "Question 16. Choose the best option for blank (16).", "options": ["contacted", "contacting", "contact", "contacts"], "correct": 2, "explanation": "Câu mệnh lệnh: contact a doctor.", "passage": "STAYING HEALTHY WHILE TRAVELING\n1. Stay (13) _____ your hotel room if you feel unwell.\n2. Always drink (14) _____ bottled water to avoid getting sick.\n3. (15) _____ to your body’s needs, and get enough rest during your trip.\n4. If you require medical assistance, (16) _____ a doctor immediately.", "highlight": "(16)"}, {"level": 2, "tag": "TEXT ORDER", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.", "question": "Question 17. Put the sentences (a-c) in the correct order, then fill in the blank to make a logical text.<br><br>Once upon a time in a small town, there was a community helper named Sam. Sam was a firefighter, and his job was to take care of the town’s safety. Every day, he would come back to the fire station, ready to respond to any emergency. _____.<br><br>a. Sam and his team quickly rushed to the scene.<br><br>b. They wore their protective gear and used their firefighting equipment to put out the fire.<br><br>c. One sunny afternoon, a fire broke out in a house near the town center.", "options": ["b – c – a", "a – c – b", "c – b – a", "c – a – b"], "correct": 3, "explanation": "c (một chiều có cháy) → a (Sam và đội lao tới) → b (mặc đồ bảo hộ, dập lửa)."}, {"level": 2, "tag": "ENDING SENTENCE", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.", "question": "Question 18. Choose the sentence that can end the text (in Question 17) most appropriately.", "options": ["People knew they could rely on him in times of need.", "Thanks to their swift action, everyone in the house was safe.", "On a different occasion, Sam’s neighbour had an electrical issue in their home.", "Being a helpful person, Sam offered his assisstance."], "correct": 1, "explanation": "Kết truyện: nhờ hành động nhanh, mọi người an toàn."}, {"level": 2, "tag": "CLOZE PASSAGE", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.", "question": "Question 19. Choose the best option for blank (19).", "options": ["my favorite’s", "mine favorite", "my favorite", "favorite of me"], "correct": 2, "explanation": "my favorite: (sách) yêu thích của tôi.", "passage": "Hey Hao,\nIt was nice to hear from you. I’m great, thanks. My new school is amazing. Of course I can give you some ideas to improve your English.\nFirst, you can read some books in English. You should check out the Benny’s Life books. They are (19) _____ . You can underline the words you don’t know and write them in a notebook. I think you should also write them in Vietnamese.\nSecond, you can search for worksheets for the topics you’re studying. You can do the activities and (20) _____ your answer with your friends or sister. Sometimes, if they’re (21) _____ difficult, remember to check the level of them and (22) _____ you find the right level. This will help you improve.\n(23) _____, you can watch TV shows in English. You can listen to the actors speak and then try to copy what they say. It can be quite difficult, but you can turn the subtitles on to help you. It will really improve your pronunciation. It might also help you learn some new words and phrases, too.\nI (24) _____ some of these ideas will help you. I’ll try and think of some more ideas and let you know.\nSpeak soon,\nJames", "highlight": "(19)"}, {"level": 2, "tag": "CLOZE PASSAGE", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.", "question": "Question 20. Choose the best option for blank (20).", "options": ["double checks", "double checking", "check double", "double-check"], "correct": 3, "explanation": "can do ... and double-check: động từ nguyên thể sau can.", "passage": "Hey Hao,\nIt was nice to hear from you. I’m great, thanks. My new school is amazing. Of course I can give you some ideas to improve your English.\nFirst, you can read some books in English. You should check out the Benny’s Life books. They are (19) _____ . You can underline the words you don’t know and write them in a notebook. I think you should also write them in Vietnamese.\nSecond, you can search for worksheets for the topics you’re studying. You can do the activities and (20) _____ your answer with your friends or sister. Sometimes, if they’re (21) _____ difficult, remember to check the level of them and (22) _____ you find the right level. This will help you improve.\n(23) _____, you can watch TV shows in English. You can listen to the actors speak and then try to copy what they say. It can be quite difficult, but you can turn the subtitles on to help you. It will really improve your pronunciation. It might also help you learn some new words and phrases, too.\nI (24) _____ some of these ideas will help you. I’ll try and think of some more ideas and let you know.\nSpeak soon,\nJames", "highlight": "(20)"}, {"level": 2, "tag": "CLOZE PASSAGE", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.", "question": "Question 21. Choose the best option for blank (21).", "options": ["too", "so", "such", "enough"], "correct": 0, "explanation": "too difficult: quá khó.", "passage": "Hey Hao,\nIt was nice to hear from you. I’m great, thanks. My new school is amazing. Of course I can give you some ideas to improve your English.\nFirst, you can read some books in English. You should check out the Benny’s Life books. They are (19) _____ . You can underline the words you don’t know and write them in a notebook. I think you should also write them in Vietnamese.\nSecond, you can search for worksheets for the topics you’re studying. You can do the activities and (20) _____ your answer with your friends or sister. Sometimes, if they’re (21) _____ difficult, remember to check the level of them and (22) _____ you find the right level. This will help you improve.\n(23) _____, you can watch TV shows in English. You can listen to the actors speak and then try to copy what they say. It can be quite difficult, but you can turn the subtitles on to help you. It will really improve your pronunciation. It might also help you learn some new words and phrases, too.\nI (24) _____ some of these ideas will help you. I’ll try and think of some more ideas and let you know.\nSpeak soon,\nJames", "highlight": "(21)"}, {"level": 2, "tag": "CLOZE PASSAGE", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.", "question": "Question 22. Choose the best option for blank (22).", "options": ["make possible", "make sure", "make up", "make over"], "correct": 1, "explanation": "make sure: đảm bảo.", "passage": "Hey Hao,\nIt was nice to hear from you. I’m great, thanks. My new school is amazing. Of course I can give you some ideas to improve your English.\nFirst, you can read some books in English. You should check out the Benny’s Life books. They are (19) _____ . You can underline the words you don’t know and write them in a notebook. I think you should also write them in Vietnamese.\nSecond, you can search for worksheets for the topics you’re studying. You can do the activities and (20) _____ your answer with your friends or sister. Sometimes, if they’re (21) _____ difficult, remember to check the level of them and (22) _____ you find the right level. This will help you improve.\n(23) _____, you can watch TV shows in English. You can listen to the actors speak and then try to copy what they say. It can be quite difficult, but you can turn the subtitles on to help you. It will really improve your pronunciation. It might also help you learn some new words and phrases, too.\nI (24) _____ some of these ideas will help you. I’ll try and think of some more ideas and let you know.\nSpeak soon,\nJames", "highlight": "(22)"}, {"level": 2, "tag": "CLOZE PASSAGE", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.", "question": "Question 23. Choose the best option for blank (23).", "options": ["Because", "Finally", "Conclusion", "However"], "correct": 1, "explanation": "First, Second, Finally: ý cuối cùng.", "passage": "Hey Hao,\nIt was nice to hear from you. I’m great, thanks. My new school is amazing. Of course I can give you some ideas to improve your English.\nFirst, you can read some books in English. You should check out the Benny’s Life books. They are (19) _____ . You can underline the words you don’t know and write them in a notebook. I think you should also write them in Vietnamese.\nSecond, you can search for worksheets for the topics you’re studying. You can do the activities and (20) _____ your answer with your friends or sister. Sometimes, if they’re (21) _____ difficult, remember to check the level of them and (22) _____ you find the right level. This will help you improve.\n(23) _____, you can watch TV shows in English. You can listen to the actors speak and then try to copy what they say. It can be quite difficult, but you can turn the subtitles on to help you. It will really improve your pronunciation. It might also help you learn some new words and phrases, too.\nI (24) _____ some of these ideas will help you. I’ll try and think of some more ideas and let you know.\nSpeak soon,\nJames", "highlight": "(23)"}, {"level": 2, "tag": "CLOZE PASSAGE", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blank.", "question": "Question 24. Choose the best option for blank (24).", "options": ["really hope", "hope really", "really wish", "wish that"], "correct": 0, "explanation": "I really hope + mệnh đề: tôi thật sự hy vọng.", "passage": "Hey Hao,\nIt was nice to hear from you. I’m great, thanks. My new school is amazing. Of course I can give you some ideas to improve your English.\nFirst, you can read some books in English. You should check out the Benny’s Life books. They are (19) _____ . You can underline the words you don’t know and write them in a notebook. I think you should also write them in Vietnamese.\nSecond, you can search for worksheets for the topics you’re studying. You can do the activities and (20) _____ your answer with your friends or sister. Sometimes, if they’re (21) _____ difficult, remember to check the level of them and (22) _____ you find the right level. This will help you improve.\n(23) _____, you can watch TV shows in English. You can listen to the actors speak and then try to copy what they say. It can be quite difficult, but you can turn the subtitles on to help you. It will really improve your pronunciation. It might also help you learn some new words and phrases, too.\nI (24) _____ some of these ideas will help you. I’ll try and think of some more ideas and let you know.\nSpeak soon,\nJames", "highlight": "(24)"}, {"level": 3, "tag": "CLOSEST MEANING", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "question": "Question 25. Eating too many cakes may make you put on more weight.", "options": ["If you eat too many cakes, you may put on weight.", "Unless you eat too many cakes, you may put on more weight.", "Despite eating too many cakes, you don’t put on weight.", "You may put on more weight if you don’t eat many cakes."], "correct": 0, "explanation": "Ăn nhiều bánh có thể làm tăng cân = If you eat too many cakes, you may put on weight."}, {"level": 3, "tag": "CLOSEST MEANING", "instruction": "Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "question": "Question 26. Kate decided not to do the homework and watched the TV night programme.", "options": ["Kate watched the TV night programme because she didn’t have any homework.", "Kate watched the TV night programme instead of doing her homework.", "Kate was too lazy to do her homework.", "Kate watched the TV night programme after doing her homework."], "correct": 1, "explanation": "Quyết định không làm bài mà xem TV = xem TV thay vì làm bài."}, {"level": 3, "tag": "SENTENCE BUILDING", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "question": "Question 27. Let / find out / answer / that question / by / do some research.", "options": ["Let find out the answer that question by doing some research.", "Let’s find out answer to that question by doing some research.", "Let find out the answer to that question by do some research.", "Let’s find out the answer to that question by doing some research."], "correct": 3, "explanation": "Let's + V; the answer to the question; by + V-ing."}, {"level": 3, "tag": "SENTENCE BUILDING", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "question": "Question 28. To reduce / expense / need / cut down / unnecessary purchases.", "options": ["To reduce expenses, we need to cut down unnecessary purchases.", "To reduce expenses, need cut down unnecessary purchases.", "To reduce expenses, we need to cut down on unnecessary purchases.", "To reduce expense, need to cut down on unnecessary purchases."], "correct": 2, "explanation": "cut down on sth: cắt giảm; cần chủ ngữ we."}, {"level": 3, "tag": "SIGNS & NOTICES", "instruction": "Read the following sign or notice and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 29. What does the sign say?", "options": ["You must look after your cameras in this area.", "Cameras can only be used for security purposes.", "Cameras can be used in this area.", "This area is supervised by camera."], "correct": 3, "explanation": "Biển CCTV: khu vực có camera giám sát.", "notice": "<div style='text-align:center'><svg width='200' height='200' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='#1d4ed8' stroke='#fff' stroke-width='4'/><text x='50' y='64' text-anchor='middle' font-size='42'>📹<\/text><\/svg><div style='font:800 1.35rem Arial,sans-serif;color:#fff;background:#1d4ed8;display:inline-block;padding:.25em .8em;border-radius:10px;margin-top:.3em'>CCTV IN OPERATION<\/div><div style='font:600 1.05rem Arial,sans-serif;color:#1b2a4a;background:#fff;display:inline-block;padding:.2em .6em;border-radius:8px;margin-top:.3em'>This area is watched by security cameras<\/div><\/div>"}, {"level": 3, "tag": "SIGNS & NOTICES", "instruction": "Read the following sign or notice and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "question": "Question 30. What does the notice say?", "options": ["10% discount on all clothes", "Summer dresses and T-shirts are free here.", "Free T-shirt with every purchase", "10% discount on summer dresses and T-shirts."], "correct": 3, "explanation": "Thông báo giảm 10% cho váy mùa hè và áo phông.", "notice": "<div style='background:#fffbe6;color:#1b2a4a;border:5px solid #d62828;border-radius:16px;padding:16px 22px;text-align:center;max-width:480px;margin:auto;font-family:Arial,sans-serif'><div style='font-size:1.5rem;font-weight:800;letter-spacing:.03em;margin-bottom:.35em'>SUMMER SALE<\/div><div style='font-size:1.15rem;font-weight:600;margin:.25em 0'>10% OFF<\/div><div style='font-size:1.15rem;font-weight:600;margin:.25em 0'>all summer dresses and T-shirts<\/div><div style='font-size:1.15rem;font-weight:600;margin:.25em 0'>(other clothes: normal price)<\/div><\/div>"}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the questions below.", "question": "Question 31. What is the main idea of the reading passage?", "options": ["The importance of setting long-term goals over short-term ones.", "Setting realistic, step-by-step goals for long-term success and motivation.", "The role of genetics in achieving fitness goals.", "Choosing the best diet for quick weight loss."], "correct": 1, "explanation": "Bài nói về đặt mục tiêu thực tế, từng bước nhỏ.", "passage": "Goal setting is a crucial process that involves careful consideration of what you want to accomplish and requires persistent effort to make it a reality. Establishing goals gives you a target to strive for and helps to keep you motivated throughout the process. Goals also provide you with a focus and a way to measure your progress and accomplishments.\nIn the pursuit of a healthy lifestyle, setting realistic goals is the key to success. However, it is important to be realistic with yourself when setting these goals. If you want to quit smoking, lose a significant amount of weight, or run a marathon, it is unlikely to happen overnight, or even in a few months or a year.\nNot reaching those goals might be discouraging and lead to giving up altogether. To avoid feeling overwhelmed, it is advisable to start small and concentrate on one goal at a time. If you want to lose weight, make small and achievable goals. For example, you can start by working out at least three times a week or adding more vegetables to your meals when you want seconds.\nBy keeping a journal or using a tracking app on your phone, you can monitor your progress and ensure that you stay on track. Once these small goals become part of your routine, you can gradually add new goals, such as limiting eating out to twice a week or incorporating weightlifting into your exercise routine. These small goals are easier to achieve and will eventually lead to meeting your main goal.", "evidence": ["setting realistic goals is the key to success", "it is advisable to start small and concentrate on one goal at a time"]}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the questions below.", "question": "Question 32. What is one important thing to keep in mind when setting goals for a new healthy lifestyle?", "options": ["Making sure to set as many large goals as possible.", "Focusing on one small goal at a time to avoid overwhelming yourself.", "Ignoring small goals and only focusing on large ones.", "Setting many large goals at once and making them more challenging."], "correct": 1, "explanation": "Nên tập trung một mục tiêu nhỏ mỗi lần để không bị quá tải.", "passage": "Goal setting is a crucial process that involves careful consideration of what you want to accomplish and requires persistent effort to make it a reality. Establishing goals gives you a target to strive for and helps to keep you motivated throughout the process. Goals also provide you with a focus and a way to measure your progress and accomplishments.\nIn the pursuit of a healthy lifestyle, setting realistic goals is the key to success. However, it is important to be realistic with yourself when setting these goals. If you want to quit smoking, lose a significant amount of weight, or run a marathon, it is unlikely to happen overnight, or even in a few months or a year.\nNot reaching those goals might be discouraging and lead to giving up altogether. To avoid feeling overwhelmed, it is advisable to start small and concentrate on one goal at a time. If you want to lose weight, make small and achievable goals. For example, you can start by working out at least three times a week or adding more vegetables to your meals when you want seconds.\nBy keeping a journal or using a tracking app on your phone, you can monitor your progress and ensure that you stay on track. Once these small goals become part of your routine, you can gradually add new goals, such as limiting eating out to twice a week or incorporating weightlifting into your exercise routine. These small goals are easier to achieve and will eventually lead to meeting your main goal.", "evidence": ["it is advisable to start small and concentrate on one goal at a time"]}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the questions below.", "question": "Question 33. The word <span class=\"tgt-word\">seconds<\/span> mostly means _____.", "options": ["food that is sold at a lower price than usual because it is not good", "a second amount of the food that you need to eat to lose weight", "only half of the amount of the food that you need to eat every day", "another serving of food, after you have eaten your first serving"], "correct": 3, "explanation": "want seconds: muốn thêm suất ăn thứ hai.", "passage": "Goal setting is a crucial process that involves careful consideration of what you want to accomplish and requires persistent effort to make it a reality. Establishing goals gives you a target to strive for and helps to keep you motivated throughout the process. Goals also provide you with a focus and a way to measure your progress and accomplishments.\nIn the pursuit of a healthy lifestyle, setting realistic goals is the key to success. However, it is important to be realistic with yourself when setting these goals. If you want to quit smoking, lose a significant amount of weight, or run a marathon, it is unlikely to happen overnight, or even in a few months or a year.\nNot reaching those goals might be discouraging and lead to giving up altogether. To avoid feeling overwhelmed, it is advisable to start small and concentrate on one goal at a time. If you want to lose weight, make small and achievable goals. For example, you can start by working out at least three times a week or adding more vegetables to your meals when you want seconds.\nBy keeping a journal or using a tracking app on your phone, you can monitor your progress and ensure that you stay on track. Once these small goals become part of your routine, you can gradually add new goals, such as limiting eating out to twice a week or incorporating weightlifting into your exercise routine. These small goals are easier to achieve and will eventually lead to meeting your main goal.", "evidence": ["adding more vegetables to your meals when you want seconds"], "target": "seconds"}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the questions below.", "question": "Question 34. What is an example of a small goal you could set when trying to lose weight?", "options": ["Losing a large amount of weight in a month.", "Working out every day.", "Adding more vegetables to your plate.", "Being able to run a marathon in fifteen days."], "correct": 2, "explanation": "Ví dụ mục tiêu nhỏ: thêm rau vào bữa ăn.", "passage": "Goal setting is a crucial process that involves careful consideration of what you want to accomplish and requires persistent effort to make it a reality. Establishing goals gives you a target to strive for and helps to keep you motivated throughout the process. Goals also provide you with a focus and a way to measure your progress and accomplishments.\nIn the pursuit of a healthy lifestyle, setting realistic goals is the key to success. However, it is important to be realistic with yourself when setting these goals. If you want to quit smoking, lose a significant amount of weight, or run a marathon, it is unlikely to happen overnight, or even in a few months or a year.\nNot reaching those goals might be discouraging and lead to giving up altogether. To avoid feeling overwhelmed, it is advisable to start small and concentrate on one goal at a time. If you want to lose weight, make small and achievable goals. For example, you can start by working out at least three times a week or adding more vegetables to your meals when you want seconds.\nBy keeping a journal or using a tracking app on your phone, you can monitor your progress and ensure that you stay on track. Once these small goals become part of your routine, you can gradually add new goals, such as limiting eating out to twice a week or incorporating weightlifting into your exercise routine. These small goals are easier to achieve and will eventually lead to meeting your main goal.", "evidence": ["adding more vegetables to your meals"]}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the questions below.", "question": "Question 35. The word <span class=\"tgt-word\">monitor<\/span> is OPPOSITE in meaning to _____.", "options": ["observe", "ignore", "check", "watch"], "correct": 1, "explanation": "monitor (theo dõi) trái nghĩa ignore (phớt lờ).", "passage": "Goal setting is a crucial process that involves careful consideration of what you want to accomplish and requires persistent effort to make it a reality. Establishing goals gives you a target to strive for and helps to keep you motivated throughout the process. Goals also provide you with a focus and a way to measure your progress and accomplishments.\nIn the pursuit of a healthy lifestyle, setting realistic goals is the key to success. However, it is important to be realistic with yourself when setting these goals. If you want to quit smoking, lose a significant amount of weight, or run a marathon, it is unlikely to happen overnight, or even in a few months or a year.\nNot reaching those goals might be discouraging and lead to giving up altogether. To avoid feeling overwhelmed, it is advisable to start small and concentrate on one goal at a time. If you want to lose weight, make small and achievable goals. For example, you can start by working out at least three times a week or adding more vegetables to your meals when you want seconds.\nBy keeping a journal or using a tracking app on your phone, you can monitor your progress and ensure that you stay on track. Once these small goals become part of your routine, you can gradually add new goals, such as limiting eating out to twice a week or incorporating weightlifting into your exercise routine. These small goals are easier to achieve and will eventually lead to meeting your main goal.", "evidence": ["you can monitor your progress and ensure that you stay on track"], "target": "monitor"}, {"level": 4, "tag": "READING COMPREHENSION", "instruction": "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the questions below.", "question": "Question 36. Which of the following is NOT mentioned in the text as a strategy for achieving goals?", "options": ["Starting with small, achievable goals", "Using a tracking app to monitor progress", "Seeking advice from a fitness coach", "Gradually adding new goals after forming habits"], "correct": 2, "explanation": "Bài không nhắc hỏi ý kiến huấn luyện viên.", "passage": "Goal setting is a crucial process that involves careful consideration of what you want to accomplish and requires persistent effort to make it a reality. Establishing goals gives you a target to strive for and helps to keep you motivated throughout the process. Goals also provide you with a focus and a way to measure your progress and accomplishments.\nIn the pursuit of a healthy lifestyle, setting realistic goals is the key to success. However, it is important to be realistic with yourself when setting these goals. If you want to quit smoking, lose a significant amount of weight, or run a marathon, it is unlikely to happen overnight, or even in a few months or a year.\nNot reaching those goals might be discouraging and lead to giving up altogether. To avoid feeling overwhelmed, it is advisable to start small and concentrate on one goal at a time. If you want to lose weight, make small and achievable goals. For example, you can start by working out at least three times a week or adding more vegetables to your meals when you want seconds.\nBy keeping a journal or using a tracking app on your phone, you can monitor your progress and ensure that you stay on track. Once these small goals become part of your routine, you can gradually add new goals, such as limiting eating out to twice a week or incorporating weightlifting into your exercise routine. These small goals are easier to achieve and will eventually lead to meeting your main goal.", "evidence": ["it is advisable to start small and concentrate on one goal at a time", "By keeping a journal or using a tracking app on your phone, you can monitor your progress", "you can gradually add new goals"]}, {"level": 4, "tag": "⚡ BOSS – MISSING PHRASES ⚡", "instruction": "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.", "question": "Question 37. Choose the phrase/sentence that fits blank (37).", "options": ["Families will continue to change in the future.", "Marriage is just as important as it was in the past.", "many families have both parents working and doing housework.", "most people live in nuclear families with only parents and children."], "correct": 3, "explanation": "Câu trước: nhiều thế hệ sống chung → Now: gia đình hạt nhân.", "passage": "Family in the past looked very different from today. In this article, we’ll take a look at some of the differences between now and then.\nIn the past, three or four generations would live together in one big family. Lots of relatives lived together in one house. Now, (37) _____. Back then, people would usually get married and stay together for life. It was the normal thing to do. Now, many people stay single, or become single parents. (38) _____, but some people aren't afraid of getting divorced now.\nIn the past, the husband was usually the breadwinner, and the wife stayed at home and did the housework. Now, (39) _____ And more men are house husbands today because they enjoy taking care of their children.\n(40) _____ Remember that it's normal for things to change like this, but not everyone likes it.", "highlight": "(37)", "evidence": ["Lots of relatives lived together in one house."]}, {"level": 4, "tag": "⚡ BOSS – MISSING PHRASES ⚡", "instruction": "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.", "question": "Question 38. Choose the phrase/sentence that fits blank (38).", "options": ["Families will continue to change in the future.", "Marriage is just as important as it was in the past.", "many families have both parents working and doing housework.", "most people live in nuclear families with only parents and children."], "correct": 1, "explanation": "Câu sau có 'but some people aren't afraid of getting divorced' → hôn nhân vẫn quan trọng.", "passage": "Family in the past looked very different from today. In this article, we’ll take a look at some of the differences between now and then.\nIn the past, three or four generations would live together in one big family. Lots of relatives lived together in one house. Now, (37) _____. Back then, people would usually get married and stay together for life. It was the normal thing to do. Now, many people stay single, or become single parents. (38) _____, but some people aren't afraid of getting divorced now.\nIn the past, the husband was usually the breadwinner, and the wife stayed at home and did the housework. Now, (39) _____ And more men are house husbands today because they enjoy taking care of their children.\n(40) _____ Remember that it's normal for things to change like this, but not everyone likes it.", "highlight": "(38)", "evidence": ["but some people aren't afraid of getting divorced now"]}, {"level": 4, "tag": "⚡ BOSS – MISSING PHRASES ⚡", "instruction": "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.", "question": "Question 39. Choose the phrase/sentence that fits blank (39).", "options": ["Families will continue to change in the future.", "Marriage is just as important as it was in the past.", "many families have both parents working and doing housework.", "most people live in nuclear families with only parents and children."], "correct": 2, "explanation": "Câu trước: chồng kiếm tiền, vợ làm nội trợ → Now: cả hai cùng đi làm, làm việc nhà.", "passage": "Family in the past looked very different from today. In this article, we’ll take a look at some of the differences between now and then.\nIn the past, three or four generations would live together in one big family. Lots of relatives lived together in one house. Now, (37) _____. Back then, people would usually get married and stay together for life. It was the normal thing to do. Now, many people stay single, or become single parents. (38) _____, but some people aren't afraid of getting divorced now.\nIn the past, the husband was usually the breadwinner, and the wife stayed at home and did the housework. Now, (39) _____ And more men are house husbands today because they enjoy taking care of their children.\n(40) _____ Remember that it's normal for things to change like this, but not everyone likes it.", "highlight": "(39)", "evidence": ["In the past, the husband was usually the breadwinner, and the wife stayed at home and did the housework."]}, {"level": 4, "tag": "⚡ BOSS – MISSING PHRASES ⚡", "instruction": "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks.", "question": "Question 40. Choose the phrase/sentence that fits blank (40).", "options": ["Families will continue to change in the future.", "Marriage is just as important as it was in the past.", "many families have both parents working and doing housework.", "most people live in nuclear families with only parents and children."], "correct": 0, "explanation": "Câu sau 'it's normal for things to change' → gia đình sẽ tiếp tục thay đổi.", "passage": "Family in the past looked very different from today. In this article, we’ll take a look at some of the differences between now and then.\nIn the past, three or four generations would live together in one big family. Lots of relatives lived together in one house. Now, (37) _____. Back then, people would usually get married and stay together for life. It was the normal thing to do. Now, many people stay single, or become single parents. (38) _____, but some people aren't afraid of getting divorced now.\nIn the past, the husband was usually the breadwinner, and the wife stayed at home and did the housework. Now, (39) _____ And more men are house husbands today because they enjoy taking care of their children.\n(40) _____ Remember that it's normal for things to change like this, but not everyone likes it.", "highlight": "(40)", "evidence": ["Remember that it's normal for things to change like this, but not everyone likes it."]}]}</script>
+<script>
+/* ===== CORE ENGINE (shared by all 4 themes) — inlined by scripts/build_game.py ===== */
+const DATA = JSON.parse(document.getElementById('game-data').textContent);
+const META = DATA.meta || {};
+const QUESTIONS = DATA.questions || [];
+
+/* ---------- helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const fmtTime = (sec) => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+const shuffle = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+/* Levels: derived from meta.levels or from the "level" values in the questions */
+function getLevels() {
+  if (META.levels && META.levels.length) return META.levels;
+  const ids = [...new Set(QUESTIONS.map(q => q.level))].sort((a, b) => a - b);
+  return ids.map(id => ({ id, name: 'Level ' + id, desc: '' }));
+}
+const LEVELS = getLevels();
+const levelInfo = (id) => LEVELS.find(l => l.id === id) || { id, name: 'Level ' + id, desc: '' };
+const questionsOfLevel = (id) => QUESTIONS.filter(q => q.level === id);
+const isBossLevel = (id) => { const l = levelInfo(id); return !!l.boss || (id === LEVELS[LEVELS.length - 1].id && LEVELS.length > 1 && META.lastLevelIsBoss !== false); };
+
+/* A question's options, optionally shuffled while remembering the correct one */
+function buildOptions(q) {
+  const items = q.options.map((t, i) => ({ text: t, correct: i === q.correct }));
+  return (META.shuffleOptions && !q.noShuffle) ? shuffle(items) : items; // q.noShuffle: options referenced by letter in the passage (missing-phrase blocks)
+}
+
+/* Marks the target token (e.g. "(3)") inside a reading passage */
+function passageHtml(q, markClass) {
+  if (!q.passage) return '';
+  let html = escapeHtml(q.passage).replace(/\n/g, '<br>');
+  if (q.highlight) {
+    const re = new RegExp('(' + escapeHtml(q.highlight).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'g');
+    html = html.replace(re, '<mark class="' + (markClass || 'hl') + '">$1</mark>');
+  }
+  if (q.target) { // word under question: bold + coloured in the passage; q.targetIn = exact context sentence (e.g. "in paragraph 2")
+    const re = new RegExp('\\b(' + escapeHtml(q.target).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'g');
+    const wrap = (t) => t.replace(re, '<b class="tgt-word">$1</b>');
+    if (q.targetIn) { const ctx = escapeHtml(q.targetIn).replace(/\n/g, '<br>'), k = html.indexOf(ctx); if (k > -1) html = html.slice(0, k) + wrap(ctx) + html.slice(k + ctx.length); }
+    else html = wrap(html);
+  }
+  return html;
+}
+
+/* After an answer is revealed: highlight the evidence sentence(s) in the passage in yellow (q.evidence = string | string[]) */
+function showEvidence(q, el) {
+  if (!q.evidence || !el) return;
+  const list = Array.isArray(q.evidence) ? q.evidence : [q.evidence];
+  let first = null;
+  list.forEach(e => {
+    const re = new RegExp([...escapeHtml(e)].map(ch => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:<[^>]*>)*'));
+    el.innerHTML = el.innerHTML.replace(re, m => '<mark class="evd">' + m + '</mark>');
+  });
+  first = el.querySelector('mark.evd');
+  if (first) setTimeout(() => first.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+}
+
+/* Rank by accuracy; ranks = [[min, label], ...] sorted descending */
+function rankFor(acc, ranks) { for (const [min, label] of ranks) if (acc >= min) return label; return ranks[ranks.length - 1][1]; }
+
+/* Knowledge-review list (shared markup; each theme styles .rv-*) */
+function renderReview(container, items, perfectText) {
+  container.innerHTML = '';
+  if (!items.length) { container.innerHTML = '<div class="rv-perfect">' + perfectText + '</div>'; return; }
+  items.forEach((it, i) => {
+    const d = document.createElement('div');
+    d.className = 'rv-item';
+    d.innerHTML = '<div class="rv-q"><b>' + (i + 1) + '.</b> ' + it.q + '</div>' +
+      (it.yours ? '<div class="rv-yours">✗ Your answer: <s>' + it.yours + '</s></div>' : '') +
+      '<div class="rv-correct">✓ Correct answer: ' + it.correct + '</div>' +
+      '<div class="rv-note">💡 ' + (it.note || '') + '</div>';
+    container.appendChild(d);
+  });
+}
+
+/* ---------- sound (Web Audio, no files needed) ---------- */
+const Sound = {
+  ctx: null, muted: false, timer: null, step: 0,
+  init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); },
+  tone(f, type, dur, vol) {
+    if (this.muted) return; this.init();
+    try {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain(), t = this.ctx.currentTime;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(vol || 0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.15));
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + (dur || 0.15));
+    } catch (e) { }
+  },
+  seq(notes, gap, type, dur, vol) { notes.forEach((f, i) => setTimeout(() => this.tone(f, type, dur, vol), i * gap)); },
+  correct() { this.seq([523.25, 659.25, 783.99], 85, 'sine', 0.2, 0.16); },
+  wrong() { this.seq([220, 165], 130, 'triangle', 0.28, 0.14); },
+  levelUp() { this.seq([440, 554.37, 659.25, 880], 100, 'triangle', 0.22, 0.14); },
+  win() { this.seq([523.25, 659.25, 783.99, 1046.5], 150, 'sine', 0.35, 0.16); },
+  click() { this.tone(700, 'sine', 0.06, 0.08); },
+  /* gentle looping background (kind: 'beat' | 'calm') – kept quiet on purpose */
+  startBgm(kind) {
+    if (this.timer || this.muted) return; this.init(); this.step = 0;
+    const calm = [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 392.0, 349.23];
+    const bass = [130.81, 130.81, 164.81, 146.83];
+    if (kind === 'beat') {
+      this.timer = setInterval(() => {
+        if (this.muted) return;
+        if (this.step % 2 === 0) this.tone(85, 'sine', 0.08, 0.1);
+        this.tone(1300, 'square', 0.03, 0.012);
+        if (this.step % 4 === 0) this.tone(bass[Math.floor(this.step / 4) % 4], 'triangle', 0.2, 0.08);
+        this.step = (this.step + 1) % 16;
+      }, 240);
+    } else {
+      this.timer = setInterval(() => { if (!this.muted) this.tone(calm[this.step++ % calm.length], 'sine', 0.3, 0.03); }, 450);
+    }
+  },
+  stopBgm() { if (this.timer) { clearInterval(this.timer); this.timer = null; } },
+  toggle(kind) { this.muted = !this.muted; if (this.muted) this.stopBgm(); else this.startBgm(kind); return this.muted; }
+};
+
+
+/* ---------- Time spent per question (until the answer is chosen; time away from the page is not counted) ---------- */
+const QTime = (() => {
+  const T = { t: {}, done: {}, cur: -1, since: 0 };
+  const flush = () => { if (T.cur >= 0 && T.since && !T.done[T.cur]) T.t[T.cur] = (T.t[T.cur] || 0) + (Date.now() - T.since) / 1000; T.since = 0; };
+  T.reset = () => { T.t = {}; T.done = {}; T.cur = -1; T.since = 0; };
+  T.show = (i) => { flush(); T.cur = i; T.since = document.visibilityState === 'hidden' ? 0 : Date.now(); };
+  T.answered = (i) => { if (i === T.cur) flush(); T.done[i] = true; };
+  T.stop = () => flush();
+  T.list = (n, ans) => Array.from({ length: n }, (_, i) => ans[i] ? Math.round((T.t[i] || 0) * 10) / 10 : -1); // -1 = not answered
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); else if (T.cur >= 0 && !T.done[T.cur]) T.since = Date.now(); });
+  return T;
+})();
+
+/* ---------- Anti-cheating guard (exam mode): detects leaving the page, blocks copy/paste/right-click, reports to the Sheet ---------- */
+const Guard = (() => {
+  const G = { quietUntil: 0, active: false, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: null };
+  let toastEl = null, hideT = null;
+  const say = (txt) => {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99998;padding:10px 18px;border-radius:14px;background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;font:700 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center'; document.body.appendChild(toastEl); }
+    toastEl.textContent = txt; toastEl.style.display = 'block'; clearTimeout(hideT); hideT = setTimeout(() => toastEl.style.display = 'none', 5000);
+  };
+  const leave = () => { if (!G.active || G.since || Date.now() < G.quietUntil) return; G.since = Date.now(); G.leaves++; };
+  const back = () => {
+    if (!G.active || !G.since || document.visibilityState !== 'visible' || !document.hasFocus()) return;
+    G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0;
+    say('⚠️ Hệ thống đã ghi nhận bạn rời khỏi bài làm (lần ' + G.leaves + ', ' + fmtTime(G.away) + '). Việc này được báo cho giáo viên.');
+    if (META.maxLeaves && G.leaves >= META.maxLeaves && G.onLimit) { const f = G.onLimit; G.onLimit = null; say('⛔ Bạn đã rời khỏi bài làm quá ' + META.maxLeaves + ' lần – bài được nộp tự động.'); setTimeout(f, 1200); }
+  };
+  const block = (e, why) => { if (!G.active) return; const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return; e.preventDefault(); G.blocked++; say('🚫 Không được sao chép / dùng chuột phải trong khi làm bài (' + why + ').'); };
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? leave() : back());
+  window.addEventListener('blur', leave); window.addEventListener('focus', () => setTimeout(back, 50));
+  ['copy', 'cut', 'paste', 'dragstart'].forEach(ev => document.addEventListener(ev, e => block(e, ev)));
+  document.addEventListener('contextmenu', e => block(e, 'chuột phải'));
+  document.addEventListener('keydown', e => {
+    if (!G.active) return; const k = e.key.toLowerCase(), m = e.ctrlKey || e.metaKey;
+    if ((m && ['c', 'x', 'v', 'a', 'p', 's', 'u'].includes(k)) || k === 'f12' || (m && e.shiftKey && ['i', 'j', 'c'].includes(k))) block(e, 'phím tắt');
+  });
+  G.mute = (ms) => { G.quietUntil = Date.now() + (ms || 1000); G.since = 0; }; // ignore blur/focus noise caused by our own confirm() dialogs
+  G.begin = (onLimit) => {
+    Object.assign(G, { active: true, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: onLimit || null });
+    document.body.classList.add('guard-on');
+    if (!document.getElementById('guard-css')) { const st = document.createElement('style'); st.id = 'guard-css'; st.textContent = 'body.guard-on,body.guard-on *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}body.guard-on input,body.guard-on textarea{-webkit-user-select:text!important;user-select:text!important}'; document.head.appendChild(st); }
+    say('🔒 Chế độ làm bài nghiêm túc: mỗi lần chuyển tab/cửa sổ hoặc sao chép đều được ghi lại và báo cho giáo viên.');
+  };
+  G.end = () => {
+    if (G.last) return G.last;
+    if (G.active && G.since) { G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0; }
+    G.active = false; document.body.classList.remove('guard-on');
+    return G.last = { leaves: G.leaves, away: G.away, blocked: G.blocked };
+  };
+  return G;
+})();
+
+/* ---------- Nối với web "Tiếng Anh cùng cô Thủy" (giao thức v1) ----------
+   Web mở bài trong khung kèm ?po=<địa chỉ web>. Trò nhận tên, lớp từ web và gửi điểm về.
+   Điểm thang 10, tính LẦN NỘP ĐẦU (taskId "CK"), làm lại chỉ để luyện. */
+const Web = (() => {
+  const PO = new URLSearchParams(location.search).get('po') || '';
+  const local = location.protocol === 'file:' && PO === 'file'; /* chỉ để thử với mock-web.html trên máy */
+  const on = window.parent !== window && (/^https?:\/\//.test(PO) || local);
+  const W = { on, aid: '' }; let wait = null;
+  const post = (m) => { if (on) window.parent.postMessage(Object.assign({ v: 1 }, m), local ? '*' : PO); };
+  const waits = {};
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.value = v || ''; };
+  window.addEventListener('message', (e) => {
+    if (!on || e.source !== window.parent || e.origin !== (local ? 'null' : PO)) return;
+    const m = e.data; if (!m || m.v !== 1) return;
+    if (m.reqId && waits[m.reqId] && waits[m.reqId].type === m.type) { const w = waits[m.reqId]; delete waits[m.reqId]; clearTimeout(w.t); w.ok(m); }
+    if (m.type === 'GAME_INIT') { W.aid = String(m.attemptId || ''); const st = m.student || {}; set('stName', st.displayName); set('stClass', st.className); }
+    if (m.type === 'GAME_ACK' && wait && m.submitId === wait.id) {
+      if (m.ok) { wait.say('✅ Đã gửi điểm cho cô giáo' + (m.late ? ' (nộp muộn)' : ''), 'ok'); wait = null; }
+      else if (m.retry) wait.say('📶 Chưa có mạng – giữ trang này, điểm sẽ tự gửi.', 'wait');
+      else { wait.say('⚠️ ' + (m.message || 'Web chưa nhận điểm'), 'bad'); wait = null; }
+    }
+  });
+  let n = 0; const hello = () => { if (!W.aid && n++ < 12) { post({ type: 'GAME_READY' }); setTimeout(hello, 800); } };
+  if (on) hello();
+  W.home = () => post({ type: 'GAME_HOME' });
+  W.post = (m) => post(Object.assign({ attemptId: W.aid }, m));
+  W.req = (type, data, reply) => new Promise((ok, no) => { if (!on) return no(new Error('off')); const reqId = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); waits[reqId] = { type: reply, ok, t: setTimeout(() => { delete waits[reqId]; no(new Error('timeout')); }, 8000) }; post(Object.assign({ type, reqId, attemptId: W.aid }, data)); });
+  W.send = (r, say) => {
+    if (!on) { say('⚠️ Đang mở ngoài web: điểm KHÔNG gửi về cô.', 'bad'); return; }
+    const sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const payload = { taskId: 'CK', level: 'L1', score: r.score10 != null ? r.score10 : Math.round(r.right / r.N * 1000) / 100, max: 10, seconds: r.secs, ghost: r.ghost || undefined, answers: ('Đúng ' + r.right + '/' + r.N + ((r.wrongList || []).length ? '. Sai/chưa làm: ' + r.wrongList.join(', ') : '') + (r.extra ? '. Bài gõ tay: ' + r.extra : '')).slice(0, 1800) };
+    let tries = 0; wait = { id: sid, say }; say('⏳ Đang gửi điểm cho cô giáo…', 'wait');
+    (function go() {
+      if (!wait || wait.id !== sid) return;
+      if (++tries > 8) { say('⚠️ Chưa gửi được điểm. Kiểm tra mạng và báo cô.', 'bad'); return; }
+      if (W.aid) post({ type: 'GAME_SUBMIT', attemptId: W.aid, submitId: sid, payload }); else post({ type: 'GAME_READY' });
+      setTimeout(go, W.aid ? 3000 * tries : 1000);
+    })();
+  };
+  return W;
+})();
+
+/* ---------- Lưu bài làm dở: chỉ cho đề cương (META.revision). Lưu trên chính máy đang làm, xoá khi nộp ---------- */
+const Draft = (() => {
+  const D = { on: !!META.revision }; let key = '', last = null;
+  const sig = () => { let h = 7; for (const c of JSON.stringify(QUESTIONS)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
+  const val = (id) => (document.getElementById(id) || {}).value || '';
+  D.save = (S) => {
+    if (!D.on || !key || !S.ans) return; last = S;
+    try { localStorage.setItem(key, JSON.stringify({ S: Object.assign({}, S, { skipped: [...S.skipped], opts: undefined, used: Math.round((Date.now() - S.t0) / 1000) }), q: { t: QTime.t, done: QTime.done }, g: { leaves: Guard.leaves, away: Guard.away, blocked: Guard.blocked } })); } catch (e) { }
+  };
+  /* gọi ngay sau khi tạo trạng thái mới: chép bài cũ (nếu có) vào S, trả về số câu đã làm */
+  D.load = (S) => {
+    if (!D.on) return 0;
+    key = 'gs-draft:' + sig() + ':' + val('stName') + ':' + val('stClass'); last = null;
+    let d = null; try { d = JSON.parse(localStorage.getItem(key)); } catch (e) { }
+    if (!d || !d.S || !(d.S.t > 0)) return 0;
+    const used = d.S.used || 0; delete d.S.used;
+    Object.assign(S, d.S, { skipped: new Set(d.S.skipped), t0: Date.now() - used * 1000 });
+    Object.assign(QTime.t, d.q.t); Object.assign(QTime.done, d.q.done); Object.assign(Guard, d.g);
+    return Object.keys(S.ans).length;
+  };
+  D.clear = () => { if (key) try { localStorage.removeItem(key); } catch (e) { } key = ''; last = null; };
+  window.addEventListener('pagehide', () => { if (last) D.save(last); });
+  return D;
+})();
+const draftRule = () => Draft.on ? ' 💾 Bài được tự lưu: có thể thoát ra, lần sau mở lại trên cùng máy để làm tiếp.' : '';
+
+/* Đề dài: trên điện thoại bảng số câu cuộn trong khung thấp để không đẩy câu hỏi xuống xa */
+if (QUESTIONS.length > 40) { const st = document.createElement('style'); st.textContent = '@media(max-width:900px){.nvbox{max-height:176px!important;overflow-y:auto!important;overscroll-behavior:contain;padding:3px!important;align-content:start}}'; document.head.appendChild(st); }
+function showCurrent(el) { const b = el.querySelector('.nv.cur'); el.classList.add('nvbox'); if (!b) return; const r = b.getBoundingClientRect(), p = el.getBoundingClientRect(); if (r.top < p.top || r.bottom > p.bottom) el.scrollTop += r.top - p.top - (p.height - r.height) / 2; }
+
+/* Điện thoại: chọn câu xong thì đưa thẳng tới câu hỏi */
+function toQuestion() { if (innerWidth > 900) return; const e = ['qn', 'qTag', 'exb', 'hz'].map(i => document.getElementById(i)).find(Boolean); if (e) e.scrollIntoView({ block: 'start' }); }
+
+/* ---------- Đề cương: bảng số chia theo cụm kiến thức (q.group), bấm cụm nào chỉ hiện số câu của cụm đó ---------- */
+const groupOf = (q) => q.group || levelInfo(q.level).name.replace(/^Level \d+\s*:?\s*/i, '').replace(/^BOSS\s*[–—:-]\s*/i, '');
+function groupTabs(el, order, ans, cur, go) {
+  if (!META.revision) return;
+  const names = [...new Set(order.map(groupOf))]; if (names.length < 2) return;
+  let bar = el.parentNode.querySelector('.grpbar');
+  if (!bar) { bar = document.createElement('div'); bar.className = 'grpbar'; bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px'; el.parentNode.insertBefore(bar, el); }
+  const active = groupOf(order[cur]);
+  [...el.children].forEach((b, i) => b.style.display = groupOf(order[i]) === active ? '' : 'none');
+  bar.innerHTML = '';
+  names.forEach(n => {
+    const ids = order.map((q, i) => i).filter(i => groupOf(order[i]) === n), done = ids.filter(i => ans[i]).length;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'grp' + (n === active ? ' on' : '');
+    b.style.cssText = 'font:700 13px/1.3 system-ui,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;border:2px solid ' + (n === active ? '#fbbf24;background:#fbbf24;color:#1c1917' : 'rgba(148,163,184,.6);background:rgba(148,163,184,.14);color:inherit');
+    b.textContent = n + ' · ' + done + '/' + ids.length + (done === ids.length ? ' ✓' : '');
+    b.onclick = () => { const to = ids.find(i => !ans[i]); go(to === undefined ? ids[0] : to); if (innerWidth <= 900) setTimeout(() => el.parentNode.querySelector('.grpbar').scrollIntoView({ block: 'start' }), 450); };
+    bar.appendChild(b);
+  });
+}
+
+/* Hộp hỏi trong trang: khung của web chặn confirm()/alert() của trình duyệt */
+function askBox(text, yes) {
+  const o = document.createElement('div');
+  o.id = 'ask-box'; o.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML = '<div style="background:#fff;color:#111;border-radius:18px;padding:22px;max-width:420px;width:100%;text-align:center;font:700 18px/1.5 system-ui,sans-serif"><p style="white-space:pre-line;margin:0 0 16px"></p><button data-a="no" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #94a3b8;background:#fff;color:#111;cursor:pointer">Làm tiếp</button><button data-a="yes" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #15803d;background:#15803d;color:#fff;cursor:pointer">Nộp bài</button></div>';
+  o.querySelector('p').textContent = text;
+  o.onclick = (e) => { const a = e.target.dataset.a; if (!a) return; o.remove(); if (a === 'yes') yes(); };
+  const old = document.getElementById('ask-box'); if (old) old.remove();
+  document.body.appendChild(o);
+}
+
+/* ---------- Report to Google Sheet (optional: only when META.sheetUrl is set by build_game.py) ---------- */
+const Report = (() => {
+  const KEY = 'gs-queue-' + (META.sheetUrl || '').slice(-12), R = {};
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
+  const save = (q) => { try { localStorage.setItem(KEY, JSON.stringify(q)); } catch (e) { } };
+  const badge = (txt, cls) => {
+    let b = document.getElementById('rpt-badge');
+    if (!b) { b = document.createElement('div'); b.id = 'rpt-badge'; b.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;padding:9px 18px;border-radius:999px;font:700 15px/1.3 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:92vw;text-align:center'; document.body.appendChild(b); }
+    b.textContent = txt; b.style.background = cls === 'ok' ? '#dcfce7' : cls === 'wait' ? '#fef3c7' : '#fee2e2'; b.style.color = cls === 'ok' ? '#166534' : cls === 'wait' ? '#92400e' : '#991b1b'; b.style.display = 'block';
+    clearTimeout(b._h); if (cls === 'ok') b._h = setTimeout(() => b.style.display = 'none', 6000);
+  };
+  const post = (rec) => fetch(META.sheetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec) });
+  R.flush = async (quiet) => {
+    if (!META.sheetUrl) return;
+    let q = load(); if (!q.length) return;
+    const left = [];
+    for (const rec of q) { try { await post(rec); } catch (e) { left.push(rec); } }
+    save(left);
+    if (!quiet) left.length ? badge('📶 Chưa có mạng – bài làm đã được lưu, sẽ tự gửi cho cô khi có mạng.', 'wait') : badge('✅ Đã gửi kết quả cho cô giáo!', 'ok');
+  };
+  /* r = result from the game; name/class are read from the start screen inputs (#stName, #stClass) */
+  R.send = (r) => {
+    const ask = document.getElementById('ask-box'); if (ask) ask.remove();
+    if (Web.on || !META.sheetUrl) Web.send(r, badge);
+    if (!META.sheetUrl) return;
+    const v = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+    const rec = { token: META.sheetToken || '', id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      school: META.school || '', grade: META.grade ? 'Khối ' + META.grade : (META.gradeLabel || ''), term: META.term || '', test: META.reportName || META.title || document.title,
+      name: v('stName') || 'Không tên', cls: v('stClass'), score: r.score, combo: r.maxCombo, right: r.right, N: r.N, un: r.un, secs: r.secs, wrong: r.wrongList || [], qt: r.qt || [], leaves: (r.guard || {}).leaves || 0, awaySecs: (r.guard || {}).away || 0, blocked: (r.guard || {}).blocked || 0 };
+    const q = load(); q.push(rec); save(q); badge('⏳ Đang gửi kết quả cho cô giáo…', 'wait'); R.flush();
+  };
+  window.addEventListener('online', () => R.flush(true)); setTimeout(() => R.flush(true), 1500);
+  return R;
+})();
+
+// Cover title: line 1 = school / game name, line 2 = "Grade n" (never wrap "Grade 9" alone), everything centred.
+function coverTitle(el, title, upper) {
+  const t = String(title || ''), m = t.match(/^(.*?)\s*[–—-]\s*(Grade\s*\d+)\s*$/i);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), f = s => upper ? s.toUpperCase() : s;
+  el.style.textAlign = 'center';
+  el.innerHTML = m ? '<span style="display:block">' + esc(f(m[1])) + '</span><span style="display:block;font-size:.8em;margin-top:.15em">' + esc(f(m[2])) + '</span>' : esc(f(t));
+}
+
+/* ---------- THÁCH ĐẤU BẠN qua web "Tiếng Anh cùng cô Thủy" (1/2027) ----------
+   Cùng giao thức với chế độ Race a Friend của game đua Happy Racing: GAME_RIVALS_REQ/GAME_RIVALS, GAME_CHALLENGE, GAME_CHALLENGE_RESULT, payload.ghost.
+   Chỉ hiện khi game mở trong web của cô (Web.on). META.duel = 'race' (đua bóng: đếm số câu đã làm của mình và của bạn theo đúng nhịp giờ của bạn)
+   hoặc 'score' (so điểm: mục tiêu là điểm và giờ của bạn). "Bóng" chỉ có thời gian từng câu, không có đáp án đã chọn, nên không lộ đáp án. */
+const Duel = (() => {
+  const D = { list: null, rival: null, to: null, t0: 0, marks: [], live: false, timer: 0 };
+  const KIND = META.duel === 'race' ? 'race' : 'score';
+  const N = () => QUESTIONS.length;
+  const esc = escapeHtml, tm = (s) => s ? fmtTime(Math.round(s)) : '';
+  const me = () => ((document.getElementById('stName') || {}).value || '').trim();
+  let css = false;
+  const style = () => {
+    if (css) return; css = true; const st = document.createElement('style');
+    st.textContent = '#duelBtn{position:fixed;left:12px;bottom:12px;z-index:99990;font:800 15px/1.2 system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:3px solid #fde047;background:linear-gradient(135deg,#f97316,#db2777);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}' +
+      '#duelBtn:hover{filter:brightness(1.08)}#duelBtn.set{background:linear-gradient(135deg,#16a34a,#0891b2)}' +
+      '#duelBox{position:fixed;top:0;left:0;right:0;bottom:0;z-index:99995;background:rgba(2,6,23,.72);display:flex;align-items:center;justify-content:center;padding:14px}' +
+      '#duelBox .dl{background:#0f172a;color:#f8fafc;border:3px solid #fde047;border-radius:22px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:18px 18px 14px;font:600 17px/1.45 system-ui,sans-serif}' +
+      '#duelBox h2{margin:0 0 4px;font:900 26px/1.2 system-ui,sans-serif;color:#fde047}#duelBox h3{margin:14px 0 6px;font:800 17px/1.3 system-ui,sans-serif;color:#67e8f9}' +
+      '#duelBox .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;margin:5px 0;border-radius:12px;background:#1e293b}' +
+      '#duelBox .row.on{outline:3px solid #4ade80}#duelBox button{font:800 15px/1.2 system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:0;cursor:pointer;background:#fde047;color:#1c1917}' +
+      '#duelBox select{width:100%;font:700 16px system-ui,sans-serif;padding:9px;border-radius:10px;border:2px solid #67e8f9;background:#020617;color:#fff}' +
+      '#duelBox .empty{color:#cbd5e1;font-weight:600}#duelBox .pick{margin:12px 0 4px;padding:10px;border-radius:12px;background:#052e16;color:#bbf7d0}' +
+      '#duelBox .foot{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}#duelBox .foot .no{background:#334155;color:#fff}' +
+      '#duelChip{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;white-space:nowrap;opacity:.96;z-index:99990;font:800 16px/1.3 system-ui,sans-serif;padding:9px 14px;border-radius:16px;background:rgba(15,23,42,.92);color:#fff;border:3px solid #fde047;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;max-width:70vw}' +
+      '#duelChip .me{color:#4ade80}#duelChip .fr{color:#f9a8d4}#duelChip.ahead{border-color:#4ade80}#duelChip.behind{border-color:#f472b6}' +
+      '#duelEnd{position:fixed;top:0;left:0;right:0;bottom:0;z-index:99996;background:rgba(2,6,23,.7);display:flex;align-items:center;justify-content:center;padding:16px}' +
+      '#duelEnd .dl{background:#0f172a;color:#fff;border:4px solid #fde047;border-radius:24px;max-width:460px;width:100%;text-align:center;padding:22px;font:700 18px/1.5 system-ui,sans-serif}' +
+      '#duelEnd .big{font-size:64px;line-height:1}#duelEnd h2{margin:8px 0;font:900 28px/1.25 system-ui,sans-serif;color:#fde047}#duelEnd .vs{display:flex;justify-content:center;gap:14px;margin:12px 0}' +
+      '#duelEnd .vs div{background:#1e293b;border-radius:14px;padding:10px 14px;min-width:130px}#duelEnd .vs b{display:block;font-size:26px}#duelEnd button{margin-top:10px;font:800 17px system-ui,sans-serif;padding:10px 22px;border-radius:999px;border:0;background:#fde047;color:#1c1917;cursor:pointer}';
+    document.head.appendChild(st);
+  };
+  const el = (id, tag) => { let e = document.getElementById(id); if (!e) { e = document.createElement(tag || 'div'); e.id = id; document.body.appendChild(e); } return e; };
+
+  /* nút "Thách đấu bạn" ở góc màn hình đầu (ẩn khi đang làm bài) */
+  const btn = () => {
+    if (!Web.on) return; style(); const b = el('duelBtn', 'button'); b.type = 'button'; b.hidden = D.live;
+    b.className = D.rival || D.to ? 'set' : '';
+    b.textContent = D.rival ? '👻 Đấu với ' + D.rival.name + ' ✓' : D.to ? '⚔️ Thách ' + D.to.name + ' ✓' : '⚔️ Thách đấu bạn';
+    b.onclick = open;
+  };
+  const pickLine = () => D.rival ? '👻 Bạn sẽ đấu với <b>' + esc(D.rival.name) + '</b>' + (D.rival.score != null ? ' (' + D.rival.score + '/10' + (D.rival.seconds ? ', ' + tm(D.rival.seconds) : '') + ')' : '') + (D.to ? ' và gửi lời thách lại.' : '.') + ' Bấm Xong rồi bắt đầu chơi như bình thường.'
+    : D.to ? '⚔️ Bạn thách <b>' + esc(D.to.name) + '</b>. Làm xong bài, game gửi lời thách kèm "bóng" của bạn cho bạn ấy.' : 'Chọn một bạn để đấu. Không chọn thì chơi một mình như bình thường.';
+  function render() {
+    const box = el('duelBox'), L = D.list || {}, m = me();
+    const ch = (L.challenges || []).map((c, i) => '<div class="row' + (D.rival && D.rival.challengeId === c.challengeId ? ' on' : '') + '"><span>⚔️ <b>' + esc(c.from.name) + '</b> thách bạn · ' + (c.score != null ? c.score + '/10' : '') + (c.seconds ? ' · ' + tm(c.seconds) : '') + '</span><button type="button" data-ch="' + i + '">Nhận</button></div>').join('');
+    const rivals = (L.rivals || []).filter(r => r.name !== m);
+    const rv = rivals.map((r, i) => '<div class="row' + (D.rival && !D.rival.challengeId && D.rival.name === r.name ? ' on' : '') + '"><span>👻 <b>' + esc(r.name) + '</b> · ' + r.score + '/10 · ' + tm(r.seconds) + '</span><button type="button" data-rv="' + i + '">Đấu</button></div>').join('') || '<p class="empty">Chưa bạn nào làm xong đề này. Hãy thách một bạn!</p>';
+    const mates = (L.classmates || []).filter(x => x.name !== m);
+    const sel = mates.length ? '<select id="duelMate" aria-label="Chọn bạn để thách"><option value="">Chọn một bạn trong lớp…</option>' + mates.map((x, i) => '<option value="' + i + '"' + (D.to && D.to.id === x.id ? ' selected' : '') + '>' + esc(x.name) + (x.done ? ' ✓' : '') + '</option>').join('') + '</select>' : '';
+    box.innerHTML = '<div class="dl" role="dialog" aria-label="Thách đấu bạn"><h2>⚔️ Challenge a friend</h2><div class="empty">' + (KIND === 'race' ? 'Đua từng câu với "bóng" của bạn: ô nhỏ dưới màn hình cho biết ai đang nhanh hơn. Cuối bài so điểm, bằng điểm thì so thời gian.' : 'Vượt điểm của bạn: cuối bài so điểm, bằng điểm thì ai làm nhanh hơn thắng.') + '</div>' +
+      (ch ? '<h3>Lời thách gửi bạn</h3>' + ch : '') + '<h3>Bạn đã làm xong đề</h3>' + rv + (sel ? '<h3>Thách một bạn</h3>' + sel : '') +
+      '<p class="pick">' + pickLine() + '</p><div class="foot"><button type="button" class="no" data-x="clear">Chơi một mình</button><button type="button" data-x="ok">Xong</button></div></div>';
+    box.querySelectorAll('[data-ch]').forEach(x => x.onclick = () => { const c = L.challenges[+x.dataset.ch]; D.rival = { name: c.from.name, ghost: c.ghost, score: c.score, seconds: c.seconds, challengeId: c.challengeId }; D.to = null; render(); });
+    box.querySelectorAll('[data-rv]').forEach(x => x.onclick = () => { const r = rivals[+x.dataset.rv]; D.rival = { name: r.name, ghost: r.ghost, score: r.score, seconds: r.seconds }; D.to = null; render(); });
+    const sm = document.getElementById('duelMate'); if (sm) sm.onchange = () => { if (sm.value === '') { D.to = null; render(); return; } const x = mates[+sm.value]; D.to = { id: x.id, name: x.name }; const done = (L.rivals || []).find(r => r.id === x.id); D.rival = done ? { name: done.name, ghost: done.ghost, score: done.score, seconds: done.seconds } : null; render(); };
+    box.querySelector('[data-x="clear"]').onclick = () => { D.rival = D.to = null; close(); };
+    box.querySelector('[data-x="ok"]').onclick = close;
+    box.onclick = (e) => { if (e.target === box) close(); };
+  }
+  function open() {
+    style(); const box = el('duelBox'); box.hidden = false;
+    if (D.list) { render(); return; }
+    box.innerHTML = '<div class="dl"><h2>⚔️ Challenge a friend</h2><p class="empty">⏳ Đang tải danh sách lớp…</p></div>';
+    Web.req('GAME_RIVALS_REQ', {}, 'GAME_RIVALS').then(m => { D.list = m || {}; render(); })
+      .catch(() => { box.innerHTML = '<div class="dl"><h2>⚔️ Challenge a friend</h2><p class="empty">⚠️ Web chưa gửi danh sách lớp. Thử lại sau nhé.</p><div class="foot"><button type="button" data-x="ok">Đóng</button></div></div>'; box.querySelector('[data-x="ok"]').onclick = close; });
+  }
+  function close() { const box = document.getElementById('duelBox'); if (box) box.hidden = true; btn(); }
+
+  /* thời điểm bóng trả lời từng câu (giây tính từ lúc bắt đầu) */
+  const plan = () => { const g = D.rival && D.rival.ghost; if (!g || !g.qs) return []; let acc = 0; return g.qs.filter(x => x && x.t >= 0).map(x => (acc += x.t)); };
+  function chip() {
+    const c = el('duelChip'); style();
+    if (!D.live || !(D.rival || D.to)) { c.hidden = true; return; }
+    c.hidden = false; const e = (Date.now() - D.t0) / 1000;
+    if (!D.rival) { c.className = ''; c.innerHTML = '⚔️ Thách <span class="fr">' + esc(D.to.name) + '</span>: làm xong sẽ gửi lời thách'; return; }
+    if (KIND === 'race' && D.plan.length) {
+      const mine = D.marks.length, fr = D.plan.filter(t => t <= e).length;
+      c.className = mine > fr ? 'ahead' : mine < fr ? 'behind' : '';
+      c.innerHTML = '⚔️ <span class="me">Bạn ' + mine + '/' + N() + '</span> · <span class="fr">👻 ' + esc(D.rival.name) + ' ' + fr + '/' + N() + '</span>';
+    } else {
+      c.className = ''; c.innerHTML = '⚔️ Vượt <span class="fr">' + esc(D.rival.name) + '</span>: ' + (D.rival.score != null ? D.rival.score + '/10' : '') + (D.rival.seconds ? ' · ' + tm(D.rival.seconds) : '');
+    }
+  }
+  D.begin = () => {
+    D.live = true; D.t0 = Date.now(); D.marks = []; D.plan = plan(); clearInterval(D.timer);
+    const b = document.getElementById('duelBtn'); if (b) b.hidden = true;
+    if (D.rival || D.to) { chip(); D.timer = setInterval(chip, 1000); }
+  };
+  D.open = open; /* dùng khi thử trên trang giả lập */
+  D.answered = () => { if (D.live) { D.marks.push(Date.now()); chip(); } };
+
+  /* bóng của chính mình gửi kèm bài nộp: thời gian từng câu theo thứ tự làm */
+  D.ghost = (r) => {
+    const n = r.N || N(), wrong = new Set(r.wrongList || []); let qs;
+    if (Array.isArray(r.qt) && r.qt.length) qs = r.qt.map((t, k) => t < 0 ? { t: -1, ok: -1 } : { t: Math.round(t * 10) / 10, ok: wrong.has('Q' + (k + 1)) ? 0 : 1 });
+    else if (D.marks.length) { let p = D.t0; qs = D.marks.map(x => { const t = Math.round((x - p) / 100) / 10; p = x; return { t, ok: -2 }; }); }
+    else { const t = Math.round((r.secs || 0) / n * 10) / 10; qs = Array.from({ length: n - (r.un || 0) }, () => ({ t, ok: -2 })); }
+    while (qs.length < n) qs.push({ t: -1, ok: -1 });
+    return { v: 1, n, right: r.right, secs: r.secs, order: 'play', qs: qs.slice(0, n) };
+  };
+  function verdict(r, R) {
+    const s10 = Math.round(r.right / r.N * 1000) / 100;
+    const fr = R.ghost && R.ghost.right != null ? R.ghost.right : R.score != null ? Math.round(R.score / 10 * r.N) : null;
+    let big = '🤝', t = 'Hoà với ' + R.name + '!';
+    if (fr == null || r.right > fr || (r.right === fr && R.seconds && r.secs < R.seconds)) { big = '🏆'; t = r.right === fr ? 'Bằng điểm, nhưng bạn nhanh hơn ' + R.name + '!' : 'Bạn thắng ' + R.name + '!'; }
+    else if (r.right < fr || (R.seconds && r.secs > R.seconds)) { big = '💪'; t = r.right === fr ? 'Bằng điểm, ' + R.name + ' nhanh hơn một chút' : R.name + ' thắng lần này. Cố lên!'; }
+    const box = el('duelEnd'); box.hidden = false;
+    box.innerHTML = '<div class="dl"><div class="big">' + big + '</div><h2>' + esc(t) + '</h2><div class="vs"><div>Bạn<b>' + s10 + '/10</b>' + r.right + '/' + r.N + ' · ' + tm(r.secs) + '</div><div>' + esc(R.name) + '<b>' + (R.score != null ? R.score + '/10' : '?') + '</b>' + (fr != null ? fr + '/' + r.N : '') + (R.seconds ? ' · ' + tm(R.seconds) : '') + '</div></div><button type="button">OK</button></div>';
+    box.querySelector('button').onclick = () => box.hidden = true;
+  }
+  /* bọc Report.send: mọi trò đều gửi kết quả cuối qua đây */
+  const sendReal = Report.send;
+  Report.send = (r) => {
+    try { r.ghost = D.ghost(r); } catch (e) { }
+    sendReal(r);
+    const was = D.live; D.live = false; clearInterval(D.timer); chip();
+    if (!Web.on || !was) return btn();
+    const s10 = Math.round(r.right / r.N * 1000) / 100;
+    if (D.rival) { const R = D.rival; setTimeout(() => verdict(r, R), 900); if (D.rival.challengeId) Web.post({ type: 'GAME_CHALLENGE_RESULT', challengeId: D.rival.challengeId, result: { score: s10, right: r.right, n: r.N, seconds: r.secs } }); }
+    if (D.to) { Web.post({ type: 'GAME_CHALLENGE', challenge: { to: D.to.id, toName: D.to.name, score: s10, right: r.right, n: r.N, seconds: r.secs, ghost: r.ghost } }); if (!D.rival) { const box = el('duelEnd'); style(); box.hidden = false; box.innerHTML = '<div class="dl"><div class="big">⚔️</div><h2>Đã gửi lời thách tới ' + esc(D.to.name) + '!</h2><p>Bạn ấy sẽ đấu với "bóng" của bạn: ' + s10 + '/10 · ' + tm(r.secs) + '.</p><button type="button">OK</button></div>'; box.querySelector('button').onclick = () => box.hidden = true; } }
+    D.rival = D.to = null; D.list = null; setTimeout(btn, 1200);
+  };
+  /* móc vào các trò: QTime (DJ, Thành phố, Cứu hoả, Xưởng gốm, Hái quả) và FEED.begin / FEED.mark (Tháp, Ấp trứng, Khu vườn, Tô màu, Thành phố mơ ước) */
+  const qReset = QTime.reset, qAns = QTime.answered;
+  QTime.reset = () => { qReset(); D.begin(); };
+  QTime.answered = (i) => { const had = QTime.done[i]; qAns(i); if (!had) D.answered(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(btn, 300)); else setTimeout(btn, 300);
+  return D;
+})();
+
+/* ===== EXAM ENGINE: free navigation, locked answers, one total timer (shared by all exam templates) ===== */
+const Exam = (() => {
+  const E = { S: {}, order: [], N: 0, TOTAL: 0 };
+  let tick = null, cb = {};
+  E.setup = (c) => { cb = c; E.order = LEVELS.flatMap(l => questionsOfLevel(l.id)); E.N = E.order.length; E.TOTAL = Math.round((META.totalMinutes || 45) * 60); };
+  E.answeredCount = () => Object.keys(E.S.ans).length;
+  E.q = (i) => E.order[i === undefined ? E.S.cur : i];
+  E.opts = (i) => { i = i === undefined ? E.S.cur : i; return E.S.optsBy[i] || (E.S.optsBy[i] = buildOptions(E.order[i])); };
+  E.render = () => { cb.render(E.S.cur, E.q(), E.opts(), E.S.ans[E.S.cur] || null); Draft.save(E.S); };
+  E.start = () => {
+    E.S = { cur: 0, score: 0, combo: 0, maxCombo: 0, right: 0, ans: {}, skipped: new Set(), optsBy: {}, elim: {}, x2idx: -1, p5050: 1, pTime: 1, p2x: 1, t: E.TOTAL, t0: Date.now() };
+    clearInterval(tick); const tt = document.getElementById('toast'); if (tt) tt.style.display = 'none';
+    tick = setInterval(() => { E.S.t--; if (E.S.t % 5 === 0) Draft.save(E.S); cb.tick(E.S.t, E.S.t <= Math.min(300, E.TOTAL * .1)); if (E.S.t <= 0) { clearInterval(tick); cb.timeUp && cb.timeUp(); E.finish(); } }, 1000);
+    Guard.begin(() => E.finish()); QTime.reset();
+    const had = Draft.load(E.S); if (had) E.toast('💾 Mở lại bài đang làm dở: đã làm ' + had + '/' + E.N + ' câu.');
+    cb.tick(E.S.t, false); cb.start && cb.start(); E.render(); QTime.show(E.S.cur);
+  };
+  E.stop = () => clearInterval(tick);
+  E.go = (i) => { if (i < 0 || i >= E.N) return; if (!E.S.ans[E.S.cur] && i !== E.S.cur) E.S.skipped.add(E.S.cur); E.S.cur = i; E.render(); toQuestion(); QTime.show(i); };
+  E.pick = (oi) => {
+    const S = E.S, i = S.cur; if (S.ans[i]) return;
+    const ok = !!E.opts()[oi].correct; let pts = 0;
+    if (ok) { pts = 100 + S.combo * 20; if (S.x2idx === i) pts *= 2; S.score += pts; S.combo++; S.maxCombo = Math.max(S.maxCombo, S.combo); S.right++; } else S.combo = 0;
+    S.ans[i] = { pick: oi, ok, pts }; S.skipped.delete(i); QTime.answered(i);
+    cb.answered && cb.answered(i, S.ans[i], E.q(i)); E.render();
+    if (E.answeredCount() === E.N) cb.allDone && cb.allDone();
+  };
+  E.nextOpen = () => { for (let k = 1; k <= E.N; k++) { const j = (E.S.cur + k) % E.N; if (!E.S.ans[j]) return j; } return -1; };
+  E.skipOrNext = () => { const j = E.nextOpen(); if (j < 0) return 'none'; if (j === E.S.cur) return 'self'; E.go(j); return 'ok'; };
+  E.use5050 = () => { const S = E.S; if (S.p5050 <= 0 || S.ans[S.cur]) return false; S.p5050--; const o = E.opts(), ci = o.findIndex(x => x.correct); S.elim[S.cur] = shuffle(o.map((_, i) => i).filter(i => i !== ci)).slice(0, 2); E.render(); return true; };
+  E.addTime = () => { const S = E.S; if (S.pTime <= 0) return false; S.pTime--; S.t += 120; cb.tick(S.t, false); Draft.save(S); return true; };
+  E.use2x = () => { const S = E.S; if (S.p2x <= 0 || S.ans[S.cur] || S.x2idx === S.cur) return false; S.p2x--; S.x2idx = S.cur; E.render(); return true; };
+  E.submit = () => {
+    const un = E.N - E.answeredCount();
+    if (un > 0) { askBox('Bạn còn ' + un + ' câu chưa làm. Nộp bài ngay?\nYou still have ' + un + ' unanswered question(s). Submit now?', () => E.finish()); return false; }
+    E.finish(); return true;
+  };
+  E.finish = () => {
+    clearInterval(tick); Draft.clear(); const S = E.S, missed = [];
+    E.order.forEach((q, i) => { const a = S.ans[i]; if (a && a.ok) return; const o = E.opts(i), ci = o.findIndex(x => x.correct); missed.push({ q: q.question + (q.passage && q.highlight ? ' ' + q.highlight : ''), yours: a ? o[a.pick].text : '(not answered)', correct: o[ci].text, note: q.explanation }); });
+    const wrong = Object.values(S.ans).filter(a => !a.ok).length;
+    const res = { right: S.right, wrong, un: E.N - E.answeredCount(), N: E.N, score: S.score, maxCombo: S.maxCombo, secs: Math.floor((Date.now() - S.t0) / 1000), missed, acc: Math.round(S.right / E.N * 100) };
+    res.wrongList = E.order.map((q, i) => (S.ans[i] && S.ans[i].ok) ? null : 'Q' + (i + 1)).filter(Boolean);
+    QTime.stop(); res.qt = QTime.list(E.N, S.ans); res.guard = Guard.end(); Report.send(res); cb.finish(res);
+  };
+  /* navigator: buttons .nv with states done / skip / cur (styled by each theme) */
+  E.navBuild = (el) => { el.innerHTML = E.order.map((q, i) => '<button class="nv" data-i="' + i + '" title="Question ' + (i + 1) + '"><span>' + (i + 1) + '</span></button>').join(''); el.querySelectorAll('.nv').forEach(b => b.onclick = () => E.go(+b.dataset.i)); };
+  E.navRefresh = (el) => { [...el.children].forEach((b, i) => { b.className = 'nv' + (E.S.ans[i] ? ' done' : E.S.skipped.has(i) ? ' skip' : '') + (i === E.S.cur ? ' cur' : ''); }); groupTabs(el, E.order, E.S.ans, E.S.cur, E.go); showCurrent(el); };
+  E.rulesText = () => '📝 Test rules: ' + E.N + ' questions • ' + Math.round(E.TOTAL / 60) + ' minutes in total. Do the questions in ANY order – use the navigator or Skip ↷ and come back later. Once you choose an answer it is LOCKED; unanswered questions can still be answered until you submit or time runs out. 🔒 Switching to another tab/window or copying text is recorded and reported to your teacher.' + draftRule();
+  E.toast = (t) => { let e = document.getElementById('toast'); if (!e) { e = document.createElement('div'); e.id = 'toast'; document.body.appendChild(e); } e.textContent = t; e.style.display = 'block'; clearTimeout(E.toast.h); E.toast.h = setTimeout(() => e.style.display = 'none', 2600); };
+  return E;
+})();
+
+
+/* ===== THEME: KNOWLEDGE FIREFIGHTER – EXAM MODE ===== */
+const P = {};
+const ACCENTS = ['#22d3ee', '#34d399', '#fbbf24', '#fb7185', '#a78bfa'];
+function show(id) { ['view-home', 'view-game', 'view-result'].forEach(v => $(v).classList.toggle('hidden', v !== id)); $('hud').classList.toggle('on', id !== 'view-home'); }
+function initStatic() {
+  $('gTitle').textContent = (META.brand || 'KNOWLEDGE FIREFIGHTER').toUpperCase(); $('gSub').textContent = META.subtitle || '';
+  $('hPill').textContent = '👨‍🚒 ' + (META.badge || 'FIRE RESCUE KNOWLEDGE MISSION'); coverTitle($('hTitle'), META.title || 'KNOWLEDGE FIREFIGHTER', true);
+  $('hLead').textContent = META.lead || 'Aim your high-pressure nozzle! Put out every knowledge fire by choosing or dragging the correct answer.';
+  $('lvCards').innerHTML = LEVELS.map((l, i) => '<div class="lvc" style="border-left-color:' + ACCENTS[i % 5] + '"><span class="k">' + (isBossLevel(l.id) ? 'BOSS • ' : '') + 'LEVEL ' + l.id + ' (' + questionsOfLevel(l.id).length + ' Qs)</span><span class="n" style="color:' + ACCENTS[i % 5] + '">' + l.name.replace(/^Level \d+:?\s*/i, '') + '</span><span class="d">' + (l.desc || '') + '</span></div>').join('');
+  $('rules').textContent = Exam.rulesText(); $('foot').textContent = (META.brand || 'Knowledge Firefighter') + ' • ' + (META.subtitle || '');
+  if (META.askStudentInfo === false) $('infoBox').classList.add('hidden');
+}
+function hud() {
+  const S = Exam.S, q = Exam.q(), done = !!S.ans[S.cur], inL = questionsOfLevel(q.level);
+  $('hLv').textContent = q.level + ' / ' + LEVELS.length; $('hSc').textContent = S.score; $('hCb').textContent = 'x' + S.combo; $('hAn').textContent = Exam.answeredCount() + '/' + Exam.N;
+  $('pbar').style.width = (Exam.answeredCount() / Exam.N * 100) + '%'; $('ptxt').textContent = Exam.answeredCount() + '/' + Exam.N;
+  $('nBomb') && 0; $('n5050').textContent = S.p5050; $('nTime').textContent = S.pTime; $('n2x').textContent = S.p2x;
+  $('pw5050').disabled = S.p5050 <= 0 || done; $('pwTime').disabled = S.pTime <= 0; $('pw2x').disabled = S.p2x <= 0 || done || S.x2idx === S.cur;
+  Exam.navRefresh($('nav'));
+}
+function float(t, c) { const d = document.createElement('div'); d.style.color = c; d.textContent = t; $('floatfb').appendChild(d); setTimeout(() => d.remove(), 900); }
+function render(i, q, opts, ans) {
+  const l = levelInfo(q.level);
+  $('lvBadge').textContent = isBossLevel(q.level) ? 'LEVEL ' + q.level + ' (BOSS)' : 'LEVEL ' + q.level; $('lvTitle').textContent = l.name.replace(/^Level \d+:?\s*/i, '');
+  $('banner').textContent = '🎯 ' + (l.desc || 'Click a water jet — or drag it onto the fire — to put it out!');
+  $('hz').textContent = 'Fire #' + (i + 1) + (q.tag ? ' • ' + q.tag : '');
+  const nc = $('notice'); if (q.notice) { nc.innerHTML = '<div style="max-width:380px;width:100%">' + q.notice + '</div>'; nc.classList.remove('hidden'); } else nc.classList.add('hidden');
+  const p = $('passage'); if (q.passage) { p.innerHTML = passageHtml(q, 'pmk'); p.classList.remove('hidden'); const m = p.querySelector('mark.pmk, b.tgt-word'); if (m) setTimeout(() => m.scrollIntoView({ block: 'center' }), 60); } else p.classList.add('hidden');
+  const ci = opts.findIndex(o => o.correct);
+  const blank = '<span class="blank' + (ans && ans.ok ? ' fixed' : '') + '">' + (ans && ans.ok ? opts[ci].text : '???') + '</span>';
+  $('qtext').innerHTML = (q.instruction ? '<div style="font-family:var(--font);font-size:.9rem;color:#a5f3fc;font-weight:700;margin-bottom:6px">' + q.instruction + '</div>' : '') + q.question.replace(/\[\s*_+\s*\]/, blank);
+  $('fire').classList.toggle('out', !!(ans && ans.ok));
+  $('ans').innerHTML = '';
+  opts.forEach((o, k) => { const b = document.createElement('button'); b.className = 'drop'; b.draggable = !ans; b.innerHTML = '<i>' + LETTERS[k] + '</i><span>' + o.text + '</span>'; b.onclick = () => Exam.pick(k); b.ondragstart = e => e.dataTransfer.setData('text/plain', k); $('ans').appendChild(b); });
+  const btns = [...$('ans').children], fb = $('fbk');
+  if (ans) {
+    btns.forEach(b => b.disabled = true);
+    if (ans.ok) btns[ans.pick].classList.add('ok'); else { btns[ans.pick].classList.add('no'); btns[ci].classList.add('ok'); }
+    fb.className = 'fbk ' + (ans.ok ? 'ok' : 'no');
+    $('fbt').innerHTML = (ans.ok ? '🔥 EXTINGUISHED! +' + ans.pts : '💨 FIRE FLICKERED! Correct: ' + opts[ci].text) + '<small>' + (q.explanation || '') + (q.evidence ? ' 📌 Evidence is highlighted in yellow in the passage.' : '') + ' 🔒 Locked.</small>';
+    showEvidence(q, $('passage'));
+  } else { fb.className = 'fbk hidden'; (Exam.S.elim[i] || []).forEach(k => { btns[k].classList.add('gone'); btns[k].disabled = true; }); }
+  $('btnPrev').disabled = i === 0; $('btnSkip').textContent = ans ? 'Next fire ➜' : 'Skip ↷ (bỏ qua)';
+  hud();
+}
+Exam.setup({
+  render,
+  answered: (i, a) => { if (a.ok) { Sound.correct(); float('+' + a.pts + ' EXTINGUISHED!', '#34d399'); } else { Sound.wrong(); float('FIRE FLICKERED!', '#fb7185'); } },
+  tick: (t, low) => { $('hTm').textContent = fmtTime(Math.max(0, t)); $('hTm').classList.toggle('low', low); },
+  allDone: () => { $('btnSubmit').classList.add('pulse'); Exam.toast('✅ All fires handled – press Submit (Nộp bài)!'); },
+  timeUp: () => Exam.toast("⏰ Time's up! Your test is submitted."),
+  finish: (r) => {
+    Sound.stopBgm(); Sound.win(); show('view-result');
+    $('rCor').textContent = r.right + ' / ' + r.N; $('rUn').textContent = r.un; $('rCb').textContent = 'x' + r.maxCombo; $('rSc').textContent = r.score; $('rAc').textContent = r.acc + '%'; $('rTm').textContent = fmtTime(r.secs);
+    $('rWho').textContent = P.name ? P.name + (P.cls ? ' – ' + P.cls : '') : '';
+    renderReview($('rv'), r.missed, '🎉 Flawless firefighting! Every fire was put out!');
+  }
+});
+function begin() { Sound.init(); Sound.startBgm('calm'); $('btnSubmit').classList.remove('pulse'); Exam.navBuild($('nav')); show('view-game'); Exam.start(); }
+function home() { Exam.stop(); Sound.stopBgm(); show('view-home'); }
+$('btnStart').onclick = () => { P.name = $('stName').value.trim(); P.cls = $('stClass').value.trim(); begin(); };
+$('btnAgain').onclick = begin; $('btnHome').onclick = $('btnHome2').onclick = home;
+$('btnPrev').onclick = () => Exam.go(Exam.S.cur - 1);
+$('btnSkip').onclick = () => { const r = Exam.skipOrNext(); if (r === 'none') Exam.toast('Every fire is handled – press Submit (Nộp bài).'); else if (r === 'self') Exam.toast('This is your only unanswered question.'); };
+$('btnSubmit').onclick = () => Exam.submit();
+$('pw5050').onclick = () => { if (Exam.use5050()) float('🧯 FOAM SPLASH!', '#67e8f9'); };
+$('pwTime').onclick = () => { if (Exam.addTime()) { float('⏳ +2 MIN', '#fbbf24'); hud(); } };
+$('pw2x').onclick = () => { if (Exam.use2x()) float('⚡ 2X!', '#6ee7b7'); };
+$('btnAudio').onclick = () => { const m = Sound.toggle('calm'); $('btnAudio').textContent = m ? '🔇 SOUND: OFF' : '🔊 SOUND: ON'; };
+const tgt = $('target'); tgt.addEventListener('dragover', e => e.preventDefault()); tgt.addEventListener('drop', e => { e.preventDefault(); const i = e.dataTransfer.getData('text/plain'); if (i !== '') Exam.pick(+i); });
+window.addEventListener('keydown', (e) => {
+  if ($('view-game').classList.contains('hidden') || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase(), i = ['1', '2', '3', '4'].includes(k) ? +k - 1 : ['a', 'b', 'c', 'd'].indexOf(k);
+  if (i > -1 && Exam.opts()[i]) Exam.pick(i); else if (e.key === 'ArrowLeft') Exam.go(Exam.S.cur - 1); else if (e.key === 'ArrowRight') Exam.go(Exam.S.cur + 1);
+});
+initStatic();
+</script>
+</body>
+</html>
